@@ -88,8 +88,8 @@ class ForumPermissionTest extends TestSupport {
         mvc.perform(post("/forum/c/announcements/new").with(csrf()).with(as(u)).param("title", "not staff").param("body", "x"))
                 .andExpect(status().isForbidden());
         mvc.perform(get("/mod").with(as(u))).andExpect(status().isForbidden());
-        mvc.perform(get("/mod").with(as(newMod("m")))).andExpect(status().isOk());
-        mvc.perform(post("/admin/user/1/role").with(csrf()).with(as(newMod("m"))).param("role", "ADMIN"))
+        mvc.perform(get("/mod").with(as(newMod("mod")))).andExpect(status().isOk());
+        mvc.perform(post("/admin/user/1/role").with(csrf()).with(as(newMod("mod"))).param("role", "ADMIN"))
                 .andExpect(status().isForbidden());
     }
 
