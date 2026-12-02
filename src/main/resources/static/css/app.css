@@ -329,3 +329,15 @@ ol.lineage { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap:
 .flow .into { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 800 22px/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
 .flow .into a { color: var(--fg); overflow-wrap: anywhere; }
 .flow .into .pill { font: 600 12px/1 var(--mono); text-transform: none; }
+
+/* topic archive */
+.topic-search { display: flex; gap: 8px; margin-top: 14px; position: relative; z-index: 1; }
+.topic-search input[type=search] { flex: 1; min-width: 0; }
+.topic-hit .snippet { overflow-wrap: anywhere; }
+.topic-hit mark { background: rgba(255, 61, 127, 0.28); color: var(--fg); border-radius: 3px; padding: 0 2px; }
+a.pill.on { border-color: var(--neon); color: var(--fg); }
+.topic-title { font-size: clamp(28px, 6vw, 48px); overflow-wrap: anywhere; }
+.topic-doc .place h3 { overflow-wrap: anywhere; }
+pre.doc-text { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-width: 100%;
+  background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px;
+  font: 13px/1.55 var(--mono); color: #ecdde4; }

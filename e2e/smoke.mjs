@@ -214,13 +214,24 @@ try {
     /PINKROOT/.test(lineage) && /amitranslation/.test(lineage) && /808 PIT/.test(lineage) && /NOCTURNE/.test(lineage) && /108 LOCK/.test(lineage));
   await shot(guest.page, "13-consolidations");
   await go(guest.page, "/");
-  ok("home links to Work, Consolidations and the arcade",
-    (await guest.page.$$eval(".hub-doors a", (a) => a.map((x) => x.getAttribute("href")))).join(" ") === "/work /consolidations /arcade/pink-bunny");
+  ok("home links to Work, Consolidations, Topics and the arcade",
+    (await guest.page.$$eval(".hub-doors a", (a) => a.map((x) => x.getAttribute("href")))).join(" ") === "/work /consolidations /topics /arcade/pink-bunny");
   await shot(guest.page, "14-home-portfolio");
+
+  // Topic Archive: open, searchable, no passphrase
+  ok("topics page loads", (await go(guest.page, "/topics")) === 200);
+  ok("topics has no passphrase prompt", !(await guest.page.$("input[type=password]")) && !/passphrase/i.test(await guest.page.$eval("main", (m) => m.innerText)));
+  await guest.page.type("#tq", "Dallas");
+  await submit(guest.page, ".topic-search button");
+  const marks = await guest.page.$$eval(".topic-hit mark", (m) => m.map((x) => x.textContent));
+  ok("topics search works", marks.length > 0 && marks.every((m) => /dallas/i.test(m)), `${marks.length} hits`);
+  await shot(guest.page, "16-topics-search");
+  await submit(guest.page, ".topic-hit");
+  ok("topic file opens", /\/topics\/[a-z0-9-]+$/.test(guest.page.url()) && !!(await guest.page.$("pre.doc-text")));
 
   await guest.page.setViewport(MOBILE);
   const wide = [];
-  for (const path of ["/", "/work", "/consolidations", "/archive", "/forum", "/studio", "/wall", "/polls", "/login", "/projects/aliicide", "/arcade/pink-bunny"]) {
+  for (const path of ["/", "/work", "/consolidations", "/archive", "/forum", "/studio", "/wall", "/polls", "/login", "/projects/aliicide", "/topics", "/topics/osint-weather-log-2026-11-08-22-10-07", "/arcade/pink-bunny"]) {
     await go(guest.page, path);
     const [sw, cw] = await guest.page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     if (sw > cw + 1) wide.push(`${path} ${sw}>${cw}`);

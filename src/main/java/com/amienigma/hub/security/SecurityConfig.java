@@ -84,7 +84,7 @@ public class SecurityConfig {
                         "/favicon.ico", "/manifest.webmanifest", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
                         "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
-                        "/login", "/register", "/work", "/consolidations").permitAll()
+                        "/login", "/register", "/work", "/consolidations", "/topics", "/topics/*").permitAll()
                 .requestMatchers(HttpMethod.POST, "/register").permitAll()
                 .requestMatchers("/ws/**").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")

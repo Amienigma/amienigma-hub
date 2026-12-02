@@ -21,7 +21,7 @@
     </div>
   </section>
 
-  <section class="grid three hub-doors" aria-label="Start here">
+  <section class="grid two hub-doors" aria-label="Start here">
     <a class="card link door" th:href="@{/work}">
       <p class="kicker">Portfolio</p><h3>The Work</h3>
       <p class="muted" th:text="${workCount} + ' public projects by studio area: music, arcade, software & AI, bots, archives.'">projects</p>
@@ -29,6 +29,10 @@
     <a class="card link door" th:href="@{/consolidations}">
       <p class="kicker">Lineage</p><h3>Consolidations</h3>
       <p class="muted">PINKROOT + the translator → Amienigma AI. 808 PIT → NOCTURNE. What merged into what, and when.</p>
+    </a>
+    <a class="card link door" th:href="@{/topics}">
+      <p class="kicker">Open archive</p><h3>The Topic Archive</h3>
+      <p class="muted">Places, weather logs and research files. Open to read and search, no passphrase.</p>
     </a>
     <a class="card link door" th:href="@{/arcade/pink-bunny}">
       <p class="kicker">Arcade · by Aliicide</p><h3>Pink Bunny Arcade</h3>

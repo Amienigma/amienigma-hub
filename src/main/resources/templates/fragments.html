@@ -43,6 +43,7 @@
     <a th:href="@{/work}" th:attr="aria-current=${path == '/work' ? 'page' : null}">Work</a>
     <a th:href="@{/consolidations}" th:attr="aria-current=${path == '/consolidations' ? 'page' : null}">Lineage</a>
     <a th:href="@{/archive}" th:attr="aria-current=${#strings.startsWith(path ?: '','/archive') ? 'page' : null}">Archive</a>
+    <a th:href="@{/topics}" th:attr="aria-current=${#strings.startsWith(path ?: '','/topics') ? 'page' : null}">Topics</a>
     <a th:href="@{/forum}" th:attr="aria-current=${#strings.startsWith(path ?: '','/forum') ? 'page' : null}">Forum</a>
     <a th:href="@{/studio}" th:attr="aria-current=${path == '/studio' ? 'page' : null}">Studio</a>
     <a th:href="@{/arcade/pink-bunny}">Arcade</a>

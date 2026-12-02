@@ -17,7 +17,8 @@ engine is **C++ compiled to WebAssembly**.
 Content is seeded from `src/main/resources/seed/*.json` (see [`docs/content-map.md`](docs/content-map.md)). The `/work` portfolio and the
 `/consolidations` lineage are read from [`src/main/resources/work/work.json`](src/main/resources/work/work.json): edit that file to add
 or update a project. The Aliicide Pink Bunny Arcade is a self-contained page at `static/arcade/pink-bunny/index.html`
-(served at `/arcade/pink-bunny` with its own CSP, scoped to `/arcade/**`).
+(served at `/arcade/pink-bunny` with its own CSP, scoped to `/arcade/**`). The open Topic Archive at `/topics` is read from
+`src/main/resources/topics/topics.json` (topic material only).
 
 ## Site map
 
@@ -27,6 +28,7 @@ or update a project. The Aliicide Pink Bunny Arcade is a self-contained page at 
 | `/projects/{slug}` | One project with its timeline; NOCTURNE embeds on tap | everyone |
 | `/work` | Every public project by studio area, with site + source links | everyone |
 | `/consolidations` | What merged into what, and when | everyone |
+| `/topics`, `/topics/{slug}` | The Topic Archive: places, logs and research files, searchable, no passphrase | everyone |
 | `/arcade/pink-bunny` | Aliicide Pink Bunny Arcade (HTML5 game) | everyone |
 | `/archive` | Timeline grouped by year; search, project, era and tag filters | everyone |
 | `/archive/{slug}` | One entry with source link and related entries | everyone |
@@ -126,6 +128,7 @@ src/main/java/com/amienigma/hub/
   security/    Spring Security config, login throttle, OAuth, admin bootstrap
   web/         MVC controllers and view helpers
   work/        portfolio catalog (reads work/work.json)
+  topics/      open Topic Archive catalog + search (reads topics/topics.json)
   ws/          WebSocket/STOMP config and DM push
 src/main/resources/
   db/migration/  Flyway SQL (H2 + Postgres)

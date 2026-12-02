@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${doc.title})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="topic-doc">
+  <p class="kicker"><a th:href="@{/topics}">Topic Archive</a> / <a th:href="@{/topics(shelf=${doc.shelf})}" th:text="${doc.shelf}">shelf</a></p>
+  <section class="panel">
+    <h1 class="chrome topic-title" th:text="${doc.title}">Title</h1>
+    <p class="status-line"><span th:text="${doc.kind}">kind</span><span th:if="${doc.date != null}" th:text="' · ' + ${doc.date}">date</span> ·
+      <span th:text="${doc.words} + ' words'">words</span> · <span class="mono" th:text="${doc.filename}">file</span></p>
+  </section>
+
+  <section th:if="${!#lists.isEmpty(doc.places)}">
+    <div class="section-head"><h2>Places</h2><span class="muted">Weather as logged, not live.</span></div>
+    <div class="grid three">
+      <article class="card place" th:each="p : ${doc.places}">
+        <h3 th:text="${p.name}">Place</h3>
+        <p class="kicker" th:if="${p.weather != null}" th:text="${p.weather}">weather</p>
+        <p class="muted" th:if="${p.summary != null}" th:text="${p.summary}">summary</p>
+        <p class="status-line" th:if="${p.apis != null}" th:text="'APIs noted: ' + ${p.apis}">apis</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="section-head"><h2>Full text</h2><span class="muted">Exactly as received.</span></div>
+  <pre class="doc-text" th:text="${doc.text}">text</pre>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

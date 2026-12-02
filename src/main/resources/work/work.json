@@ -187,6 +187,15 @@
    "blurb": "Digital archaeology, worldbuilding and the written side.",
    "items": [
     {
+     "name": "The Topic Archive",
+     "kind": "Open archive · on the hub",
+     "status": "live",
+     "description": "Places, weather logs and research files (Android 17, a global news feed), open to read and search. Topic material only.",
+     "site": "/topics",
+     "siteLabel": "Open it",
+     "internal": true
+    },
+    {
      "name": "The Archive of Rooms",
      "kind": "Archive",
      "status": "live",

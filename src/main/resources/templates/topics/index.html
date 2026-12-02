@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Topic Archive')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="topics-page">
+  <section class="hero arch" aria-labelledby="topics-title">
+    <p class="kicker">Open archive · topic material only</p>
+    <h1 id="topics-title"><span class="chrome">The Topic Archive</span></h1>
+    <p class="lead">Places, logs and research files, open to read and search. Weather lines are snapshots copied from the logs, not live weather.</p>
+    <p class="status-line"><span th:text="${docCount} + ' files'">0 files</span> · <span th:text="${placeCount} + ' places'">0 places</span></p>
+    <form class="topic-search" method="get" th:action="@{/topics}" role="search">
+      <label class="sr-only" for="tq">Search the Topic Archive</label>
+      <input id="tq" name="q" type="search" th:value="${q}" placeholder="Search: Dallas, CVE, rupee…" maxlength="120" autocomplete="off">
+      <input th:if="${shelf != ''}" type="hidden" name="shelf" th:value="${shelf}">
+      <button class="btn primary" type="submit">Search</button>
+    </form>
+    <nav class="pill-row" aria-label="Shelves">
+      <a class="pill" th:classappend="${shelf == ''} ? 'on'" th:href="@{/topics(q=${q != '' ? q : null})}">All shelves</a>
+      <a class="pill" th:each="s : ${shelves}" th:classappend="${shelf == s} ? 'on'" th:href="@{/topics(shelf=${s},q=${q != '' ? q : null})}" th:text="${s}">shelf</a>
+    </nav>
+  </section>
+
+  <div class="section-head">
+    <h2 th:text="${q != '' ? 'Results' : 'Files'}">Files</h2>
+    <span class="muted mono" id="hit-count" th:text="${#lists.size(hits)} + (${#lists.size(hits)} == 1 ? ' file' : ' files') + (${q != ''} ? ' match “' + ${q} + '”' : '')">n files</span>
+  </div>
+  <div class="grid two" th:if="${!#lists.isEmpty(hits)}">
+    <a th:each="h : ${hits}" class="card link topic-hit" th:href="@{/topics/{s}(s=${h.doc.slug})}">
+      <p class="kicker"><span th:text="${h.doc.shelf}">shelf</span><span th:if="${h.doc.date != null}" th:text="' · ' + ${h.doc.date}">date</span><span th:if="${h.count > 0}" th:text="' · ' + ${h.count} + ' hits'">hits</span></p>
+      <h3 class="entry-title" th:text="${h.doc.title}">title</h3>
+      <p class="muted snippet"><span th:text="${h.before}">before</span><mark th:if="${h.match != ''}" th:text="${h.match}">hit</mark><span th:text="${h.after}">after</span></p>
+    </a>
+  </div>
+  <p class="muted" th:if="${#lists.isEmpty(hits)}" id="no-hits">Nothing matches that. Try one word, like a city name.</p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
