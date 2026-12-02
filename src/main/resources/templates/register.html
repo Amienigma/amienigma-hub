@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Join')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div class="form-narrow">
+    <h1><span class="chrome">Join the</span> <span class="neon">corridor</span></h1>
+    <div th:replace="~{fragments :: flash}"></div>
+    <form class="panel" method="post" th:action="@{/register}">
+      <div class="field"><label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="24"
+               pattern="[A-Za-z0-9_\-]{3,24}" th:value="${draft_username}">
+        <p class="hint">3–24 letters, numbers, _ or -. This is public.</p></div>
+      <div class="field"><label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" th:value="${draft_email}">
+        <p class="hint">Never shown publicly.</p></div>
+      <div class="field"><label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128">
+        <p class="hint">At least 10 characters with a letter and a number or symbol, or any 16+ characters.</p></div>
+      <div class="field"><label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></div>
+      <button class="btn primary" type="submit">Create account</button>
+      <a th:if="${githubEnabled}" class="btn" th:href="@{/oauth2/authorization/github}">Use GitHub</a>
+    </form>
+    <p class="muted">Already in? <a th:href="@{/login}">Sign in</a>.</p>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

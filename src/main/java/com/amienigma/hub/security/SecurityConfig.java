@@ -1,0 +1,100 @@
+package com.amienigma.hub.security;
+
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
+import com.amienigma.hub.repo.UserRepository;
+import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
+
+@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+
+    static final String CSP = String.join("; ",
+            "default-src 'self'",
+            "script-src 'self' 'wasm-unsafe-eval'",
+            "style-src 'self'",
+            "img-src 'self' data: blob:",
+            "font-src 'self'",
+            "connect-src 'self'",
+            "frame-src https://amienigma.github.io",
+            "media-src 'self' blob:",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self' https://github.com",
+            "frame-ancestors 'none'");
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder(12);
+    }
+
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http, LoginThrottle throttle, UserRepository userRepo,
+                                    ObjectProvider<ClientRegistrationRepository> oauthRepo,
+                                    ObjectProvider<HubOAuth2UserService> oauthUsers) throws Exception {
+        var success = new SavedRequestAwareAuthenticationSuccessHandler();
+        success.setDefaultTargetUrl("/");
+
+        http.authorizeHttpRequests(a -> a
+                .requestMatchers("/css/**", "/js/**", "/wasm/**", "/icons/**", "/fonts/**", "/vendor/**",
+                        "/favicon.ico", "/manifest.webmanifest", "/error").permitAll()
+                .requestMatchers(HttpMethod.GET, "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
+                        "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
+                        "/login", "/register").permitAll()
+                .requestMatchers(HttpMethod.POST, "/register").permitAll()
+                .requestMatchers("/ws/**").authenticated()
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/mod/**").hasRole("MOD")
+                .anyRequest().authenticated());
+
+        http.formLogin(f -> f.loginPage("/login").permitAll()
+                .successHandler((req, res, auth) -> {
+                    throttle.success(auth.getName());
+                    success.onAuthenticationSuccess(req, res, auth);
+                })
+                .failureHandler((req, res, ex) -> {
+                    throttle.failure(req.getParameter("username"), req.getRemoteAddr());
+                    res.sendRedirect("/login?error");
+                }));
+        http.addFilterBefore(new LoginThrottleFilter(throttle), UsernamePasswordAuthenticationFilter.class);
+
+        http.addFilterAfter(new AccountStateFilter(userRepo), AuthorizationFilter.class);
+
+        http.logout(l -> l.logoutUrl("/logout").logoutSuccessUrl("/?bye").deleteCookies("SESSION", "JSESSIONID"));
+
+        http.sessionManagement(s -> s.sessionFixation(f -> f.changeSessionId()));
+
+        // CSRF token in a cookie (double-submit) instead of the session: anonymous page views then never create a
+        // session row, which matters now that sessions live in the database (Spring Session JDBC).
+        http.csrf(c -> c.csrfTokenRepository(new CookieCsrfTokenRepository()));
+
+        http.headers(h -> h
+                .contentSecurityPolicy(c -> c.policyDirectives(CSP))
+                .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+                .frameOptions(f -> f.deny())
+                .permissionsPolicyHeader(p -> p.policy("camera=(), microphone=(), geolocation=(), payment=()")));
+
+        // GitHub sign-in is wired but stays off unless GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET are set.
+        ClientRegistrationRepository repo = oauthRepo.getIfAvailable();
+        HubOAuth2UserService users = oauthUsers.getIfAvailable();
+        if (repo != null && users != null) {
+            http.oauth2Login(o -> o.loginPage("/login")
+                    .clientRegistrationRepository(repo)
+                    .userInfoEndpoint(u -> u.userService(users))
+                    .defaultSuccessUrl("/", false));
+        }
+        return http.build();
+    }
+}

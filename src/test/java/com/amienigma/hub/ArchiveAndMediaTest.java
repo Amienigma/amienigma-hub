@@ -1,0 +1,78 @@
+package com.amienigma.hub;
+
+import com.amienigma.hub.service.ArchiveService;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mock.web.MockMultipartFile;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+class ArchiveAndMediaTest extends TestSupport {
+    @Autowired ArchiveService archive;
+
+    @Test
+    void archiveIsSeededSearchableAndFilterable() throws Exception {
+        assertThat(archive.search(null, null, null, null)).hasSizeGreaterThan(30);
+        assertThat(archive.search("langostas", null, null, null)).extracting(e -> e.slug).contains("langostas-egestas");
+        assertThat(archive.search(null, "black-metal", null, null)).allMatch(e -> e.tags.contains("black-metal"));
+        assertThat(archive.search(null, null, "cyroten", null)).allMatch(e -> e.projectSlug.equals("cyroten"));
+        var all = archive.search(null, null, null, null);
+        for (int i = 1; i < all.size(); i++) assertThat(all.get(i).sortDate).isAfterOrEqualTo(all.get(i - 1).sortDate);
+        mvc.perform(get("/archive").param("q", "Rocio")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Cyroten — Rocio (remaster)")));
+        mvc.perform(get("/archive/does-not-exist")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void homeShowsEveryProject() throws Exception {
+        mvc.perform(get("/")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Aliicide")))
+                .andExpect(content().string(containsString("DJ Amienigma")))
+                .andExpect(content().string(containsString("Cyroten")))
+                .andExpect(content().string(containsString("NOCTURNE × 808 PIT")))
+                .andExpect(content().string(containsString("Amienigma AI")))
+                .andExpect(content().string(containsString("108 LOCK")));
+        mvc.perform(get("/studio")).andExpect(status().isOk()).andExpect(content().string(containsString("/wasm/step808.js")));
+    }
+
+    @Test
+    void avatarUploadIsValidatedAndReencoded() throws Exception {
+        var u = newUser("avatar");
+        mvc.perform(multipart("/settings/avatar").file(new MockMultipartFile("avatar", "x.png", "image/png", "not an image at all".getBytes()))
+                .with(csrf()).with(as(u))).andExpect(status().isBadRequest());
+        byte[] big = new byte[600 * 1024];
+        big[0] = (byte) 0x89; big[1] = 'P'; big[2] = 'N'; big[3] = 'G';
+        mvc.perform(multipart("/settings/avatar").file(new MockMultipartFile("avatar", "big.png", "image/png", big))
+                .with(csrf()).with(as(u))).andExpect(status().isBadRequest());
+
+        BufferedImage img = new BufferedImage(300, 200, BufferedImage.TYPE_INT_RGB);
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        ImageIO.write(img, "jpg", bos);
+        mvc.perform(multipart("/settings/avatar").file(new MockMultipartFile("avatar", "me.jpg", "image/jpeg", bos.toByteArray()))
+                .with(csrf()).with(as(u))).andExpect(status().is3xxRedirection());
+        byte[] served = mvc.perform(get("/avatar/" + u.username)).andExpect(status().isOk())
+                .andExpect(content().contentType("image/png")).andReturn().getResponse().getContentAsByteArray();
+        BufferedImage back = ImageIO.read(new java.io.ByteArrayInputStream(served));
+        assertThat(back.getWidth()).isEqualTo(256);
+        assertThat(back.getHeight()).isEqualTo(256);
+    }
+
+    @Test
+    void pollsAllowOneVotePerUser() throws Exception {
+        var u = newUser("voter");
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/polls/1/vote")
+                .with(csrf()).with(as(u)).param("option", "1")).andExpect(status().is3xxRedirection());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/polls/1/vote")
+                .with(csrf()).with(as(u)).param("option", "2")).andExpect(status().is3xxRedirection());
+        mvc.perform(get("/polls/1").with(as(u))).andExpect(content().string(containsString("1 votes")));
+    }
+}

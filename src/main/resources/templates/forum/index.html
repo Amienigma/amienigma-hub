@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Forum')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div th:replace="~{fragments :: flash}"></div>
+  <p class="kicker">Boards</p>
+  <h1><span class="chrome">The</span> <span class="neon">Forum</span></h1>
+  <div class="card">
+    <ul class="list">
+      <li th:each="cv : ${categories}">
+        <a class="row" th:href="@{/forum/c/{s}(s=${cv.category.slug})}">
+          <span class="grow"><span class="title" th:text="${cv.category.name}">name</span>
+            <span class="sub" th:text="${cv.category.description}">desc</span></span>
+          <span class="pill" th:text="${cv.threadCount} + ' threads'">0</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+  <div class="section-head"><h2>Recently active</h2></div>
+  <div class="card">
+    <ul class="list">
+      <li th:each="t : ${latestThreads}">
+        <a class="row" th:href="@{/forum/t/{id}(id=${t.id})}">
+          <span th:replace="~{fragments :: avatar(${t.author}, 'sm')}"></span>
+          <span class="grow"><span class="title" th:text="${t.title}">t</span>
+            <span class="sub"><span th:text="${t.category.name}">c</span> · <span th:text="${@fmt.ago(t.lastPostAt)}">now</span></span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

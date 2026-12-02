@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Polls')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div th:replace="~{fragments :: flash}"></div>
+  <h1><span class="chrome">Polls</span></h1>
+  <div class="grid two">
+    <section class="panel" th:each="pv : ${polls}">
+      <div th:replace="~{fragments :: pollbody(${pv}, '/polls')}"></div>
+      <form class="actions" method="post" th:action="@{/polls/{id}/close(id=${pv.poll.id})}" th:if="${me != null and me.mod and !pv.poll.closed}">
+        <button class="btn small danger" type="submit">Close poll</button>
+      </form>
+    </section>
+  </div>
+  <p th:if="${#lists.isEmpty(polls)}" class="muted">No polls yet.</p>
+  <form class="panel" method="post" th:action="@{/polls}" th:if="${me != null and me.mod and single == null}">
+    <h2>New poll</h2>
+    <div class="field"><label for="question">Question</label><input id="question" name="question" type="text" required maxlength="200" th:value="${draft_question}"></div>
+    <div class="field"><label for="options">Options (one per line, 2–8)</label><textarea id="options" name="options" required></textarea></div>
+    <button class="btn primary" type="submit">Create poll</button>
+  </form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/target/
+/data/
+/e2e/
+/docs/
+/wasm/
+/.git/
+/.env
+/.env.*
+*.log
+/docker-compose.yml

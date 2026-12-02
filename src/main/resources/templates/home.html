@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Hub')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="flash notice" role="status" th:if="${param.welcome != null}">Welcome in. Your account is ready. Say hi in <a th:href="@{/forum/c/lounge}">The Corridor</a> or sign the <a th:href="@{/wall}">Wall</a>.</div>
+  <div class="flash notice" role="status" th:if="${param.bye != null}">Signed out. The corridor stays open.</div>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="portrait" th:src="@{/icons/icon-512-v2.png}" alt="amienigma neon logo" width="180" height="180">
+    <p class="kicker">The Original Enigma Studios · Dallas ↔ São Paulo</p>
+    <h1 id="hero-title"><span class="chrome">This is not a portfolio.</span><br><span class="neon">This is a corridor.</span></h1>
+    <p class="lead">Aliicide, DJ Amienigma, Cyroten, NOCTURNE × 808 PIT, Amienigma AI and 108 LOCK under one roof, with a living archive, forums, messages and a C++ studio toy you can play right here.</p>
+    <div class="actions">
+      <a class="btn primary" th:href="@{/studio}">Play the 808 toy</a>
+      <a class="btn" th:href="@{/archive}">Open the archive</a>
+      <a class="btn ghost" th:href="@{/forum}">Forum</a>
+    </div>
+  </section>
+
+  <div class="section-head"><h2>Projects</h2><span class="muted mono" th:text="${#lists.size(projects)} + ' rooms'">rooms</span></div>
+  <div class="grid three">
+    <a th:each="p : ${projects}" class="card link project" th:classappend="'accent-' + ${p.accent}" th:href="@{/projects/{s}(s=${p.slug})}">
+      <p class="kicker" th:text="${p.kind}">kind</p>
+      <h3 th:text="${p.name}">Name</h3>
+      <p class="muted" th:text="${p.tagline}">tagline</p>
+      <span class="pill" th:text="${p.status}">status</span>
+    </a>
+  </div>
+
+  <div class="layout-side">
+    <div>
+      <div class="section-head"><h2>Latest in the forum</h2><a th:href="@{/forum}">All boards →</a></div>
+      <div class="card">
+        <ul class="list">
+          <li th:each="t : ${latestThreads}">
+            <a class="row" th:href="@{/forum/t/{id}(id=${t.id})}">
+              <span th:replace="~{fragments :: avatar(${t.author}, 'sm')}"></span>
+              <span class="grow"><span class="title" th:text="${t.title}">title</span>
+                <span class="sub"><span th:text="${t.category.name}">cat</span> · <span th:text="${t.replyCount}">0</span> replies · <span th:text="${@fmt.ago(t.lastPostAt)}">now</span></span></span>
+            </a>
+          </li>
+          <li th:if="${#lists.isEmpty(latestThreads)}" class="row muted">No threads yet. Start one.</li>
+        </ul>
+      </div>
+
+      <div class="section-head"><h2>From the archive</h2><a th:href="@{/archive}" th:text="'All ' + ${archiveCount} + ' entries →'">All</a></div>
+      <div class="grid two">
+        <a th:each="e : ${recentArchive}" class="card link" th:href="@{/archive/{s}(s=${e.slug})}">
+          <p class="kicker" th:text="${e.dateLabel} + ' · ' + ${e.kind}">date</p>
+          <h3 class="entry-title" th:text="${e.title}">title</h3>
+          <p class="muted" th:text="${e.summary}">summary</p>
+        </a>
+      </div>
+    </div>
+
+    <aside>
+      <div class="section-head"><h2>Poll</h2><a th:href="@{/polls}">All polls →</a></div>
+      <div class="panel" th:if="${poll != null}">
+        <div th:replace="~{fragments :: pollbody(${poll}, '/')}"></div>
+      </div>
+      <p class="muted" th:if="${poll == null}">No open poll right now.</p>
+
+      <div class="section-head"><h2>The Wall</h2><a th:href="@{/wall}">Sign it →</a></div>
+      <div class="stack">
+        <div class="note" th:each="n : ${wall}">
+          <div class="by"><span th:replace="~{fragments :: avatar(${n.author}, 'sm')}"></span><a th:href="@{/u/{u}(u=${n.author.username})}" th:text="${n.author.displayName}">name</a> · <span th:text="${@fmt.ago(n.createdAt)}">now</span></div>
+          <div th:text="${n.body}">note</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

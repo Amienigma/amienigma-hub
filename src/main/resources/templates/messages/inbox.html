@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Messages')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div th:replace="~{fragments :: flash}"></div>
+  <h1><span class="chrome">Direct</span> <span class="neon">messages</span></h1>
+  <form class="panel" method="post" th:action="@{/messages/start}">
+    <label for="username">Start a conversation</label>
+    <div class="composer">
+      <input id="username" name="username" type="text" required maxlength="32" placeholder="username" th:value="${to != null ? to : draft_username}">
+      <button class="btn primary" type="submit">Message</button>
+    </div>
+  </form>
+  <div class="section-head"><h2>Conversations</h2></div>
+  <div th:replace="~{fragments :: convlist(${conversations}, null)}"></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

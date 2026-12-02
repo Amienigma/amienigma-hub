@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('The Wall')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div th:replace="~{fragments :: flash}"></div>
+  <p class="kicker">Guestbook</p>
+  <h1><span class="chrome">The</span> <span class="neon">Wall</span></h1>
+  <form class="panel" method="post" th:action="@{/wall}" th:if="${me != null}">
+    <label for="body">Leave a mark (280 characters)</label>
+    <div class="composer">
+      <input id="body" name="body" type="text" required maxlength="280" th:value="${draft_body}" placeholder="Was here at 3 a.m. with the 808s…">
+      <button class="btn primary" type="submit">Sign</button>
+    </div>
+  </form>
+  <p th:if="${me == null}" class="muted"><a th:href="@{/login}">Sign in</a> to sign the wall.</p>
+  <div class="grid three">
+    <div class="note" th:each="n : ${notes.content}">
+      <div class="by"><span th:replace="~{fragments :: avatar(${n.author}, 'sm')}"></span>
+        <a th:href="@{/u/{u}(u=${n.author.username})}" th:text="${n.author.displayName}">name</a> · <span th:text="${@fmt.ago(n.createdAt)}">now</span></div>
+      <div th:text="${n.body}">note</div>
+      <form class="actions" method="post" th:action="@{/wall/{id}/hide(id=${n.id})}" th:if="${me != null and (me.mod or n.author.id == me.id)}">
+        <button class="btn small danger" type="submit">Remove</button>
+      </form>
+    </div>
+  </div>
+  <nav class="pager" th:if="${notes.totalPages > 1}" aria-label="Pages">
+    <a class="btn small" th:if="${notes.hasPrevious()}" th:href="@{/wall(page=${notes.number - 1})}">← Newer</a>
+    <a class="btn small" th:if="${notes.hasNext()}" th:href="@{/wall(page=${notes.number + 1})}">Older →</a>
+  </nav>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Amienigma Hub",
+  "short_name": "Amienigma",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#7c0944",
+  "theme_color": "#a80a4a",
+  "icons": [
+    {"src": "/icons/icon-192-v2.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icons/icon-512-v2.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icons/icon-maskable-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${entry.title})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <p class="kicker"><a th:href="@{/archive}">Archive</a> / <span th:text="${entry.era}">era</span></p>
+  <article class="panel">
+    <div class="meta pills"><span class="pill" th:text="${entry.dateLabel}">date</span><span class="pill" th:text="${entry.kind}">kind</span></div>
+    <h1 class="chrome" th:text="${entry.title}">title</h1>
+    <p class="lead" th:text="${entry.summary}">summary</p>
+    <p th:if="${entry.projectSlug == 'aliicide' and #sets.contains(entry.tags, 'original-bandcamp')}" class="flash notice">
+      Note: this record sits on the original Aliicide Bandcamp. Whether it belongs on the studio's own list is still being settled, so it's shown as published there.
+    </p>
+    <div class="actions">
+      <a th:if="${entry.url != null}" class="btn primary" th:href="${entry.url}" rel="noopener nofollow" target="_blank">Source ↗</a>
+      <a th:if="${project != null}" class="btn" th:href="@{/projects/{s}(s=${project.slug})}" th:text="${project.name}">project</a>
+    </div>
+    <div class="pills"><a th:each="t : ${entry.tags}" class="pill" th:href="@{/archive(tag=${t})}" th:text="'#' + ${t}">#t</a></div>
+  </article>
+  <div class="section-head" th:if="${!#lists.isEmpty(related)}"><h2>Same room</h2></div>
+  <div class="grid two">
+    <a th:each="e : ${related}" class="card link" th:href="@{/archive/{s}(s=${e.slug})}">
+      <p class="kicker" th:text="${e.dateLabel}">date</p><h3 th:text="${e.title}">t</h3>
+    </a>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

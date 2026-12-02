@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('New thread')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <p class="kicker"><a th:href="@{/forum}">Forum</a> / <a th:href="@{/forum/c/{s}(s=${category.slug})}" th:text="${category.name}">c</a></p>
+  <h1 class="chrome">New thread</h1>
+  <div th:replace="~{fragments :: flash}"></div>
+  <form class="panel" method="post" th:action="@{/forum/c/{s}/new(s=${category.slug})}">
+    <div class="field"><label for="title">Title</label>
+      <input id="title" name="title" type="text" required minlength="3" maxlength="140" th:value="${draft_title}"></div>
+    <div class="field"><label for="body">Post</label>
+      <textarea id="body" name="body" required maxlength="10000" th:text="${draft_body}"></textarea>
+      <p class="hint">Markdown works: **bold**, *italic*, `code`, &gt; quotes, lists and links. HTML is not allowed.</p></div>
+    <button class="btn primary" type="submit">Post thread</button>
+  </form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

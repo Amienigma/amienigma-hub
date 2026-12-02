@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Messages · ' + ${other.displayName})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="dm-layout">
+    <div class="dm-side">
+      <a class="btn small ghost" th:href="@{/messages}">← All conversations</a>
+      <div th:replace="~{fragments :: convlist(${conversations}, ${conversation.id})}"></div>
+    </div>
+    <section class="panel thread-box" aria-labelledby="dm-with"
+             id="dm" th:data-conversation="${conversation.id}" th:data-me="${me.username}">
+      <div class="section-head">
+        <h2 id="dm-with"><a th:href="@{/u/{u}(u=${other.username})}" th:text="${other.displayName}">name</a></h2>
+        <span class="live" id="live" aria-live="polite">offline</span>
+      </div>
+      <div class="msgs" id="msgs" role="log" aria-live="polite" aria-label="Messages">
+        <div th:each="m : ${messages}" class="msg" th:classappend="${m.mine} ? 'mine'" th:data-id="${m.id}">
+          <span th:text="${m.body}">body</span>
+          <time th:datetime="${@fmt.iso(m.createdAt)}" th:text="${@fmt.when(m.createdAt)}">t</time>
+        </div>
+        <p class="muted" id="empty" th:if="${#lists.isEmpty(messages)}">No messages yet. Say something.</p>
+      </div>
+      <span id="end"></span>
+      <form th:if="${canSend}" class="composer" id="composer" method="post" th:action="@{/messages/{id}(id=${conversation.id})}">
+        <label class="sr-only" for="dm-body">Message</label>
+        <textarea id="dm-body" name="body" required maxlength="4000" placeholder="Write a message…"></textarea>
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+      <p th:unless="${canSend}" class="muted">Messaging is off between you two because one of you blocked the other.</p>
+      <p class="hint" id="dm-error" role="alert"></p>
+    </section>
+  </div>
+  <script defer th:src="@{/vendor/stomp.umd.min.js}"></script>
+  <script defer th:src="@{/js/dm.js}"></script>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

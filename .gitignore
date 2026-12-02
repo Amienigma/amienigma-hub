@@ -1,0 +1,15 @@
+target/
+data/
+*.log
+.env
+.env.*
+!.env.example
+node_modules/
+e2e/node_modules/
+.idea/
+*.iml
+.vscode/
+.vercel
+.env*
+!.env.example
+ops/node_modules/

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${category.name})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div th:replace="~{fragments :: flash}"></div>
+  <p class="kicker"><a th:href="@{/forum}">Forum</a></p>
+  <div class="section-head">
+    <h1 class="chrome" th:text="${category.name}">Category</h1>
+    <a th:if="${canPost}" class="btn primary" th:href="@{/forum/c/{s}/new(s=${category.slug})}">New thread</a>
+    <a th:if="${me == null}" class="btn" th:href="@{/login}">Sign in to post</a>
+  </div>
+  <p class="muted" th:text="${category.description}">desc</p>
+  <div class="card">
+    <ul class="list">
+      <li th:each="t : ${threads.content}">
+        <a class="row" th:href="@{/forum/t/{id}(id=${t.id})}">
+          <span th:replace="~{fragments :: avatar(${t.author}, 'sm')}"></span>
+          <span class="grow">
+            <span class="title"><span th:if="${t.pinned}" class="tag pin">PINNED</span><span th:if="${t.locked}" class="tag lock">LOCKED</span><span th:text="${t.title}">t</span></span>
+            <span class="sub">by <span th:text="${t.author.displayName}">a</span> · <span th:text="${t.replyCount}">0</span> replies · last <span th:text="${@fmt.ago(t.lastPostAt)}">now</span></span>
+          </span>
+        </a>
+      </li>
+      <li th:if="${threads.totalElements == 0}" class="row muted">No threads yet.</li>
+    </ul>
+  </div>
+  <nav class="pager" aria-label="Pages" th:if="${threads.totalPages > 1}">
+    <a class="btn small" th:if="${threads.hasPrevious()}" th:href="@{/forum/c/{s}(s=${category.slug},page=${threads.number - 1})}">← Newer</a>
+    <span class="mono muted" th:text="'Page ' + ${threads.number + 1} + ' of ' + ${threads.totalPages}">1/1</span>
+    <a class="btn small" th:if="${threads.hasNext()}" th:href="@{/forum/c/{s}(s=${category.slug},page=${threads.number + 1})}">Older →</a>
+  </nav>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

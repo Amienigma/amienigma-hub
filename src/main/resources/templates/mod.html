@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Moderation')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div th:replace="~{fragments :: flash}"></div>
+  <h1 class="chrome">Moderation</h1>
+  <p class="muted mono" th:text="${stats.threads} + ' threads · ' + ${stats.posts} + ' posts'">stats</p>
+  <div class="section-head"><h2>Open reports</h2></div>
+  <div class="card">
+    <ul class="list">
+      <li th:each="r : ${reports}" class="row">
+        <div class="grow">
+          <span class="title"><a th:href="@{/forum/p/{id}(id=${r.post.id})}" th:text="${r.post.thread.title}">thread</a></span>
+          <span class="sub">Post by @<span th:text="${r.post.author.username}">a</span>, reported by @<span th:text="${r.reporter.username}">r</span> · <span th:text="${@fmt.ago(r.createdAt)}">now</span></span>
+          <p th:text="${r.reason}">reason</p>
+          <p class="muted" th:text="${#strings.abbreviate(r.post.bodyMd, 240)}">excerpt</p>
+        </div>
+        <div class="row-actions">
+          <form class="inline" method="post" th:action="@{/mod/report/{id}/resolve(id=${r.id})}"><input type="hidden" name="deletePost" value="true"><button class="btn small danger" type="submit">Remove post</button></form>
+          <form class="inline" method="post" th:action="@{/mod/report/{id}/resolve(id=${r.id})}"><button class="btn small" type="submit">Dismiss</button></form>
+        </div>
+      </li>
+      <li th:if="${#lists.isEmpty(reports)}" class="row muted">Nothing to review.</li>
+    </ul>
+  </div>
+  <div class="section-head"><h2>Newest accounts</h2></div>
+  <div class="card table-wrap">
+    <table class="simple">
+      <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+      <tr th:each="u : ${users}">
+        <td><a th:href="@{/u/{u}(u=${u.username})}" th:text="'@' + ${u.username}">u</a></td>
+        <td>
+          <form th:if="${me.admin and u.id != me.id}" class="row-actions" method="post" th:action="@{/admin/user/{id}/role(id=${u.id})}">
+            <label class="sr-only" th:for="'role' + ${u.id}">Role</label>
+            <select th:id="'role' + ${u.id}" name="role"><option th:each="r : ${roles}" th:value="${r}" th:text="${r}" th:selected="${r == u.role}">r</option></select>
+            <button class="btn small" type="submit">Set</button>
+          </form>
+          <span th:unless="${me.admin and u.id != me.id}" th:text="${u.role}">role</span>
+        </td>
+        <td th:text="${u.enabled ? 'active' : 'suspended'}">active</td>
+        <td>
+          <form th:if="${u.id != me.id and !u.role.atLeast(me.role)}" class="inline" method="post" th:action="@{/mod/user/{id}/{a}(id=${u.id},a=${u.enabled ? 'suspend' : 'restore'})}">
+            <button class="btn small" th:classappend="${u.enabled} ? 'danger'" type="submit" th:text="${u.enabled ? 'Suspend' : 'Restore'}">Suspend</button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

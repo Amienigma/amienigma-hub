@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Studio')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <p class="kicker">Interactive · C++ → WebAssembly</p>
+  <h1><span class="chrome">808</span> <span class="neon">Corridor</span></h1>
+  <p class="muted">A pocket step toy in the NOCTURNE family. The pattern, the drum synthesis and the neon visualiser all run in a C++ engine compiled to WebAssembly. Tap steps once for a hit, twice for a roll, three times to clear. For the full studio, open <a href="https://amienigma.github.io/nocturne/" rel="noopener">NOCTURNE × 808 PIT</a>.</p>
+
+  <div class="studio">
+    <section class="panel" aria-label="Step sequencer">
+      <canvas class="viz" id="viz" width="960" height="420" aria-label="Neon visualiser" role="img"></canvas>
+      <div class="controls">
+        <button class="btn primary" type="button" id="play" disabled>▶ Play</button>
+        <span class="status-line" id="engine-status" role="status">Loading engine…</span>
+      </div>
+      <div class="steps" id="steps" role="group" aria-label="Pattern grid"></div>
+    </section>
+    <aside class="panel stack" aria-label="Controls">
+      <div>
+        <label for="preset">Groove</label>
+        <select id="preset">
+          <option value="0">Atlanta bounce (rolling hats)</option>
+          <option value="1">Memphis</option>
+          <option value="2">Houston screwed</option>
+          <option value="3">Empty</option>
+        </select>
+      </div>
+      <div><label for="bpm">Tempo <span class="mono" id="bpm-out">140</span> BPM</label><input id="bpm" type="range" min="60" max="180" value="140"></div>
+      <div><label for="swing">Swing <span class="mono" id="swing-out">0</span>%</label><input id="swing" type="range" min="0" max="60" value="0"></div>
+      <div><label for="drive">808 drive <span class="mono" id="drive-out">35</span>%</label><input id="drive" type="range" min="0" max="100" value="35"></div>
+      <div><label for="note">808 note <span class="mono" id="note-out">G</span></label><input id="note" type="range" min="-7" max="7" value="0"></div>
+      <div><label for="vol">Volume <span class="mono" id="vol-out">70</span>%</label><input id="vol" type="range" min="0" max="100" value="70"></div>
+      <p class="hint">Output is capped about 1.2 dB below full scale, like NOCTURNE's speaker-safety chain. Nothing runs until you press Play, and the visualiser stops when you stop.</p>
+    </aside>
+  </div>
+  <script defer th:src="@{/wasm/step808.js}"></script>
+  <script defer th:src="@{/js/studio.js}"></script>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

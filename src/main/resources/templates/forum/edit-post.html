@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Edit post')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <p class="kicker"><a th:href="@{/forum/t/{id}(id=${post.thread.id})}" th:text="${post.thread.title}">thread</a></p>
+  <h1 class="chrome">Edit post</h1>
+  <div th:replace="~{fragments :: flash}"></div>
+  <form class="panel" method="post" th:action="@{/forum/p/{id}/edit(id=${post.id})}">
+    <div class="field"><label for="body">Post</label>
+      <textarea id="body" name="body" required maxlength="10000" th:text="${draft_body != null ? draft_body : post.bodyMd}"></textarea></div>
+    <button class="btn primary" type="submit">Save</button>
+    <a class="btn ghost" th:href="@{/forum/p/{id}(id=${post.id})}">Cancel</a>
+  </form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

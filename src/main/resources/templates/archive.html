@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Archive')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <p class="kicker">Releases · projects · eras · 2015 → now</p>
+  <h1><span class="chrome">The</span> <span class="neon">Archive</span></h1>
+  <p class="muted">Built from the studio's own published timelines. Where sources disagree, the entry says so.</p>
+
+  <form class="panel filters" method="get" th:action="@{/archive}" role="search">
+    <div><label for="q">Search</label><input id="q" type="search" name="q" th:value="${q}" placeholder="Langostas, Rocio, 808…" maxlength="100"></div>
+    <div><label for="project">Project</label>
+      <select id="project" name="project">
+        <option value="">All projects</option>
+        <option th:each="p : ${projects}" th:value="${p.slug}" th:text="${p.name}" th:selected="${p.slug == project}">p</option>
+      </select></div>
+    <div><label for="era">Era</label>
+      <select id="era" name="era">
+        <option value="">All eras</option>
+        <option th:each="e : ${eras}" th:value="${e}" th:text="${e}" th:selected="${e == era}">e</option>
+      </select></div>
+    <div><input type="hidden" name="tag" th:value="${tag}" th:if="${tag != null and tag != ''}"><button class="btn primary" type="submit">Filter</button></div>
+  </form>
+
+  <details class="tags-box" th:open="${tag != null and tag != ''}">
+    <summary th:text="'Tags (' + ${#lists.size(tags)} + ')'">Tags</summary>
+    <div class="pills" aria-label="Filter by tag">
+      <a th:each="t : ${tags}" class="pill" th:classappend="${t == tag} ? 'on'" th:text="'#' + ${t}"
+         th:href="@{/archive(tag=${t == tag ? null : t}, q=${q}, project=${project}, era=${era})}">#tag</a>
+    </div>
+  </details>
+  <p th:if="${(tag != null and tag != '') or (q != null and q != '') or (project != null and project != '') or (era != null and era != '')}"><a th:href="@{/archive}">Clear filters</a></p>
+  <p class="status-line" role="status" th:text="${count} + (${count} == 1 ? ' entry' : ' entries')">n entries</p>
+  <div class="timeline">
+    <section th:each="g : ${groups}" th:attr="aria-label=${g.label}">
+      <div class="year"><span th:text="${g.label}">2016</span></div>
+      <article class="entry card" th:each="e : ${g.entries}">
+        <div class="meta"><span th:text="${e.dateLabel}">date</span><span class="pill" th:text="${e.kind}">kind</span><span th:text="${e.era}">era</span></div>
+        <h3><a th:href="@{/archive/{s}(s=${e.slug})}" th:text="${e.title}">title</a></h3>
+        <p class="muted" th:text="${e.summary}">summary</p>
+        <div class="pills"><a th:each="t : ${e.tags}" class="pill" th:href="@{/archive(tag=${t})}" th:text="'#' + ${t}">#t</a></div>
+      </article>
+    </section>
+    <p th:if="${count == 0}" class="muted">Nothing matches. Try fewer filters.</p>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

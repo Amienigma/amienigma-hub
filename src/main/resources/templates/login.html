@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Sign in')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div class="form-narrow">
+    <h1><span class="chrome">Sign</span> <span class="neon">in</span></h1>
+    <div class="flash error" role="alert" th:if="${param.error != null}">That username/email and password don't match.</div>
+    <div class="flash error" role="alert" th:if="${param.locked != null}">Too many failed attempts. Wait 15 minutes and try again.</div>
+    <div class="flash error" role="alert" th:if="${param.suspended != null}">This account is suspended.</div>
+    <form class="panel" method="post" th:action="@{/login}">
+      <div class="field"><label for="username">Username or email</label>
+        <input id="username" name="username" type="text" autocomplete="username" required maxlength="254" autofocus></div>
+      <div class="field"><label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128"></div>
+      <button class="btn primary" type="submit">Sign in</button>
+      <a th:if="${githubEnabled}" class="btn" th:href="@{/oauth2/authorization/github}">Sign in with GitHub</a>
+    </form>
+    <p class="muted">New here? <a th:href="@{/register}">Create an account</a>.</p>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

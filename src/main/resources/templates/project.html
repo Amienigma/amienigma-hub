@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${project.name})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <p class="kicker"><a th:href="@{/}">Hub</a> / <span th:text="${project.kind}">kind</span></p>
+  <section class="panel project" th:classappend="'accent-' + ${project.accent}">
+    <h1 class="chrome" th:text="${project.name}">Name</h1>
+    <p class="lead" th:text="${project.tagline}">tagline</p>
+    <p th:text="${project.description}">desc</p>
+    <div class="actions">
+      <a th:if="${project.url != null}" class="btn primary" th:href="${project.url}" rel="noopener" target="_blank">Open <span th:text="${project.name}">it</span> ↗</a>
+      <a class="btn" th:href="@{/archive(project=${project.slug})}">Its archive</a>
+      <span class="pill" th:text="${project.status}">status</span>
+    </div>
+  </section>
+
+  <section th:if="${project.embed}">
+    <div class="section-head"><h2>Play it here</h2><span class="muted">Loads only when you tap, to keep the page light.</span></div>
+    <div class="panel">
+      <button class="btn primary" type="button" id="load-embed" th:data-src="${project.url}">Load NOCTURNE</button>
+      <div id="embed-slot"></div>
+    </div>
+  </section>
+
+  <div class="section-head"><h2>Timeline</h2></div>
+  <div class="timeline" th:if="${!#lists.isEmpty(entries)}">
+    <article class="entry card" th:each="e : ${entries}">
+      <div class="meta"><span th:text="${e.dateLabel}">date</span><span class="pill" th:text="${e.kind}">kind</span></div>
+      <h3><a th:href="@{/archive/{s}(s=${e.slug})}" th:text="${e.title}">title</a></h3>
+      <p class="muted" th:text="${e.summary}">summary</p>
+    </article>
+  </div>
+  <p class="muted" th:if="${#lists.isEmpty(entries)}">No archive entries for this room yet.</p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

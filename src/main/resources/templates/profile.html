@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${profile.displayName})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div th:replace="~{fragments :: flash}"></div>
+  <section class="panel">
+    <div class="row">
+      <span th:replace="~{fragments :: avatar(${profile}, 'lg')}"></span>
+      <div class="grow">
+        <h1 class="chrome" th:text="${profile.displayName}">Name</h1>
+        <p class="mono muted"><span th:text="'@' + ${profile.username}">@u</span> <span th:replace="~{fragments :: rolebadge(${profile})}"></span>
+          <span th:if="${!profile.enabled}" class="tag lock">SUSPENDED</span></p>
+        <p class="muted" th:text="'Joined ' + ${@fmt.ago(profile.createdAt)}">joined</p>
+      </div>
+    </div>
+    <p th:if="${profile.bio != null}" th:text="${profile.bio}">bio</p>
+    <div class="actions" th:if="${me != null and !isMe}">
+      <form class="inline" method="post" th:action="@{/messages/start}" th:if="${!blockedByMe}">
+        <input type="hidden" name="username" th:value="${profile.username}">
+        <button class="btn primary" type="submit">Message</button>
+      </form>
+      <form class="inline" method="post" th:action="@{/u/{u}/{a}(u=${profile.username},a=${blockedByMe ? 'unblock' : 'block'})}">
+        <button class="btn danger" type="submit" th:text="${blockedByMe ? 'Unblock' : 'Block'}">Block</button>
+      </form>
+    </div>
+    <div class="actions" th:if="${isMe}"><a class="btn" th:href="@{/settings}">Edit profile</a></div>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

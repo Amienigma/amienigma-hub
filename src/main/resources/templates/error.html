@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Error')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <p class="kicker" th:text="'Error ' + ${status}">Error</p>
+  <h1><span class="chrome">Signal</span> <span class="neon">lost</span></h1>
+  <p class="lead" th:text="${message != null and message != '' and status != 500 ? message : 'Something went wrong on our side.'}">message</p>
+  <a class="btn primary" th:href="@{/}">Back to the hub</a>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

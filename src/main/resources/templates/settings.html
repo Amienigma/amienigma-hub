@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Settings')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <h1 class="chrome">Settings</h1>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="grid two">
+    <form class="panel" method="post" th:action="@{/settings/profile}">
+      <h2>Profile</h2>
+      <div class="field"><label for="displayName">Display name</label>
+        <input id="displayName" name="displayName" type="text" required maxlength="48" th:value="${draft_displayName != null ? draft_displayName : me.displayName}"></div>
+      <div class="field"><label for="bio">Bio</label>
+        <textarea id="bio" name="bio" maxlength="500" th:text="${draft_bio != null ? draft_bio : me.bio}"></textarea></div>
+      <button class="btn primary" type="submit">Save profile</button>
+    </form>
+    <div class="panel">
+      <h2>Avatar</h2>
+      <div class="row"><span th:replace="~{fragments :: avatar(${me}, 'lg')}"></span></div>
+      <form method="post" th:action="@{/settings/avatar}" enctype="multipart/form-data">
+        <div class="field"><label for="avatar">Upload image</label>
+          <input id="avatar" name="avatar" type="file" accept="image/png,image/jpeg,image/gif" required>
+          <p class="hint">PNG, JPEG or GIF, up to 512 KB. It's cropped square to 256×256 and re-encoded.</p></div>
+        <button class="btn primary" type="submit">Upload</button>
+      </form>
+      <form th:if="${me.hasAvatar}" method="post" th:action="@{/settings/avatar/remove}" class="actions">
+        <button class="btn danger" type="submit">Remove avatar</button>
+      </form>
+    </div>
+    <form class="panel" method="post" th:action="@{/settings/password}" th:if="${me.passwordHash != null}">
+      <h2>Password</h2>
+      <div class="field"><label for="current">Current password</label><input id="current" name="current" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="next">New password</label><input id="next" name="next" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></div>
+      <div class="field"><label for="confirm">Confirm new password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" required minlength="10" maxlength="128"></div>
+      <button class="btn primary" type="submit">Change password</button>
+    </form>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

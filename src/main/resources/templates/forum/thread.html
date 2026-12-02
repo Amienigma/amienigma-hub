@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${thread.title})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main">
+  <div th:replace="~{fragments :: flash}"></div>
+  <p class="kicker"><a th:href="@{/forum}">Forum</a> / <a th:href="@{/forum/c/{s}(s=${thread.category.slug})}" th:text="${thread.category.name}">c</a></p>
+  <h1 class="thread-title"><span th:if="${thread.deleted}" class="tag lock">DELETED</span><span th:if="${thread.locked}" class="tag lock">LOCKED</span><span class="chrome" th:text="${thread.title}">title</span></h1>
+
+  <div class="row-actions" th:if="${me != null and me.mod}" aria-label="Moderation">
+    <form class="inline" method="post" th:action="@{/mod/thread/{id}/{a}(id=${thread.id},a=${thread.pinned ? 'unpin' : 'pin'})}"><button class="btn small" type="submit" th:text="${thread.pinned ? 'Unpin' : 'Pin'}">Pin</button></form>
+    <form class="inline" method="post" th:action="@{/mod/thread/{id}/{a}(id=${thread.id},a=${thread.locked ? 'unlock' : 'lock'})}"><button class="btn small" type="submit" th:text="${thread.locked ? 'Unlock' : 'Lock'}">Lock</button></form>
+    <form class="inline" method="post" th:action="@{/mod/thread/{id}/{a}(id=${thread.id},a=${thread.deleted ? 'restore' : 'delete'})}"><button class="btn small danger" type="submit" th:text="${thread.deleted ? 'Restore thread' : 'Delete thread'}">Delete</button></form>
+  </div>
+
+  <div class="card">
+    <article class="post" th:each="post : ${posts.content}" th:id="'p' + ${post.id}" th:classappend="${post.deleted} ? 'deleted'">
+      <span th:replace="~{fragments :: avatar(${post.author}, '')}"></span>
+      <div>
+        <div class="head">
+          <a class="name" th:href="@{/u/{u}(u=${post.author.username})}" th:text="${post.author.displayName}">name</a>
+          <span th:replace="~{fragments :: rolebadge(${post.author})}"></span>
+          <span class="muted mono" th:text="'@' + ${post.author.username}">@u</span>
+          <time class="muted" th:datetime="${@fmt.iso(post.createdAt)}" th:title="${@fmt.when(post.createdAt)}" th:text="${@fmt.ago(post.createdAt)}">now</time>
+          <span class="muted" th:if="${post.editedAt != null}">(edited)</span>
+        </div>
+        <div class="body" th:if="${!post.deleted}" th:utext="${post.bodyHtml}">sanitized html</div>
+        <div class="body" th:if="${post.deleted}">This post was deleted.</div>
+        <div class="row-actions" th:if="${!post.deleted and me != null}">
+          <th:block th:if="${forum.canModify(post, principal)}">
+            <a class="btn small ghost" th:href="@{/forum/p/{id}/edit(id=${post.id})}">Edit</a>
+            <form class="inline" method="post" th:action="@{/forum/p/{id}/delete(id=${post.id})}"><button class="btn small danger" type="submit">Delete</button></form>
+          </th:block>
+          <details class="report" th:if="${post.author.id != me.id}">
+            <summary>Report</summary>
+            <form method="post" th:action="@{/forum/p/{id}/report(id=${post.id})}">
+              <label th:for="'reason' + ${post.id}">What's wrong?</label>
+              <input th:id="'reason' + ${post.id}" type="text" name="reason" maxlength="500" placeholder="Spam, harassment, doxxing…">
+              <button class="btn small" type="submit">Send report</button>
+            </form>
+          </details>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <nav class="pager" aria-label="Pages" th:if="${posts.totalPages > 1}">
+    <a class="btn small" th:if="${posts.hasPrevious()}" th:href="@{/forum/t/{id}(id=${thread.id},page=${posts.number - 1})}">← Prev</a>
+    <span class="mono muted" th:text="'Page ' + ${posts.number + 1} + ' of ' + ${posts.totalPages}">1/1</span>
+    <a class="btn small" th:if="${posts.hasNext()}" th:href="@{/forum/t/{id}(id=${thread.id},page=${posts.number + 1})}">Next →</a>
+  </nav>
+
+  <section class="panel" th:if="${me != null and !thread.deleted and (!thread.locked or me.mod)}" aria-labelledby="reply-h">
+    <h2 id="reply-h">Reply</h2>
+    <form method="post" th:action="@{/forum/t/{id}/reply(id=${thread.id})}">
+      <label class="sr-only" for="body">Your reply</label>
+      <textarea id="body" name="body" required maxlength="10000" th:text="${draft_body}" placeholder="Markdown works. Be kind."></textarea>
+      <div class="actions"><button class="btn primary" type="submit">Post reply</button></div>
+    </form>
+  </section>
+  <p th:if="${me == null}" class="muted"><a th:href="@{/login}">Sign in</a> to reply.</p>
+  <p th:if="${me != null and thread.locked and !me.mod}" class="muted">This thread is locked.</p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

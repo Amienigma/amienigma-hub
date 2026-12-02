@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title th:text="${title} + ' · Amienigma Hub'">Amienigma Hub</title>
+  <meta name="description" content="The Original Enigma Studios community hub: Aliicide, DJ Amienigma, Cyroten, NOCTURNE, Amienigma AI, archives, forums and messages.">
+  <meta name="theme-color" content="#03020a">
+  <meta name="color-scheme" content="dark">
+  <meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}">
+  <meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}">
+  <link rel="icon" type="image/png" sizes="32x32" th:href="@{/icons/favicon-32-v2.png}">
+  <link rel="apple-touch-icon" th:href="@{/icons/apple-touch-icon-v2.png}">
+  <link rel="manifest" th:href="@{/manifest.webmanifest(v=2)}">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+
+<header th:fragment="header" class="site-header">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bar">
+    <a class="brand" th:href="@{/}" aria-label="Amienigma Hub home">
+      <img th:src="@{/icons/icon-192-v2.png}" alt="" width="36" height="36">
+      <span><b>Amienigma</b><small>The Original Enigma Studios</small></span>
+    </a>
+    <span class="spacer"></span>
+    <th:block th:if="${me == null}">
+      <a class="btn small ghost" th:href="@{/login}">Sign in</a>
+      <a class="btn small primary" th:href="@{/register}">Join</a>
+    </th:block>
+    <th:block th:if="${me != null}">
+      <a class="me-chip" th:href="@{/u/{u}(u=${me.username})}" th:title="${me.displayName}">
+        <img th:if="${me.hasAvatar}" class="avatar sm" th:src="@{/avatar/{u}(u=${me.username})}" alt="">
+        <span th:unless="${me.hasAvatar}" class="avatar sm" aria-hidden="true" th:text="${me.initial}">A</span>
+        <span class="sr-only" th:text="'Your profile: ' + ${me.displayName}"></span>
+      </a>
+      <form class="inline" th:action="@{/logout}" method="post"><button class="btn small ghost" type="submit">Sign out</button></form>
+    </th:block>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <a th:href="@{/}" th:attr="aria-current=${path == '/' ? 'page' : null}">Hub</a>
+    <a th:href="@{/archive}" th:attr="aria-current=${#strings.startsWith(path ?: '','/archive') ? 'page' : null}">Archive</a>
+    <a th:href="@{/forum}" th:attr="aria-current=${#strings.startsWith(path ?: '','/forum') ? 'page' : null}">Forum</a>
+    <a th:href="@{/studio}" th:attr="aria-current=${path == '/studio' ? 'page' : null}">Studio</a>
+    <a th:href="@{/wall}" th:attr="aria-current=${path == '/wall' ? 'page' : null}">Wall</a>
+    <a th:href="@{/polls}" th:attr="aria-current=${#strings.startsWith(path ?: '','/polls') ? 'page' : null}">Polls</a>
+    <a th:if="${me != null}" th:href="@{/messages}" th:attr="aria-current=${#strings.startsWith(path ?: '','/messages') ? 'page' : null}">
+      Messages <span class="badge" id="unread-badge" th:hidden="${unread == 0}" th:text="${unread}">0</span>
+    </a>
+    <a th:if="${me != null and me.mod}" th:href="@{/mod}" th:attr="aria-current=${path == '/mod' ? 'page' : null}">
+      Mod <span class="badge" th:hidden="${openReports == 0}" th:text="${openReports}">0</span>
+    </a>
+    <a th:if="${me != null}" th:href="@{/settings}" th:attr="aria-current=${path == '/settings' ? 'page' : null}">Settings</a>
+  </nav>
+</header>
+
+<div th:fragment="flash">
+  <div class="flash error" role="alert" th:if="${error != null}" th:text="${error}">error</div>
+  <div class="flash notice" role="status" th:if="${notice != null}" th:text="${notice}">notice</div>
+</div>
+
+<th:block th:fragment="avatar(user, cls)">
+  <img th:if="${user.hasAvatar}" th:class="'avatar ' + ${cls}" th:src="@{/avatar/{u}(u=${user.username})}" alt="" loading="lazy">
+  <span th:unless="${user.hasAvatar}" th:class="'avatar ' + ${cls}" aria-hidden="true" th:text="${user.initial}">A</span>
+</th:block>
+
+<th:block th:fragment="rolebadge(user)">
+  <span th:if="${user.role.name() == 'ADMIN'}" class="tag role">ADMIN</span>
+  <span th:if="${user.role.name() == 'MOD'}" class="tag role">MOD</span>
+</th:block>
+
+<footer th:fragment="footer" class="site">
+  <div class="inner">
+    <span>© The Original Enigma Studios · <span class="chrome">Art survives where systems decay.</span></span>
+    <a href="https://amienigma.github.io/nocturne/" rel="noopener">NOCTURNE</a>
+    <a href="https://amienigma-llm.vercel.app" rel="noopener">Amienigma AI</a>
+    <a href="https://aliicide.art" rel="noopener">Aliicide portal</a>
+    <a href="https://amienigma.art.blog/" rel="noopener">Art blog</a>
+    <a href="https://x.com/imagowithin" rel="noopener">X @imagowithin</a>
+    <a href="https://github.com/Amienigma" rel="noopener">GitHub</a>
+  </div>
+</footer>
+<div th:fragment="pollbody(pv, back)">
+  <h3 th:text="${pv.poll.question}">question</h3>
+  <p class="status-line"><span th:text="${pv.total} + ' votes'">0</span><span th:if="${pv.poll.closed}"> · closed</span></p>
+  <th:block th:if="${pv.voted or pv.poll.closed or me == null}">
+    <div class="bar-result" th:each="r : ${pv.results}" th:classappend="${r.option.id == pv.myOptionId} ? 'mine'">
+      <span class="fill" th:classappend="'w' + ${(r.percent + 2) / 5 * 5}"></span>
+      <span class="label" th:text="${r.option.label}">opt</span><span class="pct" th:text="${r.percent} + '%'">0%</span>
+    </div>
+  </th:block>
+  <form method="post" th:action="@{/polls/{id}/vote(id=${pv.poll.id})}" th:if="${me != null and !pv.poll.closed}">
+    <input type="hidden" name="back" th:value="${back}">
+    <fieldset class="plain" th:unless="${pv.voted}">
+      <legend class="sr-only" th:text="${pv.poll.question}">q</legend>
+      <label class="poll-option" th:each="r : ${pv.results}">
+        <input type="radio" name="option" th:value="${r.option.id}" required><span th:text="${r.option.label}">opt</span>
+      </label>
+    </fieldset>
+    <button class="btn primary small" type="submit" th:unless="${pv.voted}">Vote</button>
+  </form>
+  <p class="muted" th:if="${me == null}"><a th:href="@{/login}">Sign in</a> to vote.</p>
+</div>
+
+<div th:fragment="convlist(conversations, activeId)" class="card dm-list">
+  <ul class="list">
+    <li th:each="cv : ${conversations}">
+      <a class="row" th:classappend="${cv.conversation.id == activeId} ? 'on'" th:href="@{/messages/{id}(id=${cv.conversation.id})}">
+        <span th:replace="~{fragments :: avatar(${cv.other}, 'sm')}"></span>
+        <span class="grow"><span class="title" th:text="${cv.other.displayName}">name</span>
+          <span class="sub"><span th:text="'@' + ${cv.other.username}">@u</span> · <span th:text="${@fmt.ago(cv.conversation.lastMessageAt)}">now</span><span th:if="${cv.blockedByMe}"> · blocked</span></span></span>
+        <span class="badge" th:if="${cv.unread > 0}" th:text="${cv.unread}">1</span>
+      </a>
+    </li>
+    <li th:if="${#lists.isEmpty(conversations)}" class="row muted">No conversations yet.</li>
+  </ul>
+</div>
+</body>
+</html>
