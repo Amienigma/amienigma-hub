@@ -40,7 +40,39 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder(12);
     }
 
+    /** The Pink Bunny Arcade is one self-contained HTML file with inline script and style; its relaxed CSP is scoped here. */
+    static final String ARCADE_CSP = String.join("; ",
+            "default-src 'self'",
+            "script-src 'self' 'unsafe-inline'",
+            "style-src 'self' 'unsafe-inline'",
+            "img-src 'self' data: blob:",
+            "font-src 'self' data:",
+            "connect-src 'self'",
+            "media-src 'self' data: blob:",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'none'",
+            "frame-ancestors 'self'");
+
     @Bean
+    @org.springframework.core.annotation.Order(1)
+    SecurityFilterChain arcadeChain(HttpSecurity http) throws Exception {
+        http.securityMatcher("/arcade/**")
+                .authorizeHttpRequests(a -> a.anyRequest().permitAll())
+                .csrf(c -> c.disable())
+                .requestCache(r -> r.disable())
+                .securityContext(c -> c.disable())
+                .sessionManagement(s -> s.sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.STATELESS))
+                .headers(h -> h
+                        .contentSecurityPolicy(c -> c.policyDirectives(ARCADE_CSP))
+                        .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+                        .frameOptions(f -> f.sameOrigin())
+                        .permissionsPolicyHeader(p -> p.policy("camera=(), microphone=(), geolocation=(), payment=()")));
+        return http.build();
+    }
+
+    @Bean
+    @org.springframework.core.annotation.Order(2)
     SecurityFilterChain filterChain(HttpSecurity http, LoginThrottle throttle, UserRepository userRepo,
                                     ObjectProvider<ClientRegistrationRepository> oauthRepo,
                                     ObjectProvider<HubOAuth2UserService> oauthUsers) throws Exception {
@@ -52,7 +84,7 @@ public class SecurityConfig {
                         "/favicon.ico", "/manifest.webmanifest", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
                         "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
-                        "/login", "/register").permitAll()
+                        "/login", "/register", "/work", "/consolidations").permitAll()
                 .requestMatchers(HttpMethod.POST, "/register").permitAll()
                 .requestMatchers("/ws/**").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")

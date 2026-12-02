@@ -199,6 +199,46 @@ try {
   // profile + settings
   await go(alice.page, `/u/${bob.name}`);
   await shot(alice.page, "11-profile");
+
+  // portfolio: Work, Consolidations, Pink Bunny Arcade (anonymous visitor, phone first)
+  const guest = await newUser("guest", MOBILE);
+  ok("work page loads", (await go(guest.page, "/work")) === 200);
+  const groups = await guest.page.$$eval(".work-group h2", (hs) => hs.map((h) => h.textContent.trim()));
+  const cards = await guest.page.$$eval(".work-card", (cs) => cs.length);
+  ok("work page lists every studio area", ["Music", "Arcade", "Software & AI", "Bots"].every((g) => groups.includes(g)), `${groups.length} areas, ${cards} cards`);
+  ok("work cards link to sites and source", cards >= 20 && (await guest.page.$$eval(".work-card a[href*='github.com/Amienigma/']", (a) => a.length)) >= 10);
+  await shot(guest.page, "12-work");
+  ok("consolidations page loads", (await go(guest.page, "/consolidations")) === 200);
+  const lineage = await guest.page.$eval(".lineage", (e) => e.textContent);
+  ok("lineage shows PINKROOT + translator → Amienigma AI and 808 PIT → NOCTURNE",
+    /PINKROOT/.test(lineage) && /amitranslation/.test(lineage) && /808 PIT/.test(lineage) && /NOCTURNE/.test(lineage) && /108 LOCK/.test(lineage));
+  await shot(guest.page, "13-consolidations");
+  await go(guest.page, "/");
+  ok("home links to Work, Consolidations and the arcade",
+    (await guest.page.$$eval(".hub-doors a", (a) => a.map((x) => x.getAttribute("href")))).join(" ") === "/work /consolidations /arcade/pink-bunny");
+  await shot(guest.page, "14-home-portfolio");
+
+  await guest.page.setViewport(MOBILE);
+  const wide = [];
+  for (const path of ["/", "/work", "/consolidations", "/archive", "/forum", "/studio", "/wall", "/polls", "/login", "/projects/aliicide", "/arcade/pink-bunny"]) {
+    await go(guest.page, path);
+    const [sw, cw] = await guest.page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    if (sw > cw + 1) wide.push(`${path} ${sw}>${cw}`);
+  }
+  ok("no horizontal scroll at 390 px", wide.length === 0, wide.join(", "));
+
+  const before = problems.length;
+  const arcadeStatus = await go(guest.page, "/arcade/pink-bunny");
+  ok("arcade page loads", arcadeStatus === 200);
+  await guest.page.waitForSelector("#btn-start", { visible: true, timeout: 10000 });
+  ok("arcade Start button appears", !!(await guest.page.$("#btn-start")), await guest.page.title());
+  await shot(guest.page, "15-arcade");
+  await guest.page.setViewport(MOBILE);
+  await guest.page.click("#btn-start");
+  await new Promise((r) => setTimeout(r, 1500));
+  const arcadeErrors = problems.slice(before).filter((p) => p.startsWith("guest"));
+  ok("arcade runs with no console errors", arcadeErrors.length === 0, arcadeErrors.join(" | "));
+  ok("arcade works without a session cookie", !(await guest.page.cookies()).some((c) => c.name === "SESSION"));
 } catch (e) {
   ok("smoke run completed without exceptions", false, e.stack);
 } finally {

@@ -3,6 +3,7 @@ package com.amienigma.hub.web;
 import com.amienigma.hub.repo.ProjectRepository;
 import com.amienigma.hub.security.HubPrincipal;
 import com.amienigma.hub.service.*;
+import com.amienigma.hub.work.WorkCatalog;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,9 +17,12 @@ public class HomeController {
     private final ForumService forum;
     private final WallService wall;
     private final PollService polls;
+    private final WorkCatalog work;
 
-    public HomeController(ProjectRepository projects, ArchiveService archive, ForumService forum, WallService wall, PollService polls) {
+    public HomeController(ProjectRepository projects, ArchiveService archive, ForumService forum, WallService wall, PollService polls,
+                          WorkCatalog work) {
         this.projects = projects; this.archive = archive; this.forum = forum; this.wall = wall; this.polls = polls;
+        this.work = work;
     }
 
     @GetMapping("/")
@@ -30,6 +34,7 @@ public class HomeController {
         var all = archive.search(null, null, null, null);
         model.addAttribute("recentArchive", all.subList(Math.max(0, all.size() - 4), all.size()).reversed());
         model.addAttribute("archiveCount", all.size());
+        model.addAttribute("workCount", work.projectCount());
         return "home";
     }
 

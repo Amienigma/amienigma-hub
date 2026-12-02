@@ -1,0 +1,357 @@
+{
+ "groups": [
+  {
+   "slug": "music",
+   "title": "Music",
+   "blurb": "The sound side of the studio. Aliicide keeps its own portal; the hub links out to it.",
+   "items": [
+    {
+     "name": "Aliicide",
+     "kind": "Music · flagship",
+     "status": "live",
+     "description": "Dark EDM, witch house, cloud rap and chopped & screwed; home of the Pink Bunny series. Started 2016, reanimated in 2026.",
+     "site": "https://aliicide.art",
+     "siteLabel": "Aliicide portal",
+     "hubPath": "/projects/aliicide",
+     "links": [
+      {
+       "label": "Bandcamp",
+       "url": "https://aliicideofficial.bandcamp.com"
+      },
+      {
+       "label": "Original Bandcamp",
+       "url": "https://aliicide.bandcamp.com"
+      }
+     ]
+    },
+    {
+     "name": "DJ Amienigma",
+     "kind": "Music",
+     "status": "live",
+     "description": "Trap and hip-hop sketches: nine SoundCloud tracks released Apr 29 – May 22, 2026.",
+     "site": "https://soundcloud.com/amienigma",
+     "siteLabel": "SoundCloud",
+     "hubPath": "/projects/dj-amienigma"
+    },
+    {
+     "name": "Cyroten",
+     "kind": "Music · archive",
+     "status": "archive",
+     "description": "One-man atmospheric black metal from Florida, 2015–2019, plus the Rocio remaster (June 2026).",
+     "site": "https://amienigma.art.blog/cyroten/",
+     "siteLabel": "Cyroten on the art blog",
+     "hubPath": "/projects/cyroten"
+    }
+   ]
+  },
+  {
+   "slug": "arcade",
+   "title": "Arcade",
+   "blurb": "Games you can play right here on the hub.",
+   "items": [
+    {
+     "name": "Aliicide Pink Bunny Arcade",
+     "kind": "HTML5 game · by Aliicide",
+     "status": "live",
+     "description": "A Pink Bunny arcade game credited to Aliicide. It lives on the hub for now; it is not on aliicide.art yet.",
+     "site": "/arcade/pink-bunny",
+     "siteLabel": "Play it",
+     "internal": true
+    }
+   ]
+  },
+  {
+   "slug": "software",
+   "title": "Software & AI",
+   "blurb": "Live apps and tools, most with public source on GitHub.",
+   "items": [
+    {
+     "name": "Amienigma AI",
+     "kind": "App · flagship",
+     "status": "live",
+     "description": "Ask anything. Create images. The hosted studio with server-side chat, PINKROOT at /pinkroot and the attachment translator at /translator.",
+     "site": "https://amienigma-llm.vercel.app",
+     "repo": "https://github.com/Amienigma/amienigma-llm",
+     "hubPath": "/projects/amienigma-ai"
+    },
+    {
+     "name": "NOCTURNE × 808 PIT",
+     "kind": "App · flagship",
+     "status": "live",
+     "description": "Browser beat-making studio: 808 subs, Memphis chords, synth, trap drums and a 12-track sequencer. All Web Audio.",
+     "site": "https://amienigma.github.io/nocturne/",
+     "repo": "https://github.com/Amienigma/nocturne",
+     "hubPath": "/projects/nocturne"
+    },
+    {
+     "name": "108 LOCK",
+     "kind": "App · design law",
+     "status": "live",
+     "description": "Teal weather, magenta pulse, analog grain, and one true object from the day.",
+     "site": "https://108-lock.vercel.app",
+     "repo": "https://github.com/Amienigma/108-lock",
+     "hubPath": "/projects/108-lock"
+    },
+    {
+     "name": "Amienigma Hub",
+     "kind": "Community site · this hub",
+     "status": "live",
+     "description": "Java 21 / Spring Boot hub with the archive, forums, DMs, wall, polls and a C++ → WebAssembly studio toy.",
+     "site": "https://amienigma-hub.vercel.app",
+     "repo": "https://github.com/Amienigma/amienigma-hub"
+    },
+    {
+     "name": "The Candlelit Boards",
+     "kind": "Forum · C++ → WASM",
+     "status": "live",
+     "description": "A 1998-style Aliicide message board whose engine is C++17 compiled to WebAssembly.",
+     "site": "https://aliicide-forum.vercel.app",
+     "hubPath": "/projects/candlelit-boards"
+    },
+    {
+     "name": "Spec Ledger",
+     "kind": "Demo",
+     "status": "live",
+     "description": "Sourced comparison of iPhone 17 Pro, Galaxy S26, Nothing Phone (3) and Huawei Pura 80 Pro. Unverified specs stay labeled.",
+     "site": "https://ui-demo-interactive.vercel.app",
+     "repo": "https://github.com/Amienigma/UI-Demo-interactive"
+    },
+    {
+     "name": "SkinLab",
+     "kind": "Demo",
+     "status": "live",
+     "description": "Interactive phone skins — Harmony, One UI and iOS, under glass.",
+     "site": "https://amienigma-ui-skinlab.vercel.app",
+     "repo": "https://github.com/Amienigma/amienigma-ui-skinlab"
+    },
+    {
+     "name": "Vault DB",
+     "kind": "Tool",
+     "status": "live",
+     "description": "Drop CSV/JSON files, parse, validate, store in Postgres JSONB, query and stats.",
+     "site": "https://vault-db-one.vercel.app",
+     "repo": "https://github.com/Amienigma/vault-db"
+    },
+    {
+     "name": "NOCTIS OS — Galaxy Edition",
+     "kind": "Android launcher",
+     "status": "live",
+     "description": "A Kotlin + Jetpack Compose Android launcher.",
+     "site": "https://noctis-orcin.vercel.app",
+     "repo": "https://github.com/Amienigma/noctis"
+    },
+    {
+     "name": "HarmonyOS NEXT simulator",
+     "kind": "Demo",
+     "status": "live",
+     "description": "HarmonyOS NEXT phone and tablet simulator in a single HTML file.",
+     "site": "https://racing-aspen-9q0629d.tmp.now",
+     "repo": "https://github.com/Amienigma/harmonyos-next"
+    },
+    {
+     "name": "HTML Runtime",
+     "kind": "Tool",
+     "status": "live",
+     "description": "Run offline HTML, CSS and JavaScript as local apps.",
+     "site": "https://flying-valley-e26lew0.vercel.app",
+     "repo": "https://github.com/Amienigma/amienigmahtml"
+    }
+   ]
+  },
+  {
+   "slug": "bots",
+   "title": "Bots",
+   "blurb": "Public Telegram bots.",
+   "items": [
+    {
+     "name": "BorderlineAmiBot",
+     "kind": "Telegram bot",
+     "status": "live",
+     "description": "Public bot for personality-disorder research.",
+     "site": "https://t.me/BorderlineAmiBot",
+     "siteLabel": "@BorderlineAmiBot"
+    },
+    {
+     "name": "SorianoBot",
+     "kind": "Telegram bot",
+     "status": "live",
+     "description": "SorianoBot on Telegram.",
+     "site": "https://t.me/SorianoLiminalBot",
+     "siteLabel": "@SorianoLiminalBot"
+    }
+   ]
+  },
+  {
+   "slug": "archives",
+   "title": "Archives, lore & editorial",
+   "blurb": "Digital archaeology, worldbuilding and the written side.",
+   "items": [
+    {
+     "name": "The Archive of Rooms",
+     "kind": "Archive",
+     "status": "live",
+     "description": "A standalone archive experience, part of the digital-archaeology thread.",
+     "site": "https://archive-of-rooms.vercel.app",
+     "repo": "https://github.com/Amienigma/archive-of-rooms",
+     "hubPath": "/projects/archive-of-rooms"
+    },
+    {
+     "name": "Atlas of Rooms",
+     "kind": "Reference",
+     "status": "live",
+     "description": "Searchable plain-language reference of mental health conditions with ICD-10 codes.",
+     "site": "https://atlas-of-rooms.vercel.app",
+     "repo": "https://github.com/Amienigma/atlas-of-rooms"
+    },
+    {
+     "name": "Amienigma art blog",
+     "kind": "Editorial",
+     "status": "live",
+     "description": "Art, information and things of neglect: essays, timelines and Dallas night photography.",
+     "site": "https://amienigma.art.blog/",
+     "repo": "https://github.com/Amienigma/Amienigma"
+    },
+    {
+     "name": "Nativerse · Neglect Archive",
+     "kind": "Lore seed",
+     "status": "lore",
+     "description": "Worldbuilding language, not a product. Art survives where systems decay.",
+     "repo": "https://github.com/Amienigma/Amienigma---A-Nativerse",
+     "hubPath": "/projects/neglect-archive"
+    },
+    {
+     "name": "X · @imagowithin",
+     "kind": "Social · its own property",
+     "status": "live",
+     "description": "The social signal. Its own identity; linked out, not merged into the hub.",
+     "site": "https://x.com/imagowithin",
+     "siteLabel": "@imagowithin"
+    }
+   ]
+  },
+  {
+   "slug": "archived",
+   "title": "Archived & merged",
+   "blurb": "Retired repos. Their work lives on in the projects they were folded into.",
+   "items": [
+    {
+     "name": "PINKROOT",
+     "kind": "Archived Nov 10, 2026",
+     "status": "consolidated",
+     "description": "I remember every moment with you. Now a route inside Amienigma AI.",
+     "site": "https://amienigma-llm.vercel.app/pinkroot",
+     "siteLabel": "/pinkroot",
+     "repo": "https://github.com/Amienigma/pinkroot"
+    },
+    {
+     "name": "Attachment Translator",
+     "kind": "Archived Nov 10, 2026",
+     "status": "consolidated",
+     "description": "Now part of Amienigma AI.",
+     "site": "https://amienigma-llm.vercel.app/translator",
+     "siteLabel": "/translator",
+     "repo": "https://github.com/Amienigma/amitranslation"
+    },
+    {
+     "name": "808 PIT",
+     "kind": "Archived Nov 10, 2026",
+     "status": "consolidated",
+     "description": "The Atlanta/Memphis Web Audio soundboard; now part of NOCTURNE × 808 PIT. The old link redirects.",
+     "site": "https://amienigma.github.io/nocturne/",
+     "siteLabel": "NOCTURNE × 808 PIT",
+     "repo": "https://github.com/Amienigma/demo-soundboard"
+    },
+    {
+     "name": "amienigma_ai",
+     "kind": "Archived Nov 10, 2026",
+     "status": "archived",
+     "description": "Vision notebook for Archive Intelligence — not the shipping product. The product is Amienigma AI.",
+     "repo": "https://github.com/Amienigma/amienigma_ai"
+    }
+   ]
+  }
+ ],
+ "consolidations": [
+  {
+   "date": "Nov 10, 2026",
+   "title": "One AI studio",
+   "from": [
+    {
+     "name": "PINKROOT",
+     "repo": "https://github.com/Amienigma/pinkroot"
+    },
+    {
+     "name": "Attachment Translator (amitranslation)",
+     "repo": "https://github.com/Amienigma/amitranslation"
+    }
+   ],
+   "into": {
+    "name": "Amienigma AI (amienigma-llm)",
+    "url": "https://amienigma-llm.vercel.app",
+    "repo": "https://github.com/Amienigma/amienigma-llm"
+   },
+   "note": "Both repos archived; their apps now live at /pinkroot and /translator."
+  },
+  {
+   "date": "Nov 10, 2026",
+   "title": "One beat lab",
+   "from": [
+    {
+     "name": "808 PIT (demo-soundboard)",
+     "repo": "https://github.com/Amienigma/demo-soundboard"
+    }
+   ],
+   "into": {
+    "name": "NOCTURNE × 808 PIT",
+    "url": "https://amienigma.github.io/nocturne/",
+    "repo": "https://github.com/Amienigma/nocturne"
+   },
+   "note": "808 PIT's sound design merged into NOCTURNE's sequencer; the old 808 PIT site redirects there."
+  },
+  {
+   "date": "Nov 10, 2026",
+   "title": "Notebook retired",
+   "from": [
+    {
+     "name": "amienigma_ai (vision notebook)",
+     "repo": "https://github.com/Amienigma/amienigma_ai"
+    }
+   ],
+   "into": {
+    "name": "Amienigma AI (amienigma-llm)",
+    "url": "https://amienigma-llm.vercel.app",
+    "repo": "https://github.com/Amienigma/amienigma-llm"
+   },
+   "note": "Archived; the shipping product is amienigma-llm."
+  },
+  {
+   "date": null,
+   "title": "Renamed",
+   "from": [
+    {
+     "name": "amienigma-flagship-mobile-ui-demo"
+    }
+   ],
+   "into": {
+    "name": "108 LOCK",
+    "url": "https://108-lock.vercel.app",
+    "repo": "https://github.com/Amienigma/108-lock"
+   },
+   "note": "The flagship mobile UI repo became 108-lock; the old GitHub address redirects."
+  },
+  {
+   "date": "Nov 2026",
+   "title": "Kept as lore",
+   "from": [
+    {
+     "name": "Amienigma — A Nativerse"
+    }
+   ],
+   "into": {
+    "name": "Neglect Archive lore seed",
+    "repo": "https://github.com/Amienigma/Amienigma---A-Nativerse"
+   },
+   "note": "Kept active through the November cleanup as worldbuilding language, not a product."
+  }
+ ]
+}

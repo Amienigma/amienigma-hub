@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title th:text="${title} + ' · Amienigma Hub'">Amienigma Hub</title>
   <meta name="description" content="The Original Enigma Studios community hub: Aliicide, DJ Amienigma, Cyroten, NOCTURNE, Amienigma AI, archives, forums and messages.">
-  <meta name="theme-color" content="#03020a">
+  <meta name="theme-color" content="#070306">
   <meta name="color-scheme" content="dark">
   <meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}">
   <meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}">
@@ -40,9 +40,12 @@
   </div>
   <nav class="nav" aria-label="Main">
     <a th:href="@{/}" th:attr="aria-current=${path == '/' ? 'page' : null}">Hub</a>
+    <a th:href="@{/work}" th:attr="aria-current=${path == '/work' ? 'page' : null}">Work</a>
+    <a th:href="@{/consolidations}" th:attr="aria-current=${path == '/consolidations' ? 'page' : null}">Lineage</a>
     <a th:href="@{/archive}" th:attr="aria-current=${#strings.startsWith(path ?: '','/archive') ? 'page' : null}">Archive</a>
     <a th:href="@{/forum}" th:attr="aria-current=${#strings.startsWith(path ?: '','/forum') ? 'page' : null}">Forum</a>
     <a th:href="@{/studio}" th:attr="aria-current=${path == '/studio' ? 'page' : null}">Studio</a>
+    <a th:href="@{/arcade/pink-bunny}">Arcade</a>
     <a th:href="@{/wall}" th:attr="aria-current=${path == '/wall' ? 'page' : null}">Wall</a>
     <a th:href="@{/polls}" th:attr="aria-current=${#strings.startsWith(path ?: '','/polls') ? 'page' : null}">Polls</a>
     <a th:if="${me != null}" th:href="@{/messages}" th:attr="aria-current=${#strings.startsWith(path ?: '','/messages') ? 'page' : null}">
@@ -73,6 +76,7 @@
 <footer th:fragment="footer" class="site">
   <div class="inner">
     <span>© The Original Enigma Studios · <span class="chrome">Art survives where systems decay.</span></span>
+    <a th:href="@{/work}">All work</a>
     <a href="https://amienigma.github.io/nocturne/" rel="noopener">NOCTURNE</a>
     <a href="https://amienigma-llm.vercel.app" rel="noopener">Amienigma AI</a>
     <a href="https://aliicide.art" rel="noopener">Aliicide portal</a>

@@ -14,7 +14,10 @@ engine is **C++ compiled to WebAssembly**.
 - **Views:** server-rendered Thymeleaf, ~13 KB of hand-written JS, no framework, no build step
 - **Interactive:** `wasm/step808.cpp` → Emscripten → `static/wasm/step808.{js,wasm}` (~18 KB)
 
-Content is seeded from `src/main/resources/seed/*.json` (see [`docs/content-map.md`](docs/content-map.md)).
+Content is seeded from `src/main/resources/seed/*.json` (see [`docs/content-map.md`](docs/content-map.md)). The `/work` portfolio and the
+`/consolidations` lineage are read from [`src/main/resources/work/work.json`](src/main/resources/work/work.json): edit that file to add
+or update a project. The Aliicide Pink Bunny Arcade is a self-contained page at `static/arcade/pink-bunny/index.html`
+(served at `/arcade/pink-bunny` with its own CSP, scoped to `/arcade/**`).
 
 ## Site map
 
@@ -22,6 +25,9 @@ Content is seeded from `src/main/resources/seed/*.json` (see [`docs/content-map.
 |---|---|---|
 | `/` | Hub: hero, project cards, latest threads, archive picks, current poll, wall | everyone |
 | `/projects/{slug}` | One project with its timeline; NOCTURNE embeds on tap | everyone |
+| `/work` | Every public project by studio area, with site + source links | everyone |
+| `/consolidations` | What merged into what, and when | everyone |
+| `/arcade/pink-bunny` | Aliicide Pink Bunny Arcade (HTML5 game) | everyone |
 | `/archive` | Timeline grouped by year; search, project, era and tag filters | everyone |
 | `/archive/{slug}` | One entry with source link and related entries | everyone |
 | `/forum`, `/forum/c/{slug}`, `/forum/t/{id}` | Boards, paginated threads and posts (Markdown, sanitized) | read: everyone |
@@ -119,10 +125,12 @@ src/main/java/com/amienigma/hub/
   service/     business logic (forum, messages, polls, archive, seeding, rate limiting)
   security/    Spring Security config, login throttle, OAuth, admin bootstrap
   web/         MVC controllers and view helpers
+  work/        portfolio catalog (reads work/work.json)
   ws/          WebSocket/STOMP config and DM push
 src/main/resources/
   db/migration/  Flyway SQL (H2 + Postgres)
   seed/          projects.json, archive.json
+  work/          work.json (portfolio + consolidations)
   templates/     Thymeleaf views
   static/        css, js, wasm, icons, fonts (OFL), vendor/stompjs (Apache-2.0)
 src/test/        unit + integration tests

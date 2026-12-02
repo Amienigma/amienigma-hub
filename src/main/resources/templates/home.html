@@ -12,12 +12,28 @@
     <img class="portrait" th:src="@{/icons/icon-512-v2.png}" alt="amienigma neon logo" width="180" height="180">
     <p class="kicker">The Original Enigma Studios · Dallas ↔ São Paulo</p>
     <h1 id="hero-title"><span class="chrome">This is not a portfolio.</span><br><span class="neon">This is a corridor.</span></h1>
-    <p class="lead">Aliicide, DJ Amienigma, Cyroten, NOCTURNE × 808 PIT, Amienigma AI and 108 LOCK under one roof, with a living archive, forums, messages and a C++ studio toy you can play right here.</p>
+    <p class="lead">Aliicide, DJ Amienigma, Cyroten, NOCTURNE × 808 PIT, Amienigma AI and 108 LOCK under one roof, with the full body of work, its lineage, a living archive, forums, messages, the Pink Bunny Arcade and a C++ studio toy you can play right here.</p>
     <div class="actions">
-      <a class="btn primary" th:href="@{/studio}">Play the 808 toy</a>
-      <a class="btn" th:href="@{/archive}">Open the archive</a>
-      <a class="btn ghost" th:href="@{/forum}">Forum</a>
+      <a class="btn primary" th:href="@{/work}">See all the work</a>
+      <a class="btn" th:href="@{/arcade/pink-bunny}">Play Pink Bunny Arcade</a>
+      <a class="btn" th:href="@{/studio}">Play the 808 toy</a>
+      <a class="btn ghost" th:href="@{/archive}">Open the archive</a>
     </div>
+  </section>
+
+  <section class="grid three hub-doors" aria-label="Start here">
+    <a class="card link door" th:href="@{/work}">
+      <p class="kicker">Portfolio</p><h3>The Work</h3>
+      <p class="muted" th:text="${workCount} + ' public projects by studio area: music, arcade, software & AI, bots, archives.'">projects</p>
+    </a>
+    <a class="card link door" th:href="@{/consolidations}">
+      <p class="kicker">Lineage</p><h3>Consolidations</h3>
+      <p class="muted">PINKROOT + the translator → Amienigma AI. 808 PIT → NOCTURNE. What merged into what, and when.</p>
+    </a>
+    <a class="card link door" th:href="@{/arcade/pink-bunny}">
+      <p class="kicker">Arcade · by Aliicide</p><h3>Pink Bunny Arcade</h3>
+      <p class="muted">An Aliicide HTML5 game, playable right here on the hub.</p>
+    </a>
   </section>
 
   <div class="section-head"><h2>Projects</h2><span class="muted mono" th:text="${#lists.size(projects)} + ' rooms'">rooms</span></div>

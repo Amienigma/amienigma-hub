@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Consolidations')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="lineage-page">
+  <section class="hero arch" aria-labelledby="lin-title">
+    <p class="kicker">Lineage · the November 2026 cleanup</p>
+    <h1 id="lin-title"><span class="chrome">Consolidations</span></h1>
+    <p class="lead">Fewer rooms, deeper ones. Old repos were archived, not erased: each one now lives inside the project it was folded into.</p>
+    <p class="status-line"><a th:href="@{/work}">← All work</a></p>
+  </section>
+
+  <ol class="lineage">
+    <li class="card lineage-item" th:each="c : ${consolidations}">
+      <p class="kicker"><span th:if="${c.date != null}" th:text="${c.date} + ' · '">date · </span><span th:text="${c.title}">title</span></p>
+      <div class="flow">
+        <ul class="from">
+          <li th:each="f : ${c.from}">
+            <a th:if="${f.repo != null}" th:href="${f.repo}" rel="noopener" target="_blank" th:text="${f.name}">old</a>
+            <span th:if="${f.repo == null}" th:text="${f.name}">old</span>
+          </li>
+        </ul>
+        <span class="arrow" aria-hidden="true">→</span><span class="sr-only">became</span>
+        <div class="into">
+          <a th:if="${c.into.url != null}" th:href="${c.into.url}" rel="noopener" target="_blank" th:text="${c.into.name}">new</a>
+          <span th:if="${c.into.url == null}" th:text="${c.into.name}">new</span>
+          <a th:if="${c.into.repo != null}" class="pill" th:href="${c.into.repo}" rel="noopener" target="_blank">source</a>
+        </div>
+      </div>
+      <p class="muted" th:text="${c.note}">note</p>
+    </li>
+  </ol>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

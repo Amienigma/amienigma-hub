@@ -22,3 +22,7 @@
   that overwrites them (Vercel, Render, Fly, Railway, Caddy, nginx), or set the strategy to `none`.
 
 Report vulnerabilities privately via GitHub Security Advisories on this repository.
+
+- The Pink Bunny Arcade (`/arcade/**`) is a single self-contained HTML file with inline script and style. It has its own
+  stateless security chain with a relaxed CSP (`'unsafe-inline'` for script/style, `frame-ancestors 'self'`); every
+  other path keeps the strict policy above.

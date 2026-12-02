@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Work')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="work-page">
+  <section class="hero arch" aria-labelledby="work-title">
+    <p class="kicker">The Original Enigma Studios · all public work</p>
+    <h1 id="work-title"><span class="chrome">The Work</span></h1>
+    <p class="lead">Every public project under the Amienigma umbrella: music, games, apps, bots and archives.
+      Aliicide and @imagowithin keep their own homes; these cards link out to them.</p>
+    <p class="status-line"><span th:text="${projectCount} + ' projects'">0 projects</span> · <span th:text="${liveCount} + ' live'">0 live</span> ·
+      <a th:href="@{/consolidations}">See what merged into what →</a></p>
+    <nav class="pill-row" aria-label="Studio areas">
+      <a class="pill" th:each="g : ${groups}" th:href="'#' + ${g.slug}" th:text="${g.title}">area</a>
+    </nav>
+  </section>
+
+  <section class="work-group" th:each="g : ${groups}" th:id="${g.slug}" th:attr="aria-labelledby=${'h-' + g.slug}">
+    <div class="section-head"><h2 th:id="${'h-' + g.slug}" th:text="${g.title}">Area</h2><span class="muted" th:text="${g.blurb}">blurb</span></div>
+    <div class="grid three">
+      <article class="card work-card" th:each="i : ${g.items}" th:classappend="'st-' + ${i.status}">
+        <p class="kicker" th:text="${i.kind}">kind</p>
+        <h3 th:text="${i.name}">Name</h3>
+        <p class="muted" th:text="${i.description}">description</p>
+        <p class="work-links">
+          <span class="pill status" th:text="${i.statusLabel}">Live</span>
+          <a th:if="${i.site != null and i.internal}" class="btn small primary" th:href="@{${i.site}}" th:text="${i.siteLabel != null ? i.siteLabel : 'Open'}">Open</a>
+          <a th:if="${i.site != null and !i.internal}" class="btn small" th:href="${i.site}" rel="noopener" target="_blank"><span th:text="${i.siteLabel != null ? i.siteLabel : 'Site'}">Site</span> ↗</a>
+          <a th:if="${i.repo != null}" class="btn small ghost" th:href="${i.repo}" rel="noopener" target="_blank">Source ↗</a>
+          <a th:each="l : ${i.links}" class="btn small ghost" th:href="${l.url}" rel="noopener" target="_blank"><span th:text="${l.label}">link</span> ↗</a>
+          <a th:if="${i.hubPath != null}" class="btn small ghost" th:href="@{${i.hubPath}}">Timeline</a>
+        </p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
