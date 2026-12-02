@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${app.name})}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="app-portal" th:classappend="'accent-' + ${app.accent}">
+  <p class="kicker"><a th:href="@{/apps}">Apps</a> / <span th:text="${app.kicker}">kind</span></p>
+  <section class="panel project" th:classappend="'accent-' + ${app.accent}">
+    <h1 class="chrome" th:text="${app.name}">Name</h1>
+    <p class="lead" th:text="${app.tagline}">tagline</p>
+    <p th:text="${app.description}">desc</p>
+    <div class="actions">
+      <a class="btn primary" th:href="${app.url}" rel="noopener" target="_blank">Open in its own tab ↗</a>
+      <a th:if="${app.repo != null}" class="btn ghost" th:href="${app.repo}" rel="noopener" target="_blank">Source ↗</a>
+      <a th:if="${app.hubPath != null}" class="btn ghost" th:href="@{${app.hubPath}}">Timeline</a>
+    </div>
+  </section>
+
+  <section th:if="${app.framed}" class="app-embed" aria-label="Live app">
+    <div class="section-head">
+      <h2>Run it here</h2>
+      <span class="muted">The app stays on its own site; this page frames it. For the full experience, open it in its own tab.</span>
+    </div>
+    <iframe class="embed-frame app-frame" th:src="${app.url}" th:title="${app.name}"
+            loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            allow="fullscreen"></iframe>
+  </section>
+  <p class="muted" th:if="${!app.framed}">This app can't be framed here, so use the button above to open it in its own tab.</p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

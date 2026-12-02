@@ -22,6 +22,7 @@ class WorkPagesTest extends TestSupport {
             assertThat(i.description()).isNotBlank();
             if (i.site() != null) assertThat(i.site()).matches(i.internal() ? "^/[a-z0-9/-]+$" : "^https://.+");
             if (i.repo() != null) assertThat(i.repo()).startsWith("https://github.com/Amienigma/");
+            if (i.appPath() != null) assertThat(i.appPath()).matches("^/apps/[a-z0-9-]+$");
         }));
         assertThat(work.consolidations()).isNotEmpty();
     }
@@ -52,6 +53,37 @@ class WorkPagesTest extends TestSupport {
                 .andExpect(header().doesNotExist("Set-Cookie"));
         // the relaxation never leaks to the rest of the site
         mvc.perform(get("/studio")).andExpect(status().isOk())
+                .andExpect(header().string("Content-Security-Policy", not(containsString("unsafe-inline"))));
+    }
+
+    @Test
+    void featuredAppsHavePublicPortalPagesAndAllowlistedEmbeds() throws Exception {
+        assertThat(work.apps()).extracting(WorkCatalog.App::slug)
+                .containsExactly("amienigma-ai", "108-lock", "html-runtime");
+        work.apps().forEach(a -> assertThat(WorkCatalog.canEmbed(a.url())).isTrue());
+        mvc.perform(get("/apps")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/apps/amienigma-ai\"")))
+                .andExpect(content().string(containsString("href=\"/apps/108-lock\"")))
+                .andExpect(content().string(containsString("href=\"/apps/html-runtime\"")));
+        mvc.perform(get("/apps/amienigma-ai")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("https://amienigma-llm.vercel.app")))
+                .andExpect(content().string(containsString("src=\"https://amienigma-llm.vercel.app\"")))
+                .andExpect(header().string("Content-Security-Policy", containsString("https://amienigma-llm.vercel.app")));
+        mvc.perform(get("/apps/108-lock")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("src=\"https://108-lock.vercel.app\"")));
+        mvc.perform(get("/apps/html-runtime")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("HTML Runtime")))
+                .andExpect(content().string(containsString("src=\"https://flying-valley-e26lew0.vercel.app\"")));
+        mvc.perform(get("/apps/not-an-app")).andExpect(status().isNotFound());
+        mvc.perform(get("/")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("id=\"featured-apps\"")))
+                .andExpect(content().string(containsString("href=\"/apps/amienigma-ai\"")));
+        mvc.perform(get("/work")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/apps/amienigma-ai\"")))
+                .andExpect(content().string(containsString("HTML Runtime")));
+        // framing is allowlisted; the Hub itself still refuses to be framed
+        mvc.perform(get("/apps/amienigma-ai"))
+                .andExpect(header().string("Content-Security-Policy", containsString("frame-ancestors 'none'")))
                 .andExpect(header().string("Content-Security-Policy", not(containsString("unsafe-inline"))));
     }
 }

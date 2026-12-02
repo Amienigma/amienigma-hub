@@ -40,6 +40,7 @@
   </div>
   <nav class="nav" aria-label="Main">
     <a th:href="@{/}" th:attr="aria-current=${path == '/' ? 'page' : null}">Hub</a>
+    <a th:href="@{/apps}" th:attr="aria-current=${#strings.startsWith(path ?: '','/apps') ? 'page' : null}">Apps</a>
     <a th:href="@{/work}" th:attr="aria-current=${path == '/work' ? 'page' : null}">Work</a>
     <a th:href="@{/consolidations}" th:attr="aria-current=${path == '/consolidations' ? 'page' : null}">Lineage</a>
     <a th:href="@{/archive}" th:attr="aria-current=${#strings.startsWith(path ?: '','/archive') ? 'page' : null}">Archive</a>

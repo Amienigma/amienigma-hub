@@ -8,19 +8,30 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.net.URI;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 /**
- * The public portfolio: every public project grouped by studio area, plus the consolidation lineage.
- * Read once from {@code classpath:work/work.json}; edit that file to update the Work and Consolidations pages.
+ * The public portfolio: every public project grouped by studio area, the consolidation lineage,
+ * and the featured studio apps that have their own /apps/{slug} portal pages.
+ * Read once from {@code classpath:work/work.json}.
  */
 @Component
 public class WorkCatalog {
 
+    /** Origins the Hub is allowed to embed. Anything else is linked out. */
+    public static final Set<String> EMBED_ORIGINS = Set.of(
+            "https://amienigma.github.io",
+            "https://amienigma-llm.vercel.app",
+            "https://108-lock.vercel.app",
+            "https://flying-valley-e26lew0.vercel.app");
+
     public record Link(String label, String url) {}
 
     public record Item(String name, String kind, String status, String description, String site, String siteLabel,
-                       String repo, String hubPath, boolean internal, List<Link> links) {
+                       String repo, String hubPath, String appPath, boolean internal, List<Link> links) {
         public List<Link> links() { return links == null ? List.of() : links; }
         public String statusLabel() {
             return switch (status == null ? "" : status) {
@@ -40,7 +51,12 @@ public class WorkCatalog {
 
     public record Consolidation(String date, String title, List<Node> from, Node into, String note) {}
 
-    public record Catalog(List<Group> groups, List<Consolidation> consolidations) {}
+    public record App(String slug, String name, String kicker, String tagline, String description,
+                      String url, String repo, boolean embed, String accent, String hubPath) {
+        public boolean framed() { return embed && canEmbed(url); }
+    }
+
+    public record Catalog(List<Group> groups, List<Consolidation> consolidations, List<App> apps) {}
 
     private final Catalog catalog;
 
@@ -51,15 +67,38 @@ public class WorkCatalog {
         } catch (IOException e) {
             throw new UncheckedIOException("work/work.json could not be read", e);
         }
+        for (App a : catalog.apps()) {
+            if (a.slug() == null || !a.slug().matches("^[a-z0-9-]+$")) {
+                throw new IllegalStateException("invalid app slug: " + a.slug());
+            }
+            if (a.url() == null || !a.url().startsWith("https://")) {
+                throw new IllegalStateException("app " + a.slug() + " needs an https URL");
+            }
+        }
     }
 
     public List<Group> groups() { return catalog.groups(); }
 
     public List<Consolidation> consolidations() { return catalog.consolidations(); }
 
+    public List<App> apps() { return catalog.apps(); }
+
+    public Optional<App> findApp(String slug) {
+        return catalog.apps().stream().filter(a -> a.slug().equals(slug)).findFirst();
+    }
+
     public int projectCount() { return catalog.groups().stream().mapToInt(g -> g.items().size()).sum(); }
 
     public long liveCount() {
         return catalog.groups().stream().flatMap(g -> g.items().stream()).filter(i -> "live".equals(i.status())).count();
+    }
+
+    public static boolean canEmbed(String url) {
+        if (url == null || !url.startsWith("https://")) return false;
+        try {
+            return EMBED_ORIGINS.contains(URI.create(url).getScheme() + "://" + URI.create(url).getAuthority());
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 }

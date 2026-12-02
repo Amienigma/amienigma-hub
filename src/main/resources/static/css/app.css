@@ -341,3 +341,9 @@ a.pill.on { border-color: var(--neon); color: var(--fg); }
 pre.doc-text { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; max-width: 100%;
   background: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px;
   font: 13px/1.55 var(--mono); color: #ecdde4; }
+
+/* featured studio apps + /apps portal */
+.featured-apps .door { min-height: 100%; }
+.app-embed { margin-top: 8px; }
+iframe.app-frame { width: 100%; height: min(78vh, 920px); min-height: 520px; border: 1px solid var(--border-hi); border-radius: 12px; background: var(--bg-deep); display: block; }
+@media (max-width: 640px) { iframe.app-frame { min-height: 420px; height: 70vh; border-radius: 10px; } }

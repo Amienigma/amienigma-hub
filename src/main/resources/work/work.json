@@ -72,7 +72,8 @@
      "description": "Ask anything. Create images. The hosted studio with server-side chat, PINKROOT at /pinkroot and the attachment translator at /translator.",
      "site": "https://amienigma-llm.vercel.app",
      "repo": "https://github.com/Amienigma/amienigma-llm",
-     "hubPath": "/projects/amienigma-ai"
+     "hubPath": "/projects/amienigma-ai",
+     "appPath": "/apps/amienigma-ai"
     },
     {
      "name": "NOCTURNE × 808 PIT",
@@ -84,13 +85,14 @@
      "hubPath": "/projects/nocturne"
     },
     {
-     "name": "108 LOCK",
+     "name": "108 LOCK · 108 Night",
      "kind": "App · design law",
      "status": "live",
-     "description": "Teal weather, magenta pulse, analog grain, and one true object from the day.",
+     "description": "108 Night is teal weather with a magenta pulse, analog grain, and one true object from the day. The night grade of the house: teal #164e57, magenta #c21e6b, Courier, zero radius.",
      "site": "https://108-lock.vercel.app",
      "repo": "https://github.com/Amienigma/108-lock",
-     "hubPath": "/projects/108-lock"
+     "hubPath": "/projects/108-lock",
+     "appPath": "/apps/108-lock"
     },
     {
      "name": "Amienigma Hub",
@@ -149,12 +151,13 @@
      "repo": "https://github.com/Amienigma/harmonyos-next"
     },
     {
-     "name": "HTML Runtime",
-     "kind": "Tool",
+     "name": "HTML Runtime · HTML viewer",
+     "kind": "App · HTML viewer",
      "status": "live",
-     "description": "Run offline HTML, CSS and JavaScript as local apps.",
+     "description": "View and run offline HTML, CSS and JavaScript as local apps: open a path, import a folder or zip, or paste a document, then launch it.",
      "site": "https://flying-valley-e26lew0.vercel.app",
-     "repo": "https://github.com/Amienigma/amienigmahtml"
+     "repo": "https://github.com/Amienigma/amienigmahtml",
+     "appPath": "/apps/html-runtime"
     }
    ]
   },
@@ -361,6 +364,43 @@
     "repo": "https://github.com/Amienigma/Amienigma---A-Nativerse"
    },
    "note": "Kept active through the November cleanup as worldbuilding language, not a product."
+  }
+ ],
+ "apps": [
+  {
+   "slug": "amienigma-ai",
+   "name": "Amienigma AI",
+   "kicker": "App · flagship",
+   "tagline": "Ask anything. Paint stills. Film short clips.",
+   "description": "The hosted studio: server-side chat, image and video generation, plus PINKROOT at /pinkroot and the attachment translator at /translator, unified in November 2026.",
+   "url": "https://amienigma-llm.vercel.app",
+   "repo": "https://github.com/Amienigma/amienigma-llm",
+   "embed": true,
+   "accent": "purple",
+   "hubPath": "/projects/amienigma-ai"
+  },
+  {
+   "slug": "108-lock",
+   "name": "108 LOCK",
+   "kicker": "App · 108 Night",
+   "tagline": "Teal weather, magenta pulse, one true object from the day.",
+   "description": "The 108 Night grade: teal weather, a magenta pulse, analog grain, and one true object from the day — nothing added to win the picture. Upload a still and lock the frame.",
+   "url": "https://108-lock.vercel.app",
+   "repo": "https://github.com/Amienigma/108-lock",
+   "embed": true,
+   "accent": "teal",
+   "hubPath": "/projects/108-lock"
+  },
+  {
+   "slug": "html-runtime",
+   "name": "HTML Runtime",
+   "kicker": "App · HTML viewer",
+   "tagline": "View and run offline HTML, CSS and JavaScript as local apps.",
+   "description": "Open a path, import a folder, HTML file or zip, or paste a raw document, then launch it in the runtime. Projects stay on the device.",
+   "url": "https://flying-valley-e26lew0.vercel.app",
+   "repo": "https://github.com/Amienigma/amienigmahtml",
+   "embed": true,
+   "accent": "chrome"
   }
  ]
 }

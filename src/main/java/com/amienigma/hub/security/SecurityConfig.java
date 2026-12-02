@@ -28,7 +28,7 @@ public class SecurityConfig {
             "img-src 'self' data: blob:",
             "font-src 'self'",
             "connect-src 'self'",
-            "frame-src https://amienigma.github.io",
+            "frame-src https://amienigma.github.io https://amienigma-llm.vercel.app https://108-lock.vercel.app https://flying-valley-e26lew0.vercel.app",
             "media-src 'self' blob:",
             "object-src 'none'",
             "base-uri 'self'",
@@ -84,7 +84,7 @@ public class SecurityConfig {
                         "/favicon.ico", "/manifest.webmanifest", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
                         "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
-                        "/login", "/register", "/work", "/consolidations", "/topics", "/topics/*").permitAll()
+                        "/login", "/register", "/work", "/consolidations", "/topics", "/topics/*", "/apps", "/apps/*").permitAll()
                 .requestMatchers(HttpMethod.POST, "/register").permitAll()
                 .requestMatchers("/ws/**").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")

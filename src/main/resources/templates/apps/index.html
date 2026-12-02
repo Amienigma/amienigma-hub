@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Apps')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="apps-page">
+  <section class="hero arch" aria-labelledby="apps-title">
+    <p class="kicker">Studio apps · on this portal</p>
+    <h1 id="apps-title"><span class="chrome">The Apps</span></h1>
+    <p class="lead">Amienigma AI, 108 LOCK and the HTML viewer, each with its own room on the hub. Open one here, or launch it in its own tab.</p>
+  </section>
+  <div class="grid three featured-apps">
+    <a th:each="a : ${apps}" class="card link project door" th:classappend="'accent-' + ${a.accent}" th:href="@{/apps/{s}(s=${a.slug})}">
+      <p class="kicker" th:text="${a.kicker}">kind</p>
+      <h3 th:text="${a.name}">Name</h3>
+      <p class="muted" th:text="${a.tagline}">tagline</p>
+      <span class="pill" th:text="${a.framed} ? 'Playable here' : 'Opens in its own tab'">Live</span>
+    </a>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

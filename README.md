@@ -26,6 +26,7 @@ or update a project. The Aliicide Pink Bunny Arcade is a self-contained page at 
 |---|---|---|
 | `/` | Hub: hero, project cards, latest threads, archive picks, current poll, wall | everyone |
 | `/projects/{slug}` | One project with its timeline; NOCTURNE embeds on tap | everyone |
+| `/apps`, `/apps/{slug}` | Amienigma AI, 108 LOCK and HTML Runtime (HTML viewer), with in-page embeds | everyone |
 | `/work` | Every public project by studio area, with site + source links | everyone |
 | `/consolidations` | What merged into what, and when | everyone |
 | `/topics`, `/topics/{slug}` | The Topic Archive: places, logs and research files, searchable, no passphrase | everyone |

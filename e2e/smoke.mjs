@@ -229,9 +229,29 @@ try {
   await submit(guest.page, ".topic-hit");
   ok("topic file opens", /\/topics\/[a-z0-9-]+$/.test(guest.page.url()) && !!(await guest.page.$("pre.doc-text")));
 
+
+  // featured studio apps (Amienigma AI, 108 LOCK, HTML Runtime)
+  ok("apps index loads", (await go(guest.page, "/apps")) === 200);
+  const appHrefs = await guest.page.$$eval(".featured-apps a", (a) => a.map((x) => x.getAttribute("href")));
+  ok("apps index lists the three studio apps", appHrefs.join(" ") === "/apps/amienigma-ai /apps/108-lock /apps/html-runtime", appHrefs.join(" "));
+  for (const [path, host] of [["/apps/amienigma-ai", "amienigma-llm.vercel.app"], ["/apps/108-lock", "108-lock.vercel.app"], ["/apps/html-runtime", "flying-valley-e26lew0.vercel.app"]]) {
+    ok(path.slice(1) + " portal loads", (await go(guest.page, path)) === 200);
+    const src = await guest.page.$eval("iframe.app-frame", (f) => f.getAttribute("src"));
+    ok(path.slice(1) + " embeds its live app", typeof src === "string" && src.includes(host), src);
+  }
+  await shot(guest.page, "17-apps-html-runtime");
+  await go(guest.page, "/apps/108-lock");
+  await shot(guest.page, "17-apps-108-lock");
+  await go(guest.page, "/apps/amienigma-ai");
+  await shot(guest.page, "17-apps-amienigma-ai");
+  await go(guest.page, "/");
+  const featured = await guest.page.$$eval("#featured-apps a", (a) => a.map((x) => x.getAttribute("href")));
+  ok("home features the three studio apps", featured.join(" ") === "/apps/amienigma-ai /apps/108-lock /apps/html-runtime", featured.join(" "));
+  await shot(guest.page, "17-home-apps");
+
   await guest.page.setViewport(MOBILE);
   const wide = [];
-  for (const path of ["/", "/work", "/consolidations", "/archive", "/forum", "/studio", "/wall", "/polls", "/login", "/projects/aliicide", "/topics", "/topics/osint-weather-log-2026-11-08-22-10-07", "/arcade/pink-bunny"]) {
+  for (const path of ["/", "/work", "/consolidations", "/archive", "/forum", "/studio", "/wall", "/polls", "/login", "/projects/aliicide", "/topics", "/topics/osint-weather-log-2026-11-08-22-10-07", "/apps", "/apps/amienigma-ai", "/apps/108-lock", "/apps/html-runtime", "/arcade/pink-bunny"]) {
     await go(guest.page, path);
     const [sw, cw] = await guest.page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     if (sw > cw + 1) wide.push(`${path} ${sw}>${cw}`);

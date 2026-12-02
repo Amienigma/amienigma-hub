@@ -14,7 +14,8 @@
     <h1 id="hero-title"><span class="chrome">This is not a portfolio.</span><br><span class="neon">This is a corridor.</span></h1>
     <p class="lead">Aliicide, DJ Amienigma, Cyroten, NOCTURNE × 808 PIT, Amienigma AI and 108 LOCK under one roof, with the full body of work, its lineage, a living archive, forums, messages, the Pink Bunny Arcade and a C++ studio toy you can play right here.</p>
     <div class="actions">
-      <a class="btn primary" th:href="@{/work}">See all the work</a>
+      <a class="btn primary" th:href="@{/apps}">Open the apps</a>
+      <a class="btn" th:href="@{/work}">See all the work</a>
       <a class="btn" th:href="@{/arcade/pink-bunny}">Play Pink Bunny Arcade</a>
       <a class="btn" th:href="@{/studio}">Play the 808 toy</a>
       <a class="btn ghost" th:href="@{/archive}">Open the archive</a>
@@ -39,6 +40,17 @@
       <p class="muted">An Aliicide HTML5 game, playable right here on the hub.</p>
     </a>
   </section>
+
+
+  <div class="section-head"><h2>Studio apps</h2><a th:href="@{/apps}">All three →</a></div>
+  <div class="grid three featured-apps" id="featured-apps">
+    <a th:each="a : ${apps}" class="card link project door" th:classappend="'accent-' + ${a.accent}" th:href="@{/apps/{s}(s=${a.slug})}">
+      <p class="kicker" th:text="${a.kicker}">kind</p>
+      <h3 th:text="${a.name}">Name</h3>
+      <p class="muted" th:text="${a.tagline}">tagline</p>
+      <span class="pill" th:text="${a.framed} ? 'Playable here' : 'Opens in its own tab'">Live</span>
+    </a>
+  </div>
 
   <div class="section-head"><h2>Projects</h2><span class="muted mono" th:text="${#lists.size(projects)} + ' rooms'">rooms</span></div>
   <div class="grid three">

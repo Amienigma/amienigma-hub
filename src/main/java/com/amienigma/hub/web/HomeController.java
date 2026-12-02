@@ -35,6 +35,7 @@ public class HomeController {
         model.addAttribute("recentArchive", all.subList(Math.max(0, all.size() - 4), all.size()).reversed());
         model.addAttribute("archiveCount", all.size());
         model.addAttribute("workCount", work.projectCount());
+        model.addAttribute("apps", work.apps());
         return "home";
     }
 

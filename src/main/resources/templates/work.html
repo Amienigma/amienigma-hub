@@ -25,6 +25,7 @@
         <p class="muted" th:text="${i.description}">description</p>
         <p class="work-links">
           <span class="pill status" th:text="${i.statusLabel}">Live</span>
+          <a th:if="${i.appPath != null}" class="btn small primary" th:href="@{${i.appPath}}">Open in the Hub</a>
           <a th:if="${i.site != null and i.internal}" class="btn small primary" th:href="@{${i.site}}" th:text="${i.siteLabel != null ? i.siteLabel : 'Open'}">Open</a>
           <a th:if="${i.site != null and !i.internal}" class="btn small" th:href="${i.site}" rel="noopener" target="_blank"><span th:text="${i.siteLabel != null ? i.siteLabel : 'Site'}">Site</span> ↗</a>
           <a th:if="${i.repo != null}" class="btn small ghost" th:href="${i.repo}" rel="noopener" target="_blank">Source ↗</a>
