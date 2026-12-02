@@ -1,6 +1,12 @@
 target/
 data/
-e2e/node_modules/
+e2e/
+ops/
+docs/
 .git/
+.github/
+.vercel/
 .env
+.env.*
 *.log
+node_modules/

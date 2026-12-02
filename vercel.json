@@ -7,7 +7,7 @@
     "app": {
       "root": ".",
       "runtime": "container",
-      "entrypoint": "Dockerfile.vercel"
+      "entrypoint": "deploy/vercel/Dockerfile"
     },
     "assets": {
       "root": "src/main/resources/static",

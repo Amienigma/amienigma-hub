@@ -3,8 +3,11 @@
 /e2e/
 /docs/
 /wasm/
+/ops/
 /.git/
+/.github/
+/.mvn/
+/deploy/docker/
 /.env
 /.env.*
 *.log
-/docker-compose.yml

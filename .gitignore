@@ -1,15 +1,30 @@
+# build output
 target/
+*.jar
+# local databases, uploads, dumps
 data/
+*.db
+*.mv.db
+*.trace.db
+*.sql.gz
+*.dump
+# logs
 *.log
+# secrets and local config (only .env.example is tracked)
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+# Vercel CLI link + pulled env
+.vercel/
+# node
 node_modules/
-e2e/node_modules/
+# test artifacts
+e2e/shots/
+hub-shots/
+# editors / OS
 .idea/
 *.iml
 .vscode/
-.vercel
-.env*
-!.env.example
-ops/node_modules/
+.DS_Store
