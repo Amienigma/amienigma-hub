@@ -28,6 +28,12 @@
       }
     },
     {
+      "source": "/favicon.ico",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "app"
