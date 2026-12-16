@@ -34,6 +34,18 @@
       }
     },
     {
+      "source": "/sw.js",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/offline.html",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "app"
@@ -51,6 +63,19 @@
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
         }
       ]
     }

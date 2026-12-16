@@ -1,13 +1,17 @@
 {
+  "id": "/",
   "name": "Amienigma Hub",
   "short_name": "Amienigma",
+  "description": "The Original Enigma Studios community hub: work, forums, topics, archives and messages.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#131514",
   "theme_color": "#131514",
   "icons": [
-    {"src": "/icons/icon-192-v3.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/icons/icon-512-v3.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icons/icon-192-v3.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512-v3.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
     {"src": "/icons/icon-maskable-512-v3.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
