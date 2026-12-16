@@ -354,3 +354,36 @@ pre.doc-text { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break
 .app-embed { margin-top: 8px; }
 iframe.app-frame { width: 100%; height: min(78vh, 920px); min-height: 520px; border: 1px solid var(--border-hi); border-radius: 12px; background: var(--bg-deep); display: block; }
 @media (max-width: 640px) { iframe.app-frame { min-height: 420px; height: 70vh; border-radius: 10px; } }
+
+/* Android downloads page + home launcher tile */
+.tag.adult { background: #9d2d3a; color: #fff; letter-spacing: 0.06em; margin-left: 6px; }
+.dl-group { scroll-margin-top: 120px; }
+.dl-card { display: flex; gap: 14px; align-items: flex-start; scroll-margin-top: 120px; }
+.dl-icon { flex: 0 0 auto; }
+.dl-icon img { display: block; width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--border-hi); }
+.dl-mono-icon { width: 72px; height: 72px; border-radius: 16px; border: 1px solid var(--border-hi); display: grid; place-items: center;
+  font: 600 34px/1 var(--serif); color: #d9d6d1; background: linear-gradient(160deg, #23201f, #151414); }
+.dl-body { flex: 1; min-width: 0; }
+.dl-body h3, .dl-body h2 { margin: 0 0 6px; }
+.dl-body p { margin: 0 0 8px; }
+.dl-meta { font-size: 13px; color: var(--gold-hi); }
+.dl-sha { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; word-break: break-all; }
+.dl-sha span { color: var(--gold-lo); margin-right: 6px; }
+.dl-actions { margin-top: 10px; flex-wrap: wrap; }
+.dl-actions .btn { white-space: normal; }
+.small-note { font-size: 13.5px; }
+.dl-featured { margin-top: 18px; border-color: rgba(238, 59, 187, 0.55); border-top: 2px solid var(--neon);
+  box-shadow: inset 0 0 0 1px rgba(238, 59, 187, 0.10), 0 0 30px rgba(238, 59, 187, 0.10); }
+.dl-featured .dl-icon img { width: 96px; height: 96px; border-radius: 22px; }
+.dl-featured h2 { font-size: clamp(26px, 5vw, 36px); }
+.roseball-group .dl-card { border-left: 3px solid #9d2d3a; }
+.aliicide-group .dl-card { border-left: 3px solid var(--violet); }
+.dl-install { margin-top: 28px; scroll-margin-top: 120px; }
+.dl-install ol { margin: 8px 0 10px; padding-left: 22px; display: grid; gap: 6px; }
+.dl-home-feature { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; border-top: 2px solid var(--neon); margin-bottom: 6px; }
+.dl-home-feature img { width: 84px; height: 84px; border-radius: 20px; border: 1px solid var(--border-hi); flex: 0 0 auto; }
+.dl-home-text { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.dl-home-text .kicker { margin: 0; }
+.dl-home-title { font: 600 clamp(22px, 4.5vw, 30px)/1.15 var(--serif); color: var(--fg); }
+.dl-home-title::after { content: " \2192"; color: var(--neon-hi); font-family: var(--sans); }
+@media (max-width: 480px) { .dl-card { flex-direction: column; } }

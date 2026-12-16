@@ -15,6 +15,7 @@
     <p class="lead">Aliicide, DJ Amienigma, Cyroten, NOCTURNE × 808 PIT, Amienigma AI and 108 LOCK under one roof, with the full body of work, its lineage, a living archive, forums, messages, the Pink Bunny Arcade and a C++ studio toy you can play right here.</p>
     <div class="actions">
       <a class="btn primary" th:href="@{/apps}">Open the apps</a>
+      <a class="btn" th:href="@{/downloads}">Android downloads</a>
       <a class="btn" th:href="@{/work}">See all the work</a>
       <a class="btn" th:href="@{/arcade/pink-bunny}">Play Pink Bunny Arcade</a>
       <a class="btn" th:href="@{/studio}">Play the 808 toy</a>
@@ -41,6 +42,17 @@
     </a>
   </section>
 
+
+  <div class="section-head"><h2>Android downloads</h2><a th:href="@{/downloads}">All APKs →</a></div>
+  <a class="card link dl-home-feature" id="home-launcher" th:href="@{/downloads}">
+    <img th:src="@{/icons/dl/rose-ball-launcher.png}" alt="Rose Ball - Clearwater launcher icon" width="84" height="84" loading="lazy">
+    <span class="dl-home-text">
+      <span class="kicker">Featured launcher · Rose Ball <span class="tag adult">18+</span></span>
+      <span class="dl-home-title">Rose Ball - Clearwater launcher</span>
+      <span class="muted">An Android home screen by amienigma, v1.1.0. Get it and every other studio APK on the Downloads page.</span>
+    </span>
+    <span class="btn small primary dl-home-btn">Get the APKs</span>
+  </a>
 
   <div class="section-head"><h2>Studio apps</h2><a th:href="@{/apps}">All three →</a></div>
   <div class="grid three featured-apps" id="featured-apps">

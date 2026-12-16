@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Downloads')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="downloads-page">
+  <section class="hero arch" aria-labelledby="dl-title">
+    <p class="kicker">Android apps · APK downloads</p>
+    <h1 id="dl-title"><span class="chrome">Downloads</span></h1>
+    <p class="lead">Every Android app released by the studio, as installable APK files. Each one is free and installs straight from its download page.</p>
+    <div class="pill-row">
+      <a class="pill" href="#rose-ball-launcher">Rose Ball - Clearwater launcher</a>
+      <a class="pill" href="#amienigma">Amienigma</a>
+      <a class="pill" href="#aliicide">Aliicide</a>
+      <a class="pill" href="#rose-ball">Rose Ball (18+)</a>
+      <a class="pill" href="#install">How to install</a>
+    </div>
+  </section>
+
+  <!-- Featured: the first launcher -->
+  <article class="card dl-card dl-featured" id="rose-ball-launcher" aria-labelledby="rbl-name">
+    <div class="dl-icon"><img th:src="@{/icons/dl/rose-ball-launcher.png}" alt="Rose Ball - Clearwater launcher icon" width="96" height="96"></div>
+    <div class="dl-body">
+      <p class="kicker">Featured · Rose Ball <span class="tag adult">18+</span></p>
+      <h2 id="rbl-name">Rose Ball - Clearwater launcher</h2>
+      <p class="muted">An Android home screen by amienigma: rose clock, swipeable home pages, folders, an app drawer, widgets, an amienigma apps page and a Customize screen for nearly everything.</p>
+      <p class="dl-meta mono">Version 1.1.0 (build 2) · 1.3 MB · Android 7.0+</p>
+      <p class="dl-sha mono"><span>SHA-256</span> b28d63ecb073d4f55fd035beb7ef3fae0e01d021dd9803ca497e654f563e4d88</p>
+      <div class="actions dl-actions">
+        <a class="btn primary" href="https://rose-ball-launcher.vercel.app/rose-ball-launcher.apk" rel="noopener">Download APK</a>
+        <a class="btn" href="https://rose-ball-launcher.vercel.app" rel="noopener">Download page</a>
+      </div>
+      <p class="muted small-note">18+ only. The Rose Ball site the launcher opens is adults-only. Looking for the desktop-style version? See <a href="#rose-ball-os">Rose Ball OS</a>, a separate app that installs alongside it.</p>
+    </div>
+  </article>
+
+  <section class="dl-group" id="amienigma" aria-labelledby="amienigma-h">
+    <div class="section-head"><h2 id="amienigma-h">Amienigma</h2><span class="muted mono">2 apps</span></div>
+    <div class="grid two">
+      <article class="card dl-card" id="amienigma-hub-app">
+        <div class="dl-icon"><img th:src="@{/icons/dl/amienigma-hub.png}" alt="Amienigma Hub app icon" width="72" height="72" loading="lazy"></div>
+        <div class="dl-body">
+          <p class="kicker">Hub app</p>
+          <h3>Amienigma Hub</h3>
+          <p class="muted">The Original Enigma Studios hub — work, forums, topics and messages — as an app.</p>
+          <p class="dl-meta mono">Version 1.0.0 · 322 KB · Android 7.0+</p>
+          <p class="dl-sha mono"><span>SHA-256</span> 7fbc761e1154e0fa295baac196118534ef477b13dd5e6f3c2ee58cf93d784612</p>
+          <div class="actions dl-actions">
+            <a class="btn primary" href="https://amienigma-hub-app.vercel.app/amienigma-hub.apk" rel="noopener">Download APK</a>
+            <a class="btn" href="https://amienigma-hub-app.vercel.app" rel="noopener">Download page</a>
+            <a class="btn ghost" href="https://amienigma-hub-app.vercel.app/downloads/amienigma-hub-huawei-1.0.0-1.apk" rel="noopener">Huawei APK</a>
+          </div>
+        </div>
+      </article>
+      <article class="card dl-card" id="nocturne-app">
+        <div class="dl-icon"><img th:src="@{/icons/dl/nocturne.png}" alt="NOCTURNE app icon" width="72" height="72" loading="lazy"></div>
+        <div class="dl-body">
+          <p class="kicker">NOCTURNE × 808 PIT</p>
+          <h3>NOCTURNE</h3>
+          <p class="muted">NOCTURNE × 808 PIT, the browser beat lab, as an app.</p>
+          <p class="dl-meta mono">Version 1.0.0 · 354 KB · Android 7.0+</p>
+          <p class="dl-sha mono"><span>SHA-256</span> fd8e5f7fcbd9142528cbbb14e286b5280dd9b408d16733bf9f5eb203192048c3</p>
+          <div class="actions dl-actions">
+            <a class="btn primary" href="https://nocturne-app-two.vercel.app/nocturne.apk" rel="noopener">Download APK</a>
+            <a class="btn" href="https://nocturne-app-two.vercel.app" rel="noopener">Download page</a>
+            <a class="btn ghost" href="https://nocturne-app-two.vercel.app/downloads/nocturne-huawei-1.0.0-1.apk" rel="noopener">Huawei APK</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="dl-group aliicide-group" id="aliicide" aria-labelledby="aliicide-h">
+    <div class="section-head"><h2 id="aliicide-h">Aliicide</h2><a href="https://aliicide.art" rel="noopener">Aliicide portal ↗</a></div>
+    <div class="grid two">
+      <article class="card dl-card" id="aliicide-app">
+        <div class="dl-icon"><img th:src="@{/icons/dl/aliicide.png}" alt="Aliicide app icon" width="72" height="72" loading="lazy"></div>
+        <div class="dl-body">
+          <p class="kicker">Aliicide · separate project</p>
+          <h3>Aliicide</h3>
+          <p class="muted">The Aliicide app: the Aliicide website (aliicide.art) in its own Android app.</p>
+          <p class="dl-meta mono">Version 1.0.2 · 126 KB · Android 7.0+</p>
+          <p class="dl-sha mono"><span>SHA-256</span> ee2c9a8e36fe03ac885cb3a11bb601e4eddb808b40eb05ea6a9cea0c651c7188</p>
+          <div class="actions dl-actions">
+            <a class="btn primary" href="https://aliicide-app.vercel.app/aliicide.apk" rel="noopener">Download APK</a>
+            <a class="btn" href="https://aliicide-app.vercel.app" rel="noopener">Download page</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="dl-group roseball-group" id="rose-ball" aria-labelledby="roseball-h">
+    <div class="section-head"><h2 id="roseball-h">Rose Ball <span class="tag adult">18+</span></h2><span class="muted mono">Adults only</span></div>
+    <p class="muted">Rose Ball apps are for adults 18 or older. Download them only if you are 18+ and it is legal where you live.</p>
+    <div class="grid two">
+      <article class="card dl-card" id="rose-ball-launcher-card">
+        <div class="dl-icon"><img th:src="@{/icons/dl/rose-ball-launcher.png}" alt="Rose Ball - Clearwater launcher icon" width="72" height="72" loading="lazy"></div>
+        <div class="dl-body">
+          <p class="kicker">Launcher <span class="tag adult">18+</span></p>
+          <h3>Rose Ball - Clearwater launcher</h3>
+          <p class="muted">The first launcher: an Android home screen with the rose clock, home pages, folders and the amienigma apps page. <a href="#rose-ball-launcher">See the featured card ↑</a></p>
+          <p class="dl-meta mono">Version 1.1.0 (build 2) · 1.3 MB · Android 7.0+</p>
+          <div class="actions dl-actions">
+            <a class="btn primary" href="https://rose-ball-launcher.vercel.app/rose-ball-launcher.apk" rel="noopener">Download APK</a>
+            <a class="btn" href="https://rose-ball-launcher.vercel.app" rel="noopener">Download page</a>
+          </div>
+        </div>
+      </article>
+      <article class="card dl-card" id="rose-ball-os">
+        <div class="dl-icon"><img th:src="@{/icons/dl/rose-ball-os.png}" alt="Rose Ball OS icon" width="72" height="72" loading="lazy"></div>
+        <div class="dl-body">
+          <p class="kicker">Desktop-style OS <span class="tag adult">18+</span></p>
+          <h3>Rose Ball OS</h3>
+          <p class="muted">A desktop for your Android phone: windows, a taskbar and Start menu, a real Terminal, the amienigma apps, and an 18+ NSFW Portal. A separate app from the Clearwater launcher; both can be installed side by side.</p>
+          <p class="dl-meta mono">Version 1.1.0 (build 2) · 1.4 MB · Android 7.0+</p>
+          <p class="dl-sha mono"><span>SHA-256</span> ca40e4f86dc7304be8cdf6b0d8ce313d341535e52bbd3743ced5a8431b24b64f</p>
+          <div class="actions dl-actions">
+            <a class="btn primary" href="https://rose-ball-os.vercel.app/rose-ball-os.apk" rel="noopener">Download APK</a>
+            <a class="btn" href="https://rose-ball-os.vercel.app" rel="noopener">Download page</a>
+          </div>
+        </div>
+      </article>
+      <article class="card dl-card" id="publica-app">
+        <div class="dl-icon dl-mono-icon" aria-hidden="true">P</div>
+        <div class="dl-body">
+          <p class="kicker">Uploads <span class="tag adult">18+</span></p>
+          <h3>Publica</h3>
+          <p class="muted">Adults-only (18+) community uploads, in its own app.</p>
+          <p class="dl-meta mono">Version 1.0.0 · 493 KB · Android 7.0+</p>
+          <p class="dl-sha mono"><span>SHA-256</span> 4b08fda6ba42e2afe53093e65941e3f89c2680a6c90e3c456187ba5d3ad9c81a</p>
+          <div class="actions dl-actions">
+            <a class="btn primary" href="https://publica-app-eight.vercel.app/publica.apk" rel="noopener">Download APK</a>
+            <a class="btn" href="https://publica-app-eight.vercel.app" rel="noopener">Download page</a>
+            <a class="btn ghost" href="https://publica-app-eight.vercel.app/downloads/publica-huawei-1.0.0-1.apk" rel="noopener">Huawei APK</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="card dl-install" id="install" aria-labelledby="install-h">
+    <div class="section-head"><h2 id="install-h">How to install an APK</h2></div>
+    <ol>
+      <li>Open this page in Chrome on your Android phone and tap <b>Download APK</b> (or open the app's download page first).</li>
+      <li>Open the downloaded file. If Android asks, allow installs from this source: <b>Settings → Apps → Special app access → Install unknown apps → Chrome → Allow</b>.</li>
+      <li>Samsung: if the install is blocked, search <b>Auto Blocker</b> in Settings, turn it off, install, then turn it back on.</li>
+      <li>If Play Protect says the app isn't from the Play Store, tap <b>Install anyway</b>.</li>
+      <li>Huawei phones on HarmonyOS 4 or older / EMUI run Android apps, so use the <b>Huawei APK</b> where one is listed (the same signed file), and allow installs from the Huawei Browser.</li>
+    </ol>
+    <p class="muted small-note">To check a file before installing, compare its SHA-256 with the one listed on its card.</p>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
