@@ -69,6 +69,66 @@
   <script defer th:src="@{/js/app.js}"></script>
   <!-- Vercel Web Analytics (queue init lives in /js/app.js because the Hub CSP disallows inline scripts) -->
   <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Brand graph for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://amienigma.com/#studio",
+        "name": "The Original Enigma Studios",
+        "alternateName": ["amienigma", "AmiEnigma Studios"],
+        "url": "https://amienigma.com",
+        "email": "mailto:theoriginalenigmastudios@gmail.com",
+        "logo": "https://amienigma.com/icons/icon-512-v3.png",
+        "founder": {"@id": "https://amienigma.com/#amienigma"},
+        "sameAs": [
+          "https://github.com/Amienigma",
+          "https://amienigma.art.blog/",
+          "https://aliicide.art/",
+          "https://aliicideofficial.bandcamp.com/",
+          "https://www.youtube.com/@aliicide.official",
+          "https://www.youtube.com/@amienigma",
+          "https://www.tiktok.com/@amienigma_art",
+          "https://www.instagram.com/amienigmastudios",
+          "https://www.instagram.com/aliicide.official",
+          "https://www.threads.com/@amienigma",
+          "https://x.com/imagowithin",
+          "https://soundcloud.com/amienigma",
+          "https://linktr.ee/amienigma"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://amienigma.com/#amienigma",
+        "name": "amienigma",
+        "url": "https://amienigma.com",
+        "email": "mailto:theoriginalenigmastudios@gmail.com",
+        "worksFor": {"@id": "https://amienigma.com/#studio"},
+        "sameAs": [
+          "https://github.com/Amienigma",
+          "https://amienigma.art.blog/",
+          "https://aliicide.art/",
+          "https://aliicideofficial.bandcamp.com/",
+          "https://www.youtube.com/@aliicide.official",
+          "https://www.youtube.com/@amienigma",
+          "https://www.tiktok.com/@amienigma_art",
+          "https://www.instagram.com/amienigmastudios",
+          "https://www.threads.com/@amienigma",
+          "https://x.com/imagowithin"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://amienigma.com/#website",
+        "name": "Amienigma Hub",
+        "url": "https://amienigma.com",
+        "publisher": {"@id": "https://amienigma.com/#studio"}
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -101,6 +161,66 @@
   <script defer th:src="@{/js/app.js}"></script>
   <!-- Vercel Web Analytics (queue init lives in /js/app.js because the Hub CSP disallows inline scripts) -->
   <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Brand graph for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://amienigma.com/#studio",
+        "name": "The Original Enigma Studios",
+        "alternateName": ["amienigma", "AmiEnigma Studios"],
+        "url": "https://amienigma.com",
+        "email": "mailto:theoriginalenigmastudios@gmail.com",
+        "logo": "https://amienigma.com/icons/icon-512-v3.png",
+        "founder": {"@id": "https://amienigma.com/#amienigma"},
+        "sameAs": [
+          "https://github.com/Amienigma",
+          "https://amienigma.art.blog/",
+          "https://aliicide.art/",
+          "https://aliicideofficial.bandcamp.com/",
+          "https://www.youtube.com/@aliicide.official",
+          "https://www.youtube.com/@amienigma",
+          "https://www.tiktok.com/@amienigma_art",
+          "https://www.instagram.com/amienigmastudios",
+          "https://www.instagram.com/aliicide.official",
+          "https://www.threads.com/@amienigma",
+          "https://x.com/imagowithin",
+          "https://soundcloud.com/amienigma",
+          "https://linktr.ee/amienigma"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://amienigma.com/#amienigma",
+        "name": "amienigma",
+        "url": "https://amienigma.com",
+        "email": "mailto:theoriginalenigmastudios@gmail.com",
+        "worksFor": {"@id": "https://amienigma.com/#studio"},
+        "sameAs": [
+          "https://github.com/Amienigma",
+          "https://amienigma.art.blog/",
+          "https://aliicide.art/",
+          "https://aliicideofficial.bandcamp.com/",
+          "https://www.youtube.com/@aliicide.official",
+          "https://www.youtube.com/@amienigma",
+          "https://www.tiktok.com/@amienigma_art",
+          "https://www.instagram.com/amienigmastudios",
+          "https://www.threads.com/@amienigma",
+          "https://x.com/imagowithin"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://amienigma.com/#website",
+        "name": "Amienigma Hub",
+        "url": "https://amienigma.com",
+        "publisher": {"@id": "https://amienigma.com/#studio"}
+      }
+    ]
+  }
+  </script>
 </head>
 
 <header th:fragment="header" class="site-header">
@@ -162,9 +282,21 @@
   <span th:if="${user.role.name() == 'MOD'}" class="tag role">MOD</span>
 </th:block>
 
+<form th:fragment="imagoForm(source, idPrefix)" class="imago-signup" method="post" action="/api/imago-signup" th:attr="data-source=${source}">
+  <label class="imago-label" th:for="${idPrefix} + '-imago-email'">IMAGO release alerts</label>
+  <div class="imago-row">
+    <input type="email" th:id="${idPrefix} + '-imago-email'" name="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="imago-privacy">
+    <input type="hidden" name="source" th:value="${source}">
+    <button class="btn primary" type="submit">Notify me</button>
+  </div>
+  <p class="imago-status" role="status" aria-live="polite"></p>
+  <p class="muted small" id="imago-privacy">Your email is only used for IMAGO and Aliicide release alerts. It is never shown publicly.</p>
+</form>
+
 <footer th:fragment="footer" class="site">
   <div class="inner">
     <span>© The Original Enigma Studios · <span class="chrome">Art survives where systems decay.</span></span>
+    <a th:href="@{/contact}" th:attr="aria-current=${path == '/contact' ? 'page' : null}">Contact</a>
     <a th:href="@{/work}">All work</a>
     <a th:href="@{/downloads}">Downloads</a>
     <a href="https://amienigma.github.io/nocturne/" rel="noopener">NOCTURNE</a>

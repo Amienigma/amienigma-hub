@@ -67,7 +67,12 @@ public class WebErrors {
     }
 
     private static boolean isApi(HttpServletRequest req) {
-        return req.getServletPath().startsWith("/api/");
+        if (req.getServletPath().startsWith("/api/")) return true;
+        // MockMvc leaves servletPath empty; fall back to the request URI (minus context path).
+        String uri = req.getRequestURI();
+        String ctx = req.getContextPath();
+        if (uri != null && ctx != null && !ctx.isEmpty() && uri.startsWith(ctx)) uri = uri.substring(ctx.length());
+        return uri != null && uri.startsWith("/api/");
     }
 
     /** Only paths on this host; never an absolute redirect to somewhere else. */

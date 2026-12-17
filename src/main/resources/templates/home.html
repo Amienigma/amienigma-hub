@@ -62,13 +62,14 @@
   <section class="panel start-here" id="start-here" aria-labelledby="start-here-title">
     <p class="kicker">Start Here / IMAGO Updates</p>
     <h2 id="start-here-title">New to the corridor? Start with IMAGO.</h2>
-    <p class="muted">IMAGO is the next Aliicide album: instrumental dark electronic, hazy late-night witch house. The teaser is out and the album isn't yet. Follow releases where they actually land, no sign-up needed.</p>
+    <p class="muted">IMAGO is the next Aliicide album: instrumental dark electronic, hazy late-night witch house. The teaser is out and the album isn't yet. Follow releases where they actually land, or get an email when IMAGO drops.</p>
     <div class="actions">
       <a class="btn primary" href="https://aliicideofficial.bandcamp.com" rel="noopener" target="_blank">Aliicide on Bandcamp ↗</a>
       <a class="btn" href="https://aliicide.art" rel="noopener" target="_blank">Aliicide portal ↗</a>
       <a class="btn ghost" th:href="@{/archive/imago-teaser}">IMAGO teaser in the archive</a>
       <a class="btn ghost" th:href="@{/forum/c/aliicide}">IMAGO watch on the forum</a>
     </div>
+    <div th:replace="~{fragments :: imagoForm('home', 'home')}"></div>
   </section>
 
   <div class="section-head" id="satellites"><h2>Satellites</h2><span class="muted">The rest of the studio: work, lineage, archives and the arcade.</span></div>

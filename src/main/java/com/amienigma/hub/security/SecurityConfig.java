@@ -84,8 +84,8 @@ public class SecurityConfig {
                         "/favicon.ico", "/manifest.webmanifest", "/sw.js", "/offline.html", "/robots.txt", "/sitemap.xml", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
                         "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
-                        "/login", "/register", "/work", "/consolidations", "/aliicide-imago", "/nocturne", "/amienigma-ai", "/topics", "/topics/*", "/apps", "/apps/*", "/downloads").permitAll()
-                .requestMatchers(HttpMethod.POST, "/register").permitAll()
+                        "/login", "/register", "/work", "/consolidations", "/aliicide-imago", "/nocturne", "/amienigma-ai", "/contact", "/topics", "/topics/*", "/apps", "/apps/*", "/downloads").permitAll()
+                .requestMatchers(HttpMethod.POST, "/register", "/api/imago-signup").permitAll()
                 .requestMatchers("/ws/**").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/mod/**").hasRole("MOD")
@@ -110,7 +110,9 @@ public class SecurityConfig {
 
         // CSRF token in a cookie (double-submit) instead of the session: anonymous page views then never create a
         // session row, which matters now that sessions live in the database (Spring Session JDBC).
-        http.csrf(c -> c.csrfTokenRepository(new CookieCsrfTokenRepository()));
+        // /api/imago-signup is posted from CDN-cached anonymous pages, which carry no CSRF token. It only appends an
+        // email to a write-only list, so it is exempt; per-IP rate limiting and validation guard it instead.
+        http.csrf(c -> c.csrfTokenRepository(new CookieCsrfTokenRepository()).ignoringRequestMatchers("/api/imago-signup"));
 
         http.headers(h -> h
                 .contentSecurityPolicy(c -> c.policyDirectives(CSP))

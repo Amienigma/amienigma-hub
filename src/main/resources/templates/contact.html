@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: seoHead('Contact · The Original Enigma Studios | amienigma', 'Contact amienigma and The Original Enigma Studios: studio email, Dallas, TX location, the 2016–2026 story from Cyroten to Aliicide to amienigma, and official links.', 'https://amienigma.com/contact')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="contact-page">
+  <p class="kicker"><a th:href="@{/}">Hub</a> / Contact</p>
+  <section class="hero arch" aria-labelledby="contact-title">
+    <p class="kicker">The Original Enigma Studios · Dallas, TX. Roots in Florida.</p>
+    <h1 id="contact-title"><span class="chrome">Contact</span> <span class="neon">the studio</span></h1>
+    <p class="lead">Questions, collaborations, releases, or anything about the apps: write to the studio directly.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:theoriginalenigmastudios@gmail.com">Email theoriginalenigmastudios@gmail.com</a>
+    </div>
+  </section>
+
+  <div class="grid two flagship-body">
+    <section class="panel">
+      <h2>Studio details</h2>
+      <dl class="contact-list">
+        <dt>Email</dt><dd><a href="mailto:theoriginalenigmastudios@gmail.com">theoriginalenigmastudios@gmail.com</a></dd>
+        <dt>Studio</dt><dd>The Original Enigma Studios (amienigma)</dd>
+        <dt>Location</dt><dd>Dallas, TX. Roots in Florida.</dd>
+        <dt>Hub</dt><dd><a href="https://amienigma.com">amienigma.com</a></dd>
+      </dl>
+    </section>
+    <section class="panel">
+      <h2>About me, 2016–2026</h2>
+      <p>I started in 2016 with Cyroten, one-man atmospheric black metal from Florida, alongside early Aliicide recordings. Aliicide carried on through its earlier records and came back in 2026 as dark EDM and witch house, with the Pink Bunny series and the upcoming IMAGO album. Cyroten and Aliicide are continued by amienigma, under The Original Enigma Studios in Dallas, TX, together with the browser tools I build: NOCTURNE × 808 PIT and Amienigma AI.</p>
+      <p class="muted"><a th:href="@{/consolidations}">Lineage</a> · <a th:href="@{/archive}">Archive timeline</a> · <a th:href="@{/work}">All work</a></p>
+    </section>
+  </div>
+
+  <div class="section-head"><h2>Official links</h2><span class="muted">The real accounts. Anything else isn't me.</span></div>
+  <div class="grid three contact-links">
+    <a class="card link door" href="https://github.com/Amienigma" rel="noopener" target="_blank"><p class="kicker">Code</p><h3>GitHub ↗</h3><p class="muted">github.com/Amienigma</p></a>
+    <a class="card link door" href="https://amienigma.art.blog/" rel="noopener" target="_blank"><p class="kicker">Editorial</p><h3>Art blog ↗</h3><p class="muted">amienigma.art.blog</p></a>
+    <a class="card link door" href="https://aliicide.art/" rel="noopener" target="_blank"><p class="kicker">Aliicide</p><h3>Aliicide portal ↗</h3><p class="muted">aliicide.art</p></a>
+    <a class="card link door" href="https://aliicideofficial.bandcamp.com/" rel="noopener" target="_blank"><p class="kicker">Aliicide</p><h3>Bandcamp ↗</h3><p class="muted">aliicideofficial.bandcamp.com</p></a>
+    <a class="card link door" href="https://www.youtube.com/@aliicide.official" rel="noopener" target="_blank"><p class="kicker">YouTube</p><h3>Aliicide ↗</h3><p class="muted">@aliicide.official</p></a>
+    <a class="card link door" href="https://www.youtube.com/@amienigma" rel="noopener" target="_blank"><p class="kicker">YouTube</p><h3>amienigma ↗</h3><p class="muted">@amienigma</p></a>
+    <a class="card link door" href="https://www.tiktok.com/@amienigma_art" rel="noopener" target="_blank"><p class="kicker">TikTok</p><h3>amienigma_art ↗</h3><p class="muted">@amienigma_art</p></a>
+    <a class="card link door" href="https://www.instagram.com/amienigmastudios" rel="noopener" target="_blank"><p class="kicker">Instagram</p><h3>amienigmastudios ↗</h3><p class="muted">@amienigmastudios</p></a>
+    <a class="card link door" href="https://www.instagram.com/aliicide.official" rel="noopener" target="_blank"><p class="kicker">Instagram</p><h3>Aliicide ↗</h3><p class="muted">@aliicide.official</p></a>
+    <a class="card link door" href="https://www.threads.com/@amienigma" rel="noopener" target="_blank"><p class="kicker">Threads</p><h3>amienigma ↗</h3><p class="muted">@amienigma</p></a>
+    <a class="card link door" href="https://x.com/imagowithin" rel="noopener" target="_blank"><p class="kicker">X</p><h3>@imagowithin ↗</h3><p class="muted">The social signal, kept as its own identity.</p></a>
+    <a class="card link door" href="https://soundcloud.com/amienigma" rel="noopener" target="_blank"><p class="kicker">SoundCloud</p><h3>amienigma ↗</h3><p class="muted">DJ Amienigma catalog.</p></a>
+  </div>
+
+  <section class="panel start-here" id="imago-alerts" aria-labelledby="imago-alerts-title">
+    <p class="kicker">IMAGO Updates</p>
+    <h2 id="imago-alerts-title">IMAGO release alerts</h2>
+    <p class="muted">Want to hear when the next Aliicide album is out? Leave your email.</p>
+    <div th:replace="~{fragments :: imagoForm('contact', 'contact')}"></div>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

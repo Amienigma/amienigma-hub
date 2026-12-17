@@ -40,6 +40,37 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
   });
 })();
 
+// IMAGO release-alert sign-up: progressive enhancement over the plain form POST to /api/imago-signup.
+(function () {
+  "use strict";
+  document.addEventListener("submit", function (e) {
+    var form = e.target;
+    if (!form || !form.classList || !form.classList.contains("imago-signup") || !window.fetch) return;
+    e.preventDefault();
+    var input = form.querySelector('input[name="email"]');
+    var status = form.querySelector(".imago-status");
+    var button = form.querySelector('button[type="submit"]');
+    var email = (input && input.value || "").trim();
+    function say(msg, ok) { if (status) { status.textContent = msg; status.className = "imago-status " + (ok ? "ok" : "err"); } }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("Please enter a valid email address.", false); if (input) input.focus(); return; }
+    if (button) button.disabled = true;
+    say("Sending…", true);
+    fetch("/api/imago-signup", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ email: email, source: form.getAttribute("data-source") || "" })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.ok && data.ok) { say(data.message || "You're on the IMAGO release list.", true); if (input) input.value = ""; }
+        else if (res.status === 429) say(data.error || "Slow down a little and try again in a few minutes.", false);
+        else say(data.error || "Please enter a valid email address.", false);
+      });
+    }).catch(function () { say("Couldn't send that right now. Please try again.", false); })
+      .then(function () { if (button) button.disabled = false; });
+  });
+})();
+
 // Installable app: register the minimal service worker (offline page only, no page caching).
 if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); }
 
