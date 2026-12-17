@@ -67,6 +67,8 @@
   <meta name="twitter:image" content="https://amienigma.com/icons/og-poster.jpg">
   <link rel="stylesheet" th:href="@{/css/app.css}">
   <script defer th:src="@{/js/app.js}"></script>
+  <!-- Vercel Web Analytics (queue init lives in /js/app.js because the Hub CSP disallows inline scripts) -->
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 

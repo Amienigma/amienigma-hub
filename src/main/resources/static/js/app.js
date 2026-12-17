@@ -1,3 +1,5 @@
+// Vercel Web Analytics queue (kept out of inline HTML because of the Hub CSP)
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 // Small site-wide helpers. No timers or animation run here.
 (function () {
   "use strict";
