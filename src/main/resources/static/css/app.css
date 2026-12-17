@@ -418,3 +418,8 @@ iframe.app-frame { width: 100%; height: min(78vh, 920px); min-height: 520px; bor
 .contact-list dt { color: var(--muted); font: 500 12px/1.6 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; }
 .contact-list dd { margin: 0; overflow-wrap: anywhere; }
 .contact-page .start-here { margin-top: 22px; }
+
+/* Overhauled homepage hero: canonical headline first, location subline, secondary corridor flavor */
+.home-hero .canonical-headline { font-size: clamp(24px, 4.2vw, 38px); line-height: 1.18; max-width: 28ch; margin: 0 0 12px; }
+.home-hero .location-line { font: 500 13px/1.4 var(--mono, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.home-hero .corridor-flavor { font: italic 17px/1.45 var(--serif, Georgia, serif); color: #dedbd6; margin: 0; }

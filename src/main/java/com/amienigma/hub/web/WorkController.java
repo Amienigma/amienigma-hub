@@ -12,7 +12,7 @@ public class WorkController {
 
     public WorkController(WorkCatalog work) { this.work = work; }
 
-    @GetMapping("/work")
+    @GetMapping({"/work", "/projects"})
     public String work(Model model) {
         model.addAttribute("groups", work.groups());
         model.addAttribute("projectCount", work.projectCount());

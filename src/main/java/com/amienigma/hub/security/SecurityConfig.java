@@ -84,7 +84,7 @@ public class SecurityConfig {
                         "/favicon.ico", "/manifest.webmanifest", "/sw.js", "/offline.html", "/robots.txt", "/sitemap.xml", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
                         "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
-                        "/login", "/register", "/work", "/consolidations", "/aliicide-imago", "/nocturne", "/amienigma-ai", "/contact", "/topics", "/topics/*", "/apps", "/apps/*", "/downloads").permitAll()
+                        "/login", "/register", "/work", "/projects", "/consolidations", "/aliicide-imago", "/nocturne", "/amienigma-ai", "/contact", "/topics", "/topics/*", "/apps", "/apps/*", "/downloads").permitAll()
                 .requestMatchers(HttpMethod.POST, "/register", "/api/imago-signup").permitAll()
                 .requestMatchers("/ws/**").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")

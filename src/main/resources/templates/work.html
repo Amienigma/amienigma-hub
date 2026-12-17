@@ -1,20 +1,54 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Work')}"></head>
+<head th:replace="~{fragments :: seoHead('The Work · Flagships & Satellites | amienigma', 'Start with the three flagships — Aliicide, NOCTURNE × 808 PIT, and Amienigma AI — then explore every satellite project from The Original Enigma Studios in Dallas, TX. Roots in Florida.', 'https://amienigma.com/work')}"></head>
 <body>
 <header th:replace="~{fragments :: header}"></header>
 <main id="main" class="work-page">
   <section class="hero arch" aria-labelledby="work-title">
-    <p class="kicker">The Original Enigma Studios · all public work</p>
+    <p class="kicker">The Original Enigma Studios · Dallas, TX. Roots in Florida.</p>
     <h1 id="work-title"><span class="chrome">The Work</span></h1>
-    <p class="lead">Every public project under the Amienigma umbrella: music, games, apps, bots and archives.
-      Aliicide and @imagowithin keep their own homes; these cards link out to them.</p>
-    <p class="status-line"><span th:text="${projectCount} + ' projects'">0 projects</span> · <span th:text="${liveCount} + ' live'">0 live</span> ·
-      <a th:href="@{/consolidations}">See what merged into what →</a></p>
-    <nav class="pill-row" aria-label="Studio areas">
-      <a class="pill" th:each="g : ${groups}" th:href="'#' + ${g.slug}" th:text="${g.title}">area</a>
-    </nav>
+    <p class="lead">Three flagships lead the studio: Aliicide, NOCTURNE × 808 PIT, and Amienigma AI. Everything else — standalone tools, bots, archives and retired repos — sits underneath as satellites.</p>
+    <p class="status-line"><a href="#flagships">Start with the 3 flagships ↓</a> · <a href="#satellites">Jump to satellites ↓</a> · <a th:href="@{/consolidations}">See what merged into what →</a></p>
   </section>
+
+  <div class="section-head" id="flagships"><h2>Start here — 3 Flagships</h2><span class="muted">The three main doors of the studio.</span></div>
+  <section class="grid three flagship-doors" aria-label="Three flagship projects">
+    <article class="card door flagship accent-pink">
+      <p class="kicker">Listen · Music flagship</p>
+      <h3><a th:href="@{/aliicide-imago}">Aliicide</a></h3>
+      <p class="muted">Dark EDM, witch house, cloud rap and chopped &amp; screwed; home of the Pink Bunny series and the upcoming IMAGO album. Started in 2016 alongside Cyroten.</p>
+      <div class="actions">
+        <a class="btn small primary" th:href="@{/aliicide-imago}">Aliicide &amp; IMAGO →</a>
+        <a class="btn small" href="https://aliicideofficial.bandcamp.com" rel="noopener" target="_blank">Bandcamp ↗</a>
+        <a class="btn small ghost" href="https://aliicide.art" rel="noopener" target="_blank">Portal ↗</a>
+      </div>
+    </article>
+    <article class="card door flagship accent-purple">
+      <p class="kicker">Play · Beat studio flagship</p>
+      <h3><a th:href="@{/nocturne}">NOCTURNE × 808 PIT</a></h3>
+      <p class="muted">Browser beat-making studio and 808 drum machine: Memphis chords, rolling hats, tape decks and a 12-track Web Audio sequencer. Nothing to install.</p>
+      <div class="actions">
+        <a class="btn small primary" th:href="@{/nocturne}">NOCTURNE →</a>
+        <a class="btn small" href="https://amienigma.github.io/nocturne/" rel="noopener" target="_blank">Open studio ↗</a>
+        <a class="btn small ghost" href="https://github.com/Amienigma/nocturne" rel="noopener" target="_blank">Source ↗</a>
+      </div>
+    </article>
+    <article class="card door flagship accent-teal">
+      <p class="kicker">Build · AI studio flagship</p>
+      <h3><a th:href="@{/amienigma-ai}">Amienigma AI</a></h3>
+      <p class="muted">Hosted browser AI studio for chat, stills and short clips, with PINKROOT at <code>/pinkroot</code> and the Attachment Translator at <code>/translator</code>.</p>
+      <div class="actions">
+        <a class="btn small primary" th:href="@{/amienigma-ai}">Amienigma AI →</a>
+        <a class="btn small" th:href="@{/apps/amienigma-ai}">Open in the Hub</a>
+        <a class="btn small ghost" href="https://amienigma-llm.vercel.app" rel="noopener" target="_blank">Live app ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="section-head" id="satellites"><h2>Satellites &amp; catalog</h2><span class="muted">Standalone tools, games, bots, archives, and merged repos by area.</span></div>
+  <nav class="pill-row" aria-label="Studio areas">
+    <a class="pill" th:each="g : ${groups}" th:href="'#' + ${g.slug}" th:text="${g.title}">area</a>
+  </nav>
 
   <section class="work-group" th:each="g : ${groups}" th:id="${g.slug}" th:attr="aria-labelledby=${'h-' + g.slug}">
     <div class="section-head"><h2 th:id="${'h-' + g.slug}" th:text="${g.title}">Area</h2><span class="muted" th:text="${g.blurb}">blurb</span></div>

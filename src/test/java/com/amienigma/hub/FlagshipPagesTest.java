@@ -16,7 +16,7 @@ import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-/** Homepage flagship doors, the three indexable flagship landing pages, sitemap, and brand copy checks. */
+/** Homepage flagship doors, Work/Projects overhaul, indexable flagship landing pages, sitemap, and brand copy checks. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc
 @ActiveProfiles("test")
@@ -25,24 +25,53 @@ class FlagshipPagesTest extends TestSupport {
     @LocalServerPort int port;
     final HttpClient http = HttpClient.newHttpClient();
 
-    static final String INTRO = "Dark electronic music, weird internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.";
+    static final String CANONICAL_LINE = "Dark electronic music, internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.";
 
     @Test
-    void homepageHasPlainIntroAboveCorridorLoreAndThreeFlagshipDoors() throws Exception {
+    void homepageOpensWithCanonicalLineAndThreeFlagshipDoorsAndHidesDeadForumPreview() throws Exception {
         String body = mockMvc.perform(get("/")).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        assertThat(body).contains(INTRO);
-        assertThat(body.indexOf(INTRO)).isLessThan(body.indexOf("This is not a portfolio."));
-        assertThat(body).contains("This is a corridor.")
-                .contains("Listen — Aliicide").contains("Play — NOCTURNE &amp; Arcade").contains("Build — Amienigma AI")
+        assertThat(body)
+                .contains("<title>amienigma — " + CANONICAL_LINE + "</title>")
+                .contains("Dark Romanticism / Contemporary Gothic")
+                .contains("Dark electronic music, internet-culture videos, and browser AI/music tools")
+                .contains("from Dallas, TX. Roots in Florida.")
+                .contains("This is not a portfolio. This is a corridor.")
+                .contains("Listen — Aliicide").contains("Play — NOCTURNE × 808 PIT").contains("Build — Amienigma AI")
                 .contains("href=\"/aliicide-imago\"").contains("href=\"/nocturne\"").contains("href=\"/amienigma-ai\"")
-                .contains("id=\"start-here\"").contains("Start Here / IMAGO Updates")
+                .contains("id=\"start-here\"").contains("Start Here / IMAGO Release Alerts")
                 .contains("https://aliicideofficial.bandcamp.com")
                 .contains("id=\"satellites\"")
-                .contains("Dallas, TX. Roots in Florida.")
                 .contains("mailto:theoriginalenigmastudios@gmail.com")
                 .contains("/_vercel/insights/script.js")
-                .doesNotContain("São Paulo");
-        assertThat(body.indexOf("flagship-doors")).isLessThan(body.indexOf("id=\"satellites\""));
+                .doesNotContain("27 public projects")
+                .doesNotContain("11 rooms")
+                .doesNotContain("IMAGO pending")
+                .doesNotContain("Latest in the forum")
+                .doesNotContain("0 replies");
+
+        // Canonical plain-English line must appear BEFORE the corridor flavor line.
+        assertThat(body.indexOf("Dark electronic music, internet-culture videos, and browser AI/music tools"))
+                .isLessThan(body.indexOf("This is not a portfolio. This is a corridor."));
+        // Start here 3 flagship doors must appear BEFORE Satellites / The Work.
+        assertThat(body.indexOf("id=\"flagships\"")).isLessThan(body.indexOf("id=\"satellites\""));
+        assertThat(body.indexOf("flagship-doors")).isLessThan(body.indexOf("The Work"));
+    }
+
+    @Test
+    void workAndProjectsLeadWithThreeFlagshipsAndSatellitesUnderneath() throws Exception {
+        for (String path : new String[]{"/work", "/projects"}) {
+            String body = mockMvc.perform(get(path)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            assertThat(body).as(path)
+                    .contains("Start here — 3 Flagships")
+                    .contains("href=\"/aliicide-imago\"")
+                    .contains("href=\"/nocturne\"")
+                    .contains("href=\"/amienigma-ai\"")
+                    .contains("id=\"satellites\"")
+                    .contains("Dallas, TX. Roots in Florida.")
+                    .doesNotContain("27 projects")
+                    .doesNotContain("21 live");
+            assertThat(body.indexOf("id=\"flagships\"")).as(path).isLessThan(body.indexOf("id=\"satellites\""));
+        }
     }
 
     @Test
@@ -87,16 +116,24 @@ class FlagshipPagesTest extends TestSupport {
         mockMvc.perform(get("/consolidations")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Cyroten → Aliicide → amienigma")))
                 .andExpect(content().string(containsString("continued by amienigma")));
-        for (String p : new String[]{"/", "/projects/studio", "/arcade/pink-bunny/index.html", "/aliicide-imago"}) {
+        for (String p : new String[]{"/", "/work", "/projects", "/projects/studio", "/arcade/pink-bunny/index.html", "/aliicide-imago", "/contact"}) {
             String body = mockMvc.perform(get(p)).andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-            assertThat(body).as(p).doesNotContain("São Paulo").doesNotContain("Tampa, FL").doesNotContain("+10000000000")
-                    .doesNotContain("dixonaaron28").doesNotContainIgnoringCase("allicid");
+            assertThat(body).as(p)
+                    .doesNotContain("+10000000000")
+                    .doesNotContain("dixonaaron28")
+                    .doesNotContainIgnoringCase("allicid");
+            assertThat(body.toLowerCase()).as(p)
+                    .doesNotContain("s\u00e3o " + "paulo")
+                    .doesNotContain("sao " + "paulo")
+                    .doesNotContain("tam" + "pa")
+                    .doesNotContain("m\u00e9r" + "ida")
+                    .doesNotContain("mer" + "ida");
         }
     }
 
     @Test
-    void anonymousFlagshipPagesAreCdnCacheableWithoutCookies() throws Exception {
-        for (String p : new String[]{"/aliicide-imago", "/nocturne", "/amienigma-ai", "/"}) {
+    void anonymousFlagshipAndProjectsPagesAreCdnCacheableWithoutCookies() throws Exception {
+        for (String p : new String[]{"/aliicide-imago", "/nocturne", "/amienigma-ai", "/projects", "/work", "/contact", "/"}) {
             HttpResponse<String> r = http.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + p)).build(),
                     HttpResponse.BodyHandlers.ofString());
             assertThat(r.statusCode()).as(p).isEqualTo(200);

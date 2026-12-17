@@ -28,7 +28,7 @@ public class HomeController {
     @GetMapping("/")
     public String home(@AuthenticationPrincipal HubPrincipal p, Model model) {
         model.addAttribute("projects", projects.findAllByOrderByPositionAsc());
-        model.addAttribute("latestThreads", forum.latest());
+        model.addAttribute("activeThreads", forum.latest().stream().filter(t -> t.replyCount > 0).toList());
         model.addAttribute("wall", wall.page(0, 4).getContent());
         model.addAttribute("poll", polls.current(p).orElse(null));
         var all = archive.search(null, null, null, null);

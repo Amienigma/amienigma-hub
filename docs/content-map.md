@@ -22,7 +22,7 @@ portfolio. This is a corridor."*
 | Slug | Name | Kind | Status | Link |
 |---|---|---|---|---|
 | studio | The Original Enigma Studios | Studio | Active | amienigma.com |
-| aliicide | Aliicide | Music (flagship) | Active (IMAGO pending) | aliicide.art |
+| aliicide | Aliicide | Music (flagship) | Active (IMAGO upcoming) | aliicide.art |
 | dj-amienigma | DJ Amienigma | Music | Catalog (Apr–May 2026) | soundcloud.com/amienigma |
 | cyroten | Cyroten | Music (2015–2019 + Rocio remaster) | Archive | amienigma.art.blog/cyroten |
 | nocturne | NOCTURNE × 808 PIT | App (flagship) | Live | amienigma.github.io/nocturne |
