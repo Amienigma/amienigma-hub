@@ -11,6 +11,13 @@
     <p class="status-line"><a th:href="@{/work}">← All work</a></p>
   </section>
 
+  <section class="panel lineage-about" aria-labelledby="lineage-about-title">
+    <p class="kicker">About · Dallas, TX. Roots in Florida.</p>
+    <h2 id="lineage-about-title">Cyroten → Aliicide → amienigma</h2>
+    <p>I started with Cyroten, one-man atmospheric black metal from Florida, in 2016. Aliicide began alongside it that same year and carried on through its earlier records before settling into Dallas, TX as dark EDM and witch house. Cyroten and Aliicide are continued by amienigma, under The Original Enigma Studios.</p>
+    <p class="muted"><a th:href="@{/aliicide-imago}">Aliicide &amp; IMAGO</a> · <a th:href="@{/projects/cyroten}">Cyroten timeline</a> · <a th:href="@{/archive}">Full archive</a></p>
+  </section>
+
   <ol class="lineage">
     <li class="card lineage-item" th:each="c : ${consolidations}">
       <p class="kicker"><span th:if="${c.date != null}" th:text="${c.date} + ' · '">date · </span><span th:text="${c.title}">title</span></p>

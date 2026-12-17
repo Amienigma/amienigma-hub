@@ -72,6 +72,37 @@
 </head>
 <body>
 
+<head th:fragment="seoHead(title, description, canonical)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title th:text="${title}">Amienigma Hub</title>
+  <meta name="description" th:content="${description}">
+  <link rel="canonical" th:href="${canonical}">
+  <meta name="theme-color" content="#131514">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" th:href="@{/icons/icon-192-v3.png}">
+  <link rel="apple-touch-icon" sizes="180x180" th:href="@{/icons/apple-touch-icon-v3.png}">
+  <link rel="manifest" th:href="@{/manifest.webmanifest(v=4)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Amienigma Hub">
+  <meta property="og:title" th:content="${title}">
+  <meta property="og:description" th:content="${description}">
+  <meta property="og:url" th:content="${canonical}">
+  <meta property="og:image" content="https://amienigma.com/icons/og-poster.jpg">
+  <meta property="og:image:width" content="896">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="amienigma — The Original Enigma Studios poster">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" th:content="${title}">
+  <meta name="twitter:description" th:content="${description}">
+  <meta name="twitter:image" content="https://amienigma.com/icons/og-poster.jpg">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <script defer th:src="@{/js/app.js}"></script>
+  <!-- Vercel Web Analytics (queue init lives in /js/app.js because the Hub CSP disallows inline scripts) -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
 <header th:fragment="header" class="site-header">
   <a class="skip" href="#main">Skip to content</a>
   <div class="bar">
@@ -142,6 +173,7 @@
     <a href="https://amienigma.art.blog/" rel="noopener">Art blog</a>
     <a href="https://x.com/imagowithin" rel="noopener">X @imagowithin</a>
     <a href="https://github.com/Amienigma" rel="noopener">GitHub</a>
+    <a href="mailto:theoriginalenigmastudios@gmail.com">theoriginalenigmastudios@gmail.com</a>
   </div>
 </footer>
 <div th:fragment="pollbody(pv, back)">

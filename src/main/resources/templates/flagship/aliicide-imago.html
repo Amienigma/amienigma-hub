@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: seoHead('Aliicide &amp; IMAGO · Dark EDM & Witch House from Dallas | amienigma', 'Aliicide is my dark EDM and witch house project: the Pink Bunny series, Langostas Egestas and the upcoming IMAGO album. Dark electronic music from Dallas, TX, with roots in Cyroten and Florida.', 'https://amienigma.com/aliicide-imago')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="flagship-page accent-pink">
+  <p class="kicker"><a th:href="@{/}">Hub</a> / Flagship · Listen</p>
+  <section class="hero arch" aria-labelledby="flag-title">
+    <p class="kicker">Listen — Aliicide · Dallas, TX. Roots in Florida.</p>
+    <h1 id="flag-title"><span class="chrome">Aliicide</span> <span class="neon">&amp; IMAGO</span></h1>
+    <p class="lead">Dark EDM, witch house and chopped &amp; screwed, from the Pink Bunny series to the upcoming IMAGO album.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://aliicideofficial.bandcamp.com" rel="noopener" target="_blank">Listen on Bandcamp ↗</a>
+      <a class="btn" href="https://aliicide.art" rel="noopener" target="_blank">Aliicide portal ↗</a>
+      <a class="btn ghost" th:href="@{/archive/imago-teaser}">IMAGO teaser in the archive</a>
+      <a class="btn ghost" th:href="@{/forum/c/aliicide}">IMAGO watch on the forum</a>
+    </div>
+  </section>
+
+  <div class="grid two flagship-body">
+    <section class="panel">
+      <h2>What Aliicide is</h2>
+      <p>Aliicide is my dark electronic music project. It started in 2016 alongside Cyroten and came back in 2026 as a hybrid of dark hyperEDM, witch house, cloud rap and chopped &amp; screwed tempos. <em>Langostas Egestas</em> (May 2026) opened the Pink Bunny era, <em>Langostas Del Amor En El Verano</em> followed in July, and the IMAGO teaser arrived in August.</p>
+      <p>IMAGO is the next Aliicide album. The teaser describes it as "instrumental dark electronic. Ethereal, hazy, late-night witch house." The album itself isn't out yet; release news lands on Bandcamp and the Aliicide portal first.</p>
+    </section>
+    <section class="panel">
+      <h2>Lineage</h2>
+      <p>I started with Cyroten, one-man atmospheric black metal from Florida, in 2016. Aliicide grew beside it, carried on through its earlier records, and now lives in Dallas, TX. Cyroten and Aliicide are continued by amienigma, under The Original Enigma Studios.</p>
+      <p class="muted"><a th:href="@{/projects/cyroten}">Cyroten timeline</a> · <a th:href="@{/projects/aliicide}">Aliicide timeline</a> · <a th:href="@{/consolidations}">Lineage &amp; consolidations</a></p>
+    </section>
+  </div>
+
+  <div class="section-head"><h2>Where to listen</h2></div>
+  <div class="grid three">
+    <a class="card link door" href="https://aliicideofficial.bandcamp.com" rel="noopener" target="_blank"><p class="kicker">Bandcamp</p><h3>Aliicide official ↗</h3><p class="muted">Current releases and the Pink Bunny era.</p></a>
+    <a class="card link door" href="https://aliicide.bandcamp.com" rel="noopener" target="_blank"><p class="kicker">Bandcamp · archive</p><h3>Original Aliicide Bandcamp ↗</h3><p class="muted">The earlier records: First Prayer, Langostas Descienden, Langostas Ascienden.</p></a>
+    <a class="card link door" th:href="@{/arcade/pink-bunny}"><p class="kicker">Arcade · by Aliicide</p><h3>Pink Bunny Arcade</h3><p class="muted">An Aliicide HTML5 game, playable right here on the hub.</p></a>
+  </div>
+
+  <div class="section-head"><h2>Other flagships</h2></div>
+  <p class="actions"><a class="btn" th:href="@{/nocturne}">Play — NOCTURNE × 808 PIT</a> <a class="btn" th:href="@{/amienigma-ai}">Build — Amienigma AI</a> <a class="btn ghost" th:href="@{/}">Back to the hub</a></p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

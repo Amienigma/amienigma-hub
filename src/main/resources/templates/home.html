@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Hub')}"></head>
+<head th:replace="~{fragments :: seoHead('Amienigma Hub · Dark electronic music, videos & browser AI/music tools from Dallas, TX', 'Dark electronic music, weird internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida. Aliicide, NOCTURNE × 808 PIT and Amienigma AI.', 'https://amienigma.com/')}"></head>
 <body>
 <header th:replace="~{fragments :: header}"></header>
 <main id="main">
@@ -10,11 +10,13 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <img class="portrait poster" th:src="@{/icons/og-poster.jpg}" alt="amienigma — The Original Enigma Studios poster" width="896" height="1200">
-    <p class="kicker">The Original Enigma Studios · Dallas ↔ São Paulo</p>
+    <p class="kicker">The Original Enigma Studios · Dallas, TX. Roots in Florida.</p>
+    <p class="plain-intro">Dark electronic music, weird internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.</p>
     <h1 id="hero-title"><span class="chrome">This is not a portfolio.</span><br><span class="neon">This is a corridor.</span></h1>
     <p class="lead">Aliicide, DJ Amienigma, Cyroten, NOCTURNE × 808 PIT, Amienigma AI and 108 LOCK under one roof, with the full body of work, its lineage, a living archive, forums, messages, the Pink Bunny Arcade and a C++ studio toy you can play right here.</p>
     <div class="actions">
-      <a class="btn primary" th:href="@{/apps}">Open the apps</a>
+      <a class="btn primary" href="#start-here">Start Here / IMAGO Updates</a>
+      <a class="btn" th:href="@{/apps}">Open the apps</a>
       <a class="btn" th:href="@{/downloads}">Android downloads</a>
       <a class="btn" th:href="@{/work}">See all the work</a>
       <a class="btn" th:href="@{/arcade/pink-bunny}">Play Pink Bunny Arcade</a>
@@ -23,7 +25,54 @@
     </div>
   </section>
 
-  <section class="grid two hub-doors" aria-label="Start here">
+
+  <div class="section-head" id="flagships"><h2>Flagships</h2><span class="muted">Three doors. Start with one.</span></div>
+  <section class="grid three flagship-doors" aria-label="Flagship doors">
+    <article class="card door flagship accent-pink">
+      <p class="kicker">Listen — Aliicide</p>
+      <h3><a th:href="@{/aliicide-imago}">Aliicide &amp; IMAGO</a></h3>
+      <p class="muted">Dark EDM and witch house, IMAGO updates, Bandcamp and the Aliicide portal.</p>
+      <div class="actions">
+        <a class="btn small primary" th:href="@{/aliicide-imago}">Aliicide &amp; IMAGO →</a>
+        <a class="btn small" href="https://aliicideofficial.bandcamp.com" rel="noopener" target="_blank">Bandcamp ↗</a>
+        <a class="btn small ghost" href="https://aliicide.art" rel="noopener" target="_blank">Portal ↗</a>
+      </div>
+    </article>
+    <article class="card door flagship accent-purple">
+      <p class="kicker">Play — NOCTURNE &amp; Arcade</p>
+      <h3><a th:href="@{/nocturne}">NOCTURNE × 808 PIT</a></h3>
+      <p class="muted">A browser beat studio with 808s, and the Pink Bunny Arcade, playable right here.</p>
+      <div class="actions">
+        <a class="btn small primary" th:href="@{/nocturne}">NOCTURNE →</a>
+        <a class="btn small" href="https://amienigma.github.io/nocturne/" rel="noopener" target="_blank">Open the beat studio ↗</a>
+        <a class="btn small ghost" th:href="@{/arcade/pink-bunny}">Pink Bunny Arcade</a>
+      </div>
+    </article>
+    <article class="card door flagship accent-teal">
+      <p class="kicker">Build — Amienigma AI</p>
+      <h3><a th:href="@{/amienigma-ai}">Amienigma AI</a></h3>
+      <p class="muted">Chat, stills and short clips, with PINKROOT and the Attachment Translator inside.</p>
+      <div class="actions">
+        <a class="btn small primary" th:href="@{/amienigma-ai}">Amienigma AI →</a>
+        <a class="btn small" th:href="@{/apps/amienigma-ai}">Open in the Hub</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel start-here" id="start-here" aria-labelledby="start-here-title">
+    <p class="kicker">Start Here / IMAGO Updates</p>
+    <h2 id="start-here-title">New to the corridor? Start with IMAGO.</h2>
+    <p class="muted">IMAGO is the next Aliicide album: instrumental dark electronic, hazy late-night witch house. The teaser is out and the album isn't yet. Follow releases where they actually land, no sign-up needed.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://aliicideofficial.bandcamp.com" rel="noopener" target="_blank">Aliicide on Bandcamp ↗</a>
+      <a class="btn" href="https://aliicide.art" rel="noopener" target="_blank">Aliicide portal ↗</a>
+      <a class="btn ghost" th:href="@{/archive/imago-teaser}">IMAGO teaser in the archive</a>
+      <a class="btn ghost" th:href="@{/forum/c/aliicide}">IMAGO watch on the forum</a>
+    </div>
+  </section>
+
+  <div class="section-head" id="satellites"><h2>Satellites</h2><span class="muted">The rest of the studio: work, lineage, archives and the arcade.</span></div>
+  <section class="grid two hub-doors" aria-label="Satellites">
     <a class="card link door" th:href="@{/work}">
       <p class="kicker">Portfolio</p><h3>The Work</h3>
       <p class="muted" th:text="${workCount} + ' public projects by studio area: music, arcade, software & AI, bots, archives.'">projects</p>
@@ -54,7 +103,7 @@
     <span class="btn small primary dl-home-btn">Get the APKs</span>
   </a>
 
-  <div class="section-head"><h2>Studio apps</h2><a th:href="@{/apps}">All three →</a></div>
+  <div class="section-head"><h2>Satellite studio apps</h2><a th:href="@{/apps}">All three →</a></div>
   <div class="grid three featured-apps" id="featured-apps">
     <a th:each="a : ${apps}" class="card link project door" th:classappend="'accent-' + ${a.accent}" th:href="@{/apps/{s}(s=${a.slug})}">
       <p class="kicker" th:text="${a.kicker}">kind</p>
@@ -64,7 +113,7 @@
     </a>
   </div>
 
-  <div class="section-head"><h2>Projects</h2><span class="muted mono" th:text="${#lists.size(projects)} + ' rooms'">rooms</span></div>
+  <div class="section-head"><h2>Satellite rooms</h2><span class="muted mono" th:text="${#lists.size(projects)} + ' rooms'">rooms</span></div>
   <div class="grid three">
     <a th:each="p : ${projects}" class="card link project" th:classappend="'accent-' + ${p.accent}" th:href="@{/projects/{s}(s=${p.slug})}">
       <p class="kicker" th:text="${p.kind}">kind</p>

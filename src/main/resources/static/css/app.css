@@ -387,3 +387,18 @@ iframe.app-frame { width: 100%; height: min(78vh, 920px); min-height: 520px; bor
 .dl-home-title { font: 600 clamp(22px, 4.5vw, 30px)/1.15 var(--serif); color: var(--fg); }
 .dl-home-title::after { content: " \2192"; color: var(--neon-hi); font-family: var(--sans); }
 @media (max-width: 480px) { .dl-card { flex-direction: column; } }
+
+/* Homepage clarity: plain-English intro, three flagship doors, Start Here / IMAGO CTA, flagship landing pages */
+.hero .plain-intro { font: 500 17px/1.5 var(--sans); max-width: 52ch; color: var(--fg); margin: 0 0 14px; position: relative; z-index: 1; }
+.flagship-doors { margin-top: 4px; }
+.flagship h3 { margin: 0 0 6px; }
+.flagship h3 a { color: inherit; text-decoration: none; }
+.flagship h3 a:hover { color: var(--neon-hi); }
+.flagship .actions { margin-top: 12px; }
+.flagship.accent-purple { border-top-color: var(--violet); }
+.flagship.accent-teal { border-top-color: var(--violet); }
+.start-here { margin-top: 18px; border-color: var(--border-hi); box-shadow: inset 0 0 0 1px rgba(238, 59, 187, 0.08); }
+.start-here h2 { margin-top: 0; }
+.flagship-body { margin-top: 18px; }
+.flagship-page .hero .lead { max-width: 56ch; }
+.lineage-about { margin: 18px 0; }

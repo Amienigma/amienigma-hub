@@ -7,7 +7,7 @@ Built Nov 22, 2026 (CT) as the source for the hub's home page, project pages and
 
 ## The network in one line
 The Original Enigma Studios (OES) / AmiEnigma Studios: an independent studio, software ecosystem and underground
-music network, Dallas ↔ São Paulo, roots in Florida. Thesis: *"Art survives where systems decay. This is not a
+music network, Dallas, TX. Roots in Florida. Thesis: *"Art survives where systems decay. This is not a
 portfolio. This is a corridor."*
 
 ## Distinct properties (kept separate on purpose)
@@ -44,7 +44,7 @@ demo-soundboard (808 PIT) → NOCTURNE; amienigma_ai (vision notebook); harmonyo
 1. **Florida underground (2015–2017):** Roped Tyrant demo *Dead* (Feb 2016); Cyroten early works and the
    *Before The Snow Falls* EP (2016); Saelkirk *A Forest Of Old* (Dec 2016); Aliicide × Cyroten *Astral Plane*
    (Dec 2016) and *Abandoned Palm* (late 2016); Cyroten *Lunar Hymns* (Feb 20, 2017).
-2. **Quiet years (2018–2025):** Cyroten material later compiled as *Rocio*; Aliicide's Mérida-era records on the
+2. **Quiet years (2018–2025):** Cyroten material later compiled as *Rocio*; Aliicide's earlier records on the
    original Bandcamp (*First Prayer* 2020, *Langostas Descienden* 2022, *Langostas Ascienden* 2024).
 3. **Reanimation (2026):** DJ Amienigma SoundCloud run (Apr 29–May 22); Pink Bunny series (Apr–Jul); Aliicide
    *Langostas Egestas* (May 27) and *Langostas Del Amor En El Verano* (Jul 10); *Langostas Pink Bunny* (Jul 14);

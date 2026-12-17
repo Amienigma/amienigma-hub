@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: seoHead('NOCTURNE × 808 PIT · Browser Beat Maker &amp; 808 Drum Machine | amienigma', 'NOCTURNE × 808 PIT is a free browser beat maker and 808 drum machine: a Web Audio sequencer with Atlanta, Memphis and Houston grooves, rolling hats, tape decks and chord mode. No install.', 'https://amienigma.com/nocturne')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="flagship-page accent-purple">
+  <p class="kicker"><a th:href="@{/}">Hub</a> / Flagship · Play</p>
+  <section class="hero arch" aria-labelledby="flag-title">
+    <p class="kicker">Play — NOCTURNE &amp; Arcade · Dallas, TX. Roots in Florida.</p>
+    <h1 id="flag-title"><span class="chrome">NOCTURNE</span> <span class="neon">× 808 PIT</span></h1>
+    <p class="lead">A browser beat maker and 808 drum machine: a Web Audio sequencer for dark, late-night beats, with nothing to install.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://amienigma.github.io/nocturne/" rel="noopener" target="_blank">Open NOCTURNE ↗</a>
+      <a class="btn" th:href="@{/projects/nocturne}">Play it in the hub</a>
+      <a class="btn ghost" th:href="@{/arcade/pink-bunny}">Play Pink Bunny Arcade</a>
+      <a class="btn ghost" th:href="@{/studio}">Play the 808 toy</a>
+    </div>
+  </section>
+
+  <div class="grid two flagship-body">
+    <section class="panel">
+      <h2>Inside the beat studio</h2>
+      <p>Everything runs on Web Audio in your browser. NOCTURNE × 808 PIT gives you 808 subs, Memphis chords, synths, trap drums and a 12-track sequencer, four loopable sections, a 32-groove Atlanta / Memphis / Houston pattern library, sample pads with mic or file import, per-track tape decks, overdub and chord mode, behind an always-on speaker-safety chain.</p>
+      <p>808 PIT, the Atlanta / Memphis Web Audio soundboard, was folded into NOCTURNE in November 2026; the old 808 PIT link redirects here.</p>
+    </section>
+    <section class="panel">
+      <h2>More to play</h2>
+      <p>The Pink Bunny Arcade is an Aliicide HTML5 game that runs right here on the hub. The Studio is a pocket step toy in the NOCTURNE family, with its pattern and drum synthesis in C++ compiled to WebAssembly. Android builds of NOCTURNE are on the <a th:href="@{/downloads}">Downloads</a> page, and the source is on <a href="https://github.com/Amienigma/nocturne" rel="noopener" target="_blank">GitHub ↗</a>.</p>
+    </section>
+  </div>
+
+  <div class="section-head"><h2>Other flagships</h2></div>
+  <p class="actions"><a class="btn" th:href="@{/aliicide-imago}">Listen — Aliicide &amp; IMAGO</a> <a class="btn" th:href="@{/amienigma-ai}">Build — Amienigma AI</a> <a class="btn ghost" th:href="@{/}">Back to the hub</a></p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

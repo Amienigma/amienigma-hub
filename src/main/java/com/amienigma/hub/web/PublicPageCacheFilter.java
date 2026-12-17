@@ -55,7 +55,7 @@ public class PublicPageCacheFilter extends OncePerRequestFilter {
     public static final String SIGNED_IN_ATTR = "hub.signedIn";
 
     private static final Pattern PUBLIC_PATH = Pattern.compile(
-            "^/(?:|work|consolidations|downloads|studio|apps|apps/[^/]+|topics|topics/[^/]+|archive|archive/[^/]+"
+            "^/(?:|work|consolidations|downloads|studio|apps|apps/[^/]+|aliicide-imago|nocturne|amienigma-ai|topics|topics/[^/]+|archive|archive/[^/]+"
                     + "|projects/[^/]+|forum|forum/c/[^/]+|forum/t/[0-9]+|wall|polls|polls/[0-9]+|u/[^/]+|avatar/[^/]+|studio/?)$");
 
     private static final Pattern STATIC_PATH = Pattern.compile(

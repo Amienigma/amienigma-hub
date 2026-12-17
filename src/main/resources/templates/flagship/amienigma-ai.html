@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: seoHead('Amienigma AI · Browser AI Studio with PINKROOT &amp; Attachment Translator | amienigma', 'Amienigma AI is my browser AI studio: chat, stills and short clips, with PINKROOT and the Attachment Translator built in. Local AI tools and browser AI apps from The Original Enigma Studios, Dallas, TX.', 'https://amienigma.com/amienigma-ai')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="flagship-page accent-teal">
+  <p class="kicker"><a th:href="@{/}">Hub</a> / Flagship · Build</p>
+  <section class="hero arch" aria-labelledby="flag-title">
+    <p class="kicker">Build — Amienigma AI · Dallas, TX. Roots in Florida.</p>
+    <h1 id="flag-title"><span class="chrome">Amienigma</span> <span class="neon">AI</span></h1>
+    <p class="lead">Ask anything. Paint stills. Film short clips. A browser AI studio with PINKROOT and the Attachment Translator inside.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://amienigma-llm.vercel.app" rel="noopener" target="_blank">Open Amienigma AI ↗</a>
+      <a class="btn" th:href="@{/apps/amienigma-ai}">Open in the hub</a>
+      <a class="btn ghost" href="https://amienigma-llm.vercel.app/pinkroot" rel="noopener" target="_blank">PINKROOT ↗</a>
+      <a class="btn ghost" href="https://amienigma-llm.vercel.app/translator" rel="noopener" target="_blank">Attachment Translator ↗</a>
+    </div>
+  </section>
+
+  <div class="grid two flagship-body">
+    <section class="panel">
+      <h2>What it does</h2>
+      <p>Amienigma AI is the hosted studio: server-side chat, so keys never reach the browser, plus image and short video generation. In November 2026, PINKROOT and the attachment translator were folded into it, and both now live as routes inside Amienigma AI: PINKROOT at <code>/pinkroot</code> and the Attachment Translator at <code>/translator</code>.</p>
+    </section>
+    <section class="panel">
+      <h2>Local AI tools around it</h2>
+      <p>HTML Runtime opens and runs offline HTML, CSS and JavaScript as local apps on your device. 108 LOCK is the night grade of the house: a mobile UI and weather theme engine. Both are on the <a th:href="@{/apps}">Apps</a> page, and the source for Amienigma AI is on <a href="https://github.com/Amienigma/amienigma-llm" rel="noopener" target="_blank">GitHub ↗</a>.</p>
+      <p class="muted"><a th:href="@{/consolidations}">See what merged into Amienigma AI →</a></p>
+    </section>
+  </div>
+
+  <div class="section-head"><h2>Other flagships</h2></div>
+  <p class="actions"><a class="btn" th:href="@{/aliicide-imago}">Listen — Aliicide &amp; IMAGO</a> <a class="btn" th:href="@{/nocturne}">Play — NOCTURNE × 808 PIT</a> <a class="btn ghost" th:href="@{/}">Back to the hub</a></p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
