@@ -45,5 +45,9 @@ public class GlobalModel {
         model.put("openReports", me != null && me.isMod() ? forum.openReportCount() : 0L);
         model.put("githubEnabled", githubEnabled);
         model.put("path", req.getServletPath());
+        // Read by PublicPageCacheFilter: a signed-in render must never be CDN-cached.
+        if (me != null) req.setAttribute(PublicPageCacheFilter.SIGNED_IN_ATTR, Boolean.TRUE);
+        // Anonymous public pages that are CDN-cached leave out the CSRF meta tags (no POST forms there).
+        if (Boolean.FALSE.equals(req.getAttribute(PublicPageCacheFilter.CSRF_META_ATTR))) model.put("csrfMeta", false);
     }
 }

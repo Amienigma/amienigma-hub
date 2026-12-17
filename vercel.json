@@ -7,7 +7,49 @@
     "app": {
       "root": ".",
       "runtime": "container",
-      "entrypoint": "deploy/vercel/Dockerfile"
+      "entrypoint": "deploy/vercel/Dockerfile",
+      "routes": [
+        {
+          "src": "/.*",
+          "has": [
+            {
+              "type": "cookie",
+              "key": "SESSION"
+            }
+          ],
+          "continue": true,
+          "transforms": [
+            {
+              "type": "request.query",
+              "op": "set",
+              "target": {
+                "key": "__hub_private"
+              },
+              "args": "1"
+            }
+          ]
+        },
+        {
+          "src": "/.*",
+          "has": [
+            {
+              "type": "cookie",
+              "key": "JSESSIONID"
+            }
+          ],
+          "continue": true,
+          "transforms": [
+            {
+              "type": "request.query",
+              "op": "set",
+              "target": {
+                "key": "__hub_private"
+              },
+              "args": "1"
+            }
+          ]
+        }
+      ]
     },
     "assets": {
       "root": "src/main/resources/static",
@@ -16,7 +58,13 @@
   },
   "rewrites": [
     {
-      "source": "/:dir(css|js|wasm|fonts|icons|vendor)/:path*",
+      "source": "/:dir(css|js|wasm|fonts|icons|vendor|arcade)/:path*",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/arcade",
       "destination": {
         "service": "assets"
       }
@@ -46,6 +94,18 @@
       }
     },
     {
+      "source": "/robots.txt",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "app"
@@ -54,11 +114,24 @@
   ],
   "headers": [
     {
-      "source": "/:dir(css|js|wasm|fonts|icons|vendor)/:path*",
+      "source": "/:dir(css|js|wasm|fonts|icons|vendor|arcade)/:path*",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=3600, stale-while-revalidate=86400"
+          "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/:file(favicon.ico|manifest.webmanifest|offline.html|robots.txt|sitemap.xml)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
         },
         {
           "key": "X-Content-Type-Options",
