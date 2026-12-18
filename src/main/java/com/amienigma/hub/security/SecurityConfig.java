@@ -23,11 +23,13 @@ public class SecurityConfig {
 
     static final String CSP = String.join("; ",
             "default-src 'self'",
-            "script-src 'self' 'wasm-unsafe-eval'",
+            // Google Analytics 4 (gtag.js) is served from www.googletagmanager.com.
+            "script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com",
             "style-src 'self'",
-            "img-src 'self' data: blob:",
+            "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
             "font-src 'self'",
-            "connect-src 'self'",
+            // GA4 sends hits to *.google-analytics.com / *.analytics.google.com.
+            "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
             "frame-src https://amienigma.github.io https://amienigma-llm.vercel.app https://108-lock.vercel.app https://flying-valley-e26lew0.vercel.app",
             "media-src 'self' blob:",
             "object-src 'none'",
