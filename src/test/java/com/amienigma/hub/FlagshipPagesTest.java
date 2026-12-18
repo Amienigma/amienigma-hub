@@ -112,6 +112,12 @@ class FlagshipPagesTest extends TestSupport {
     }
 
     @Test
+    void indexNowKeyFileIsServedAnonymously() throws Exception {
+        mockMvc.perform(get("/3d80b0d114209f412b982bce986eb86e.txt")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("3d80b0d114209f412b982bce986eb86e")));
+    }
+
+    @Test
     void lineageIsFirstPersonAndLocationIsUnified() throws Exception {
         mockMvc.perform(get("/consolidations")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Cyroten → Aliicide → amienigma")))

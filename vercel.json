@@ -106,6 +106,12 @@
       }
     },
     {
+      "source": "/3d80b0d114209f412b982bce986eb86e.txt",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "app"
@@ -127,7 +133,7 @@
       ]
     },
     {
-      "source": "/:file(favicon.ico|manifest.webmanifest|offline.html|robots.txt|sitemap.xml)",
+      "source": "/:file(favicon.ico|manifest.webmanifest|offline.html|robots.txt|sitemap.xml|3d80b0d114209f412b982bce986eb86e.txt)",
       "headers": [
         {
           "key": "Cache-Control",

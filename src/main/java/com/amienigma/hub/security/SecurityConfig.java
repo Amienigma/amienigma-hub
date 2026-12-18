@@ -83,7 +83,7 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(a -> a
                 .requestMatchers("/css/**", "/js/**", "/wasm/**", "/icons/**", "/fonts/**", "/vendor/**",
-                        "/favicon.ico", "/manifest.webmanifest", "/sw.js", "/offline.html", "/robots.txt", "/sitemap.xml", "/error").permitAll()
+                        "/favicon.ico", "/manifest.webmanifest", "/sw.js", "/offline.html", "/robots.txt", "/sitemap.xml", "/3d80b0d114209f412b982bce986eb86e.txt", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
                         "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
                         "/login", "/register", "/work", "/projects", "/consolidations", "/aliicide-imago", "/nocturne", "/amienigma-ai", "/contact", "/topics", "/topics/*", "/apps", "/apps/*", "/downloads").permitAll()
