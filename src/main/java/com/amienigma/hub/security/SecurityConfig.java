@@ -21,6 +21,14 @@ import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWrite
 @EnableMethodSecurity
 public class SecurityConfig {
 
+    /** Public read-only pages. Trailing-slash variants are redirected to these slashless paths first. */
+    static final String[] PUBLIC_PAGES = {
+            "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
+            "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
+            "/login", "/register", "/work", "/projects", "/consolidations", "/aliicide-imago",
+            "/nocturne", "/amienigma-ai", "/contact", "/topics", "/topics/*", "/apps", "/apps/*", "/downloads"
+    };
+
     static final String CSP = String.join("; ",
             "default-src 'self'",
             // Google Analytics 4 (gtag.js) is served from www.googletagmanager.com.
@@ -84,13 +92,17 @@ public class SecurityConfig {
         http.authorizeHttpRequests(a -> a
                 .requestMatchers("/css/**", "/js/**", "/wasm/**", "/icons/**", "/fonts/**", "/vendor/**",
                         "/favicon.ico", "/manifest.webmanifest", "/sw.js", "/offline.html", "/robots.txt", "/sitemap.xml", "/3d80b0d114209f412b982bce986eb86e.txt", "/error").permitAll()
-                .requestMatchers(HttpMethod.GET, "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
-                        "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
-                        "/login", "/register", "/work", "/projects", "/consolidations", "/aliicide-imago", "/nocturne", "/amienigma-ai", "/contact", "/topics", "/topics/*", "/apps", "/apps/*", "/downloads").permitAll()
+                .requestMatchers(HttpMethod.GET, PUBLIC_PAGES).permitAll()
+                .requestMatchers(HttpMethod.HEAD, PUBLIC_PAGES).permitAll()
                 .requestMatchers(HttpMethod.POST, "/register", "/api/imago-signup").permitAll()
                 .requestMatchers("/ws/**").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/mod/**").hasRole("MOD")
+                .requestMatchers("/messages", "/messages/**", "/settings", "/settings/**",
+                        "/forum/p/**", "/api/messages/**", "/api/unread").authenticated()
+                // Unknown GET/HEAD paths fall through to MVC and return 404 instead of a login redirect.
+                .requestMatchers(HttpMethod.GET, "/**").permitAll()
+                .requestMatchers(HttpMethod.HEAD, "/**").permitAll()
                 .anyRequest().authenticated());
 
         http.formLogin(f -> f.loginPage("/login").permitAll()
