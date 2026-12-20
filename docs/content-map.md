@@ -30,7 +30,7 @@ portfolio. This is a corridor."*
 | 108-lock | 108 LOCK | App / design law | Live | 108-lock.vercel.app |
 | archive-of-rooms | The Archive of Rooms | Archive | Live | archive-of-rooms.vercel.app |
 | neglect-archive | Nativerse / Neglect Archive | Lore seed | Active | github.com/Amienigma/Amienigma---A-Nativerse |
-| candlelit-boards | Aliicide · The Candlelit Boards | Forum (C++→WASM) | Built | github.com/Amienigma/aliicide-forum |
+| candlelit-boards | Aliicide · The Candlelit Boards | Forum (C++→WASM) | Built | aliicide-forum.vercel.app |
 | satellites | Spec Ledger, SkinLab, Atlas of Rooms, Vault DB, NOCTIS OS, HarmonyOS NEXT sim | Demos | Standalone | per repo |
 
 ## Repos (GitHub, Nov 22 2026)

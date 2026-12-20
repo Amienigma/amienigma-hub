@@ -46,7 +46,8 @@ class FlagshipPagesTest extends TestSupport {
                 .doesNotContain("27 public projects")
                 .doesNotContain("11 rooms")
                 .doesNotContain("IMAGO pending")
-                .doesNotContain("Latest in the forum")
+                .doesNotContain("Welcome to the corridor")
+                .doesNotContain("Share your NOCTURNE patterns")
                 .doesNotContain("0 replies");
 
         // Canonical plain-English line must appear BEFORE the corridor flavor line.

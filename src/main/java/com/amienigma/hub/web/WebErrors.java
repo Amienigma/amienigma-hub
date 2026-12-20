@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.servlet.support.RequestContextUtils;
 import org.springframework.web.servlet.FlashMap;
 
@@ -51,7 +52,7 @@ public class WebErrors {
         return page(HttpStatus.FORBIDDEN, e.getMessage(), req);
     }
 
-    @ExceptionHandler(Errors.NotFound.class)
+    @ExceptionHandler({Errors.NotFound.class, NoResourceFoundException.class})
     public Object notFound(HttpServletRequest req) {
         if (isApi(req)) return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Not found"));
         return page(HttpStatus.NOT_FOUND, "That page isn't here. It may have been removed, or it never existed.", req);

@@ -30,6 +30,8 @@ class ArchiveAndMediaTest extends TestSupport {
         mvc.perform(get("/archive").param("q", "Rocio")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Cyroten — Rocio (remaster)")));
         mvc.perform(get("/archive/does-not-exist")).andExpect(status().isNotFound());
+        mvc.perform(get("/archive/candlelit-boards")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("https://aliicide-forum.vercel.app")));
     }
 
     @Test
