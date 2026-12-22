@@ -9,6 +9,7 @@
     <div class="meta pills"><span class="pill" th:text="${entry.dateLabel}">date</span><span class="pill" th:text="${entry.kind}">kind</span></div>
     <h1 class="chrome" th:text="${entry.title}">title</h1>
     <p class="lead" th:text="${entry.summary}">summary</p>
+    <pre th:if="${entry.body != null}" class="doc-text" th:text="${entry.body}">body</pre>
     <p th:if="${entry.projectSlug == 'aliicide' and #sets.contains(entry.tags, 'original-bandcamp')}" class="flash notice">
       Note: this record sits on the original Aliicide Bandcamp. Whether it belongs on the studio's own list is still being settled, so it's shown as published there.
     </p>

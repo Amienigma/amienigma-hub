@@ -27,6 +27,16 @@ class TopicsTest extends TestSupport {
     }
 
     @Test
+    void weatherBreakdownIsOnTheWeatherLogsShelf() throws Exception {
+        var d = topics.find("north-texas-melissa-atmospheric-breakdown-2026").orElseThrow();
+        assertThat(d.shelf()).isEqualTo("Weather logs");
+        assertThat(d.text().indexOf("Part 1: Monday, Dec 21")).isLessThan(d.text().indexOf("Part 2: Friday, Dec 25"));
+        assertThat(topics.shelves()).contains("Weather logs");
+        mvc.perform(get("/topics/north-texas-melissa-atmospheric-breakdown-2026")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Pacific Decadal Oscillation (PDO)")));
+    }
+
+    @Test
     void searchFindsWordsAndMarksTheHit() {
         var hits = topics.search("dallas", null);
         assertThat(hits).isNotEmpty();

@@ -35,6 +35,28 @@ class ArchiveAndMediaTest extends TestSupport {
     }
 
     @Test
+    void weatherBreakdownIsFiledUnderItsOwnEraWithBothPartsInOrder() throws Exception {
+        var e = archive.bySlug("north-texas-melissa-atmospheric-breakdown-2026");
+        assertThat(e.era).isEqualTo("Weather & atmosphere");
+        assertThat(e.body).isNotNull();
+        assertThat(e.body.indexOf("Part 1: Monday, Dec 21")).isLessThan(e.body.indexOf("Part 2: Friday, Dec 25"));
+        for (String s : new String[]{"Tonight (Monday, Dec 21)", "Tuesday (Dec 22)", "Wednesday (Dec 23)", "Thursday (Dec 24)",
+                "Friday, Dec 25 (Christmas Day)", "Saturday, Dec 26", "Sunday, Dec 27", "Monday, Dec 28 – Tuesday, Dec 29",
+                "Wednesday, Dec 30", "Thursday, Dec 31 (New Year's Eve)", "35% rain chance", "Pacific Decadal Oscillation (PDO)"})
+            assertThat(e.body).contains(s);
+        assertThat(archive.eras()).contains("Weather & atmosphere");
+        assertThat(archive.search(null, null, null, "Weather & atmosphere")).extracting(x -> x.slug)
+                .containsExactly("north-texas-melissa-atmospheric-breakdown-2026");
+        mvc.perform(get("/archive")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("/archive/north-texas-melissa-atmospheric-breakdown-2026")))
+                .andExpect(content().string(containsString("Weather &amp; atmosphere")));
+        mvc.perform(get("/archive/north-texas-melissa-atmospheric-breakdown-2026")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("class=\"doc-text\"")))
+                .andExpect(content().string(containsString("Thursday (Dec 24): Post-Frontal Subsidence &amp; Zonal Flow")))
+                .andExpect(content().string(containsString("Thursday, Dec 31 (New Year&#39;s Eve)")));
+    }
+
+    @Test
     void homeShowsEveryProject() throws Exception {
         mvc.perform(get("/")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Aliicide")))

@@ -106,6 +106,8 @@ public class ContentSeeder {
             e.projectSlug = n.get("project").asText();
             e.kind = n.get("kind").asText();
             e.summary = n.get("summary").asText();
+            String body = n.path("body").asText("");
+            e.body = body.isBlank() ? null : body;
             String url = n.path("url").asText("");
             e.url = url.isBlank() ? null : url;
             e.tags.clear();

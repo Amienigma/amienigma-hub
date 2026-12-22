@@ -19,6 +19,8 @@ public class ArchiveEntry {
     @Column(name = "project_slug", nullable = false) public String projectSlug;
     @Column(nullable = false) public String kind;
     @Column(nullable = false, length = 2000) public String summary;
+    /** Optional long-form text, shown verbatim (line breaks kept) on the entry page. */
+    @Column(columnDefinition = "text") public String body;
     public String url;
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "archive_tag", joinColumns = @JoinColumn(name = "entry_id"))
