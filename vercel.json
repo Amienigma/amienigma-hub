@@ -112,6 +112,66 @@
       }
     },
     {
+      "source": "/:path*.php",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/wp-includes/:path*",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/wp-content/:path*",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/media/system/:path*",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/license.txt",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/readme.html",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/apple-app-site-association",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/.well-known/:path*",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
+      "source": "/apple-touch-icon:rest*",
+      "destination": {
+        "service": "assets"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "app"
@@ -157,6 +217,19 @@
           "value": "/"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.amienigma.com"
+        }
+      ],
+      "destination": "https://amienigma.com/:path*",
+      "permanent": true
     }
   ]
 }

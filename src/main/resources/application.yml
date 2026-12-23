@@ -17,7 +17,7 @@ spring:
     # Sessions live in the database (tables from V2__shared_state.sql) so any instance can serve any request.
     jdbc:
       initialize-schema: never
-      cleanup-cron: "0 */10 * * * *"
+      cleanup-cron: "-"
   servlet:
     multipart:
       max-file-size: 1MB

@@ -1,13 +1,13 @@
 package com.amienigma.hub.security;
 
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.dao.DuplicateKeyException;
 
 import java.time.Clock;
 import java.time.Duration;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.List;
 import java.util.Locale;
 
@@ -25,6 +25,7 @@ public class LoginThrottle {
     private record Bucket(int count, long firstMs, Long lockedUntilMs) {}
 
     private final JdbcTemplate jdbc;
+    private final AtomicInteger ops = new AtomicInteger();
     private final TransactionTemplate tx;
     private Clock clock = Clock.systemUTC();
 
@@ -77,6 +78,7 @@ public class LoginThrottle {
                     jdbc.update("update login_bucket set fail_count = ?, first_ms = ?, locked_until_ms = ? where bucket = ?",
                             c, b.firstMs(), lock, key);
                 });
+                if (ops.incrementAndGet() % 50 == 0) sweep();
                 return;
             } catch (DuplicateKeyException race) {
                 // another instance inserted the same bucket first; retry as an update
@@ -86,8 +88,6 @@ public class LoginThrottle {
 
     private static String key(String raw) { return raw.length() > 300 ? raw.substring(0, 300) : raw; }
     private static String norm(String u) { return u == null ? "" : u.trim().toLowerCase(Locale.ROOT); }
-
-    @Scheduled(fixedDelay = 600_000, initialDelay = 60_000)
     public int sweep() {
         long now = clock.millis();
         return jdbc.update("delete from login_bucket where first_ms < ? and (locked_until_ms is null or locked_until_ms < ?)",

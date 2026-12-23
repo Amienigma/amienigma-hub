@@ -145,7 +145,7 @@ class FlagshipPagesTest extends TestSupport {
                     HttpResponse.BodyHandlers.ofString());
             assertThat(r.statusCode()).as(p).isEqualTo(200);
             String cc = r.headers().firstValue("Cache-Control").orElse("");
-            assertThat(cc).as(p).contains("public").contains("s-maxage=3600").doesNotContain("no-store");
+            assertThat(cc).as(p).contains("public").contains("s-maxage=86400").doesNotContain("no-store");
             assertThat(r.headers().allValues("Set-Cookie")).as(p).isEmpty();
             assertThat(r.body()).as(p).doesNotContain("name=\"_csrf\"");
         }

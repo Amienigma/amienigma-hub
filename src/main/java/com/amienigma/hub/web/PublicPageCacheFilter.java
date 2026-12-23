@@ -45,7 +45,9 @@ import java.util.regex.Pattern;
 @Order(Ordered.HIGHEST_PRECEDENCE + 10)
 public class PublicPageCacheFilter extends OncePerRequestFilter {
 
-    public static final String PUBLIC_CACHE = "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400";
+    public static final String PUBLIC_CACHE = "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800";
+    public static final String COMMUNITY_CACHE = "public, max-age=60, s-maxage=3600, stale-while-revalidate=86400";
+    public static final String NOT_FOUND_CACHE = "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800";
     public static final String PRIVATE_CACHE = "private, no-store";
     /** Request attribute read by fragments.html: false = do not render (or load) the CSRF token. */
     public static final String CSRF_META_ATTR = "hub.csrfMeta";
@@ -57,6 +59,8 @@ public class PublicPageCacheFilter extends OncePerRequestFilter {
     private static final Pattern PUBLIC_PATH = Pattern.compile(
             "^/(?:|work|projects|consolidations|downloads|studio|apps|apps/[^/]+|aliicide-imago|nocturne|amienigma-ai|contact|topics|topics/[^/]+|archive|archive/[^/]+"
                     + "|projects/[^/]+|forum|forum/c/[^/]+|forum/t/[0-9]+|wall|polls|polls/[0-9]+|u/[^/]+|avatar/[^/]+|studio/?)$");
+
+    private static final Pattern COMMUNITY_PATH = Pattern.compile("^/(?:forum(?:/.*)?|wall|polls(?:/[0-9]+)?|u/[^/]+|avatar/[^/]+)$");
 
     private static final Pattern STATIC_PATH = Pattern.compile(
             "^/(?:css|js|wasm|fonts|icons|vendor|arcade)/.*|^/(?:favicon\\.ico|manifest\\.webmanifest|sw\\.js|offline\\.html|robots\\.txt|sitemap\\.xml|3d80b0d114209f412b982bce986eb86e\\.txt)$");
@@ -195,16 +199,20 @@ public class PublicPageCacheFilter extends OncePerRequestFilter {
             if (isStaticPath(path)) { return; } // static assets keep their own long-lived public caching
             if (raw.isCommitted() && !candidate) return;
 
-            boolean publicOk = candidate
-                    && getStatus() == HttpServletResponse.SC_OK
-                    && !Boolean.TRUE.equals(req.getAttribute(SIGNED_IN_ATTR))
+            boolean anonNoSession = !Boolean.TRUE.equals(req.getAttribute(SIGNED_IN_ATTR))
                     && isAnonymous()
                     && setCookies.isEmpty()
                     && !hasSessionCookie(req)
                     && req.getParameter(PRIVATE_MARKER) == null;
+            boolean publicOk = candidate && getStatus() == HttpServletResponse.SC_OK && anonNoSession;
+            boolean publicNotFound = isRead(req) && getStatus() == HttpServletResponse.SC_NOT_FOUND && anonNoSession;
             if (publicOk) {
-                raw.setHeader("Cache-Control", PUBLIC_CACHE);
+                String cc = (path != null && COMMUNITY_PATH.matcher(path).matches()) ? COMMUNITY_CACHE : PUBLIC_CACHE;
+                raw.setHeader("Cache-Control", cc);
                 // Drop Spring Security's legacy "don't cache" hints.
+                raw.setHeader("Pragma", "");
+            } else if (publicNotFound) {
+                raw.setHeader("Cache-Control", NOT_FOUND_CACHE);
                 raw.setHeader("Pragma", "");
             } else {
                 raw.setHeader("Cache-Control", PRIVATE_CACHE);

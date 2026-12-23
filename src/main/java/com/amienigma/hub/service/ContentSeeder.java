@@ -110,8 +110,9 @@ public class ContentSeeder {
             e.body = body.isBlank() ? null : body;
             String url = n.path("url").asText("");
             e.url = url.isBlank() ? null : url;
-            e.tags.clear();
-            n.path("tags").forEach(t -> e.tags.add(t.asText()));
+            java.util.List<String> nextTags = new java.util.ArrayList<>();
+            n.path("tags").forEach(t -> nextTags.add(t.asText()));
+            if (!e.tags.equals(nextTags)) { e.tags.clear(); e.tags.addAll(nextTags); }
             archive.save(e);
             count++;
         }

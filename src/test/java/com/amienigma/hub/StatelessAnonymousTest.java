@@ -60,7 +60,16 @@ class StatelessAnonymousTest {
     @Test
     void anonymousPublicPagesAreCdnCacheableWithoutCookiesOrCsrfTokens() throws Exception {
         for (String p : List.of("/", "/work", "/consolidations", "/downloads", "/apps", "/topics", "/archive",
-                "/forum", "/studio", "/wall", "/polls", "/?bye")) {
+                "/studio", "/?bye")) {
+            HttpResponse<String> r = getBody(p, null);
+            assertThat(r.statusCode()).as(p).isEqualTo(200);
+            String cc = r.headers().firstValue("Cache-Control").orElse("");
+            assertThat(cc).as(p).contains("public").contains("s-maxage=86400").doesNotContain("no-store");
+            assertThat(r.headers().allValues("Set-Cookie")).as(p).isEmpty();
+            assertThat(r.headers().allValues("Vary")).as(p).noneMatch(v -> v.toLowerCase().contains("cookie"));
+            assertThat(r.body()).as(p).doesNotContain("name=\"_csrf\"");
+        }
+        for (String p : List.of("/forum", "/wall", "/polls")) {
             HttpResponse<String> r = getBody(p, null);
             assertThat(r.statusCode()).as(p).isEqualTo(200);
             String cc = r.headers().firstValue("Cache-Control").orElse("");
@@ -69,6 +78,9 @@ class StatelessAnonymousTest {
             assertThat(r.headers().allValues("Vary")).as(p).noneMatch(v -> v.toLowerCase().contains("cookie"));
             assertThat(r.body()).as(p).doesNotContain("name=\"_csrf\"");
         }
+        HttpResponse<String> nf = getBody("/no-such-page-probe", null);
+        assertThat(nf.statusCode()).isEqualTo(404);
+        assertThat(nf.headers().firstValue("Cache-Control").orElse("")).contains("public").contains("s-maxage=86400").doesNotContain("no-store");
     }
 
     @Test

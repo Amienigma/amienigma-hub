@@ -1,11 +1,11 @@
 package com.amienigma.hub.service;
 
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.time.Clock;
 import java.time.Duration;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Sliding-window limiter keyed by action + user/IP, stored in the database (table {@code rate_event}) so every
@@ -16,6 +16,7 @@ public class RateLimiter {
     static final Duration RETAIN = Duration.ofHours(2);
 
     private final JdbcTemplate jdbc;
+    private final AtomicInteger ops = new AtomicInteger();
     private volatile boolean enabled = true;
     private Clock clock = Clock.systemUTC();
 
@@ -32,11 +33,10 @@ public class RateLimiter {
                 Integer.class, bucket, now - window.toMillis());
         if (n != null && n >= max) throw new Errors.RateLimited();
         jdbc.update("insert into rate_event (bucket, at_ms) values (?, ?)", bucket, now);
+        if (ops.incrementAndGet() % 50 == 0) sweep();
     }
 
     public void reset() { jdbc.update("delete from rate_event"); }
-
-    @Scheduled(fixedDelay = 300_000, initialDelay = 60_000)
     public int sweep() {
         return jdbc.update("delete from rate_event where at_ms < ?", clock.millis() - RETAIN.toMillis());
     }
