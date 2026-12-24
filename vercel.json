@@ -221,14 +221,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.amienigma.com"
         }
       ],
-      "destination": "https://amienigma.com/:path*",
+      "destination": "https://amienigma.com/$1",
       "permanent": true
     }
   ]
