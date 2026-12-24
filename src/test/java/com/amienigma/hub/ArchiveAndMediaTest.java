@@ -46,7 +46,8 @@ class ArchiveAndMediaTest extends TestSupport {
             assertThat(e.body).contains(s);
         assertThat(archive.eras()).contains("Weather & atmosphere");
         assertThat(archive.search(null, null, null, "Weather & atmosphere")).extracting(x -> x.slug)
-                .containsExactly("north-texas-melissa-atmospheric-breakdown-2026");
+                .containsExactly("north-texas-melissa-atmospheric-breakdown-2026",
+                        "texas-regional-weather-breakdown-2026-12-23");
         mvc.perform(get("/archive")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("/archive/north-texas-melissa-atmospheric-breakdown-2026")))
                 .andExpect(content().string(containsString("Weather &amp; atmosphere")));
@@ -54,6 +55,32 @@ class ArchiveAndMediaTest extends TestSupport {
                 .andExpect(content().string(containsString("class=\"doc-text\"")))
                 .andExpect(content().string(containsString("Thursday (Dec 24): Post-Frontal Subsidence &amp; Zonal Flow")))
                 .andExpect(content().string(containsString("Thursday, Dec 31 (New Year&#39;s Eve)")));
+    }
+
+    @Test
+    void texasRegionalWeatherBreakdownIsFiledUnderWeatherEraWithAllSegments() throws Exception {
+        var e = archive.bySlug("texas-regional-weather-breakdown-2026-12-23");
+        assertThat(e.era).isEqualTo("Weather & atmosphere");
+        assertThat(e.kind).isEqualTo("Log");
+        assertThat(e.body).isNotNull();
+        String[] segments = {"Segment 1: Today’s Statewide Synoptic Story", "Segment 2: Dallas–Fort Worth Metroplex",
+                "Segment 3: Greater North Texas & Red River Corridor", "Segment 4: The Texas Panhandle & South Plains",
+                "Segment 5: East Texas & The Piney Woods", "Segment 6: Central Texas & The Hill Country",
+                "Segment 7: West Texas & The Permian Basin", "Segment 8: The Gulf Coast",
+                "Segment 9: South Texas & The Rio Grande Valley", "Broadcast Sign-Off"};
+        int prev = -1;
+        for (String s : segments) {
+            int at = e.body.indexOf(s);
+            assertThat(at).as(s).isGreaterThan(prev);
+            prev = at;
+        }
+        assertThat(e.body).contains("| Melissa / McKinney | 44°F | 39°F | 27°F |").doesNotContain("Got it");
+        mvc.perform(get("/archive").param("era", "Weather & atmosphere")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("/archive/texas-regional-weather-breakdown-2026-12-23")));
+        mvc.perform(get("/archive/texas-regional-weather-breakdown-2026-12-23")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("class=\"doc-text\"")))
+                .andExpect(content().string(containsString("Segment 2: Dallas–Fort Worth Metroplex")))
+                .andExpect(content().string(containsString("Broadcast Sign-Off")));
     }
 
     @Test

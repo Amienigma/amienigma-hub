@@ -37,6 +37,15 @@ class TopicsTest extends TestSupport {
     }
 
     @Test
+    void texasRegionalWeatherBreakdownIsOnTheWeatherLogsShelf() throws Exception {
+        var d = topics.find("texas-regional-weather-breakdown-2026-12-23").orElseThrow();
+        assertThat(d.shelf()).isEqualTo("Weather logs");
+        assertThat(d.text()).contains("Segment 9: South Texas & The Rio Grande Valley");
+        mvc.perform(get("/topics/texas-regional-weather-breakdown-2026-12-23")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Broadcast Sign-Off")));
+    }
+
+    @Test
     void searchFindsWordsAndMarksTheHit() {
         var hits = topics.search("dallas", null);
         assertThat(hits).isNotEmpty();
