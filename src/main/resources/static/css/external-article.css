@@ -44,3 +44,12 @@ pre.external-json { border-style: dashed; border-color: #3d8c91; }
   .external-meta { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .external-meta dd { margin-bottom: 10px; }
 }
+
+/* RSS headline snapshots: capture date and time shown prominently. */
+.external-captured time { display: block; font-size: 17px; color: #e6fbf8; }
+.external-captured strong { color: #ffd9a0; }
+.external-stamp { display: block; margin-top: 4px; color: var(--muted); }
+.external-source-url { display: block; margin-top: 4px; }
+.external-headlines ol { margin: 0; padding-left: 1.6em; }
+.external-headlines li { padding: 6px 0; border-bottom: 1px dashed rgba(61, 140, 145, 0.35); line-height: 1.5; }
+.external-headlines li:last-child { border-bottom: 0; }

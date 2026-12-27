@@ -32,7 +32,15 @@ public class TopicCatalog {
         String publisher, String author,
         @com.fasterxml.jackson.annotation.JsonProperty("published_at") String publishedAt,
         @com.fasterxml.jackson.annotation.JsonProperty("source_url") String sourceUrl,
-        List<String> tags, String summary, String excerpt) {
+        List<String> tags, String summary, String excerpt,
+        List<String> headlines,
+        @com.fasterxml.jackson.annotation.JsonProperty("captured_at") String capturedAt,
+        @com.fasterxml.jackson.annotation.JsonProperty("captured_day") String capturedDay,
+        @com.fasterxml.jackson.annotation.JsonProperty("captured_date") String capturedDate,
+        @com.fasterxml.jackson.annotation.JsonProperty("captured_time") String capturedTime,
+        @com.fasterxml.jackson.annotation.JsonProperty("captured_stamp") String capturedStamp) {
+        public List<String> headlines() { return headlines == null ? List.of() : headlines; }
+        public boolean snapshot() { return !headlines().isEmpty(); }
         public String publishedLabel() {
             if (publishedAt == null) return "Date unverified";
             var t = java.time.OffsetDateTime.parse(publishedAt)

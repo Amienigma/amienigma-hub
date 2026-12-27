@@ -11,12 +11,21 @@
     <dl class="external-meta">
       <dt>Publisher</dt><dd th:text="${external.publisher}">Publisher</dd>
       <dt>Author</dt><dd th:text="${external.author != null ? external.author : 'Byline unverified'}">Author</dd>
-      <dt>Published</dt><dd><time th:datetime="${external.publishedAt}" th:text="${external.publishedLabel}">Date</time></dd>
-      <dt>Source</dt><dd><a th:href="${external.sourceUrl}" rel="noopener nofollow" target="_blank">Read the original article ↗</a></dd>
+      <dt th:if="${!external.snapshot}">Published</dt><dd th:if="${!external.snapshot}"><time th:datetime="${external.publishedAt}" th:text="${external.publishedLabel}">Date</time></dd>
+      <dt th:if="${external.snapshot}">Captured</dt><dd th:if="${external.snapshot}" class="external-captured"><time th:datetime="${external.capturedAt}"><span th:text="${external.capturedDay}">Sunday, December 27, 2026</span> at <strong th:text="${external.capturedTime}">5:01 PM CST</strong></time>
+        <span class="external-stamp mono" th:text="${external.capturedDate} + ' · ' + ${external.capturedTime} + ' · ' + ${external.capturedStamp}">December 27, 2026 · 5:01 PM CST · 2026-12-27 17:01 CST</span></dd>
+      <dt>Source</dt><dd><a th:href="${external.sourceUrl}" rel="noopener nofollow" target="_blank" th:text="${external.snapshot} ? 'Open the source RSS feed ↗' : 'Read the original article ↗'">Read the original article ↗</a>
+        <span th:if="${external.snapshot}" class="mono external-source-url" th:text="${external.sourceUrl}">url</span></dd>
     </dl>
     <section>
       <h2>Summary</h2>
       <p th:text="${external.summary}">Summary</p>
+    </section>
+    <section th:if="${external.snapshot}" class="external-headlines">
+      <h2 th:text="'Headlines (' + ${#lists.size(external.headlines)} + ') · captured ' + ${external.capturedDate} + ', ' + ${external.capturedTime}">Headlines</h2>
+      <ol>
+        <li th:each="h : ${external.headlines}" th:text="${h}">headline</li>
+      </ol>
     </section>
     <section th:if="${external.excerpt != null}">
       <h2>Excerpt</h2>
@@ -25,7 +34,8 @@
     <ul class="external-tags" aria-label="Tags">
       <li th:each="tag : ${external.tags}" class="pill" th:text="${tag}">tag</li>
     </ul>
-    <p class="muted">This archive record contains metadata, a summary, and a brief excerpt. The full article is available from the source.</p>
+    <p class="muted" th:if="${!external.snapshot}">This archive record contains metadata, a summary, and a brief excerpt. The full article is available from the source.</p>
+    <p class="muted" th:if="${external.snapshot}">This archive record contains metadata and the headline titles exactly as captured. The full articles are available from the source.</p>
     <div class="section-head"><h2>External article record</h2><span class="muted mono" th:text="${doc.filename}">file</span></div>
     <pre class="doc-text external-json" th:text="${doc.text}">text</pre>
   </article>

@@ -81,6 +81,57 @@ class TopicsTest extends TestSupport {
     }
 
     @Test
+    void bbcNewsWorldRssSnapshotIsDatedAndTimestampedOnTheGlobalNewsShelf() throws Exception {
+        var slug = "bbc-news-world-rss-2026-12-27-1701-cst";
+        var d = topics.find(slug).orElseThrow();
+        assertThat(d.shelf()).isEqualTo("Global News Feed");
+        assertThat(d.date()).isEqualTo("2026-12-27");
+        var json = new com.fasterxml.jackson.databind.ObjectMapper().readTree(d.text());
+        assertThat(json.get("ownership").asText()).isEqualTo("external_source_not_amienigma");
+        assertThat(json.get("publisher").asText()).isEqualTo("BBC News (World RSS feed)");
+        assertThat(json.get("source_url").asText()).isEqualTo("https://feeds.bbci.co.uk/news/world/rss.xml");
+        assertThat(json.get("captured_at").asText()).isEqualTo("2026-12-27T17:01:00-06:00");
+        assertThat(json.get("full_text").isNull()).isTrue();
+        var headlines = java.util.List.of(
+                "Funeral held for Hezbollah commander killed in Israeli strike",
+                "Serbia's student-led movement declares victory in presidential election",
+                "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+                "El Ni\u00f1o-linked heatwave in Bolivia kills 13, president says",
+                "Record Himalayan snow and rain raises threat of avalanches and landslides",
+                "More than 20 killed in crush at Cameroon stadium before Tiakola concert",
+                "Historic Paris BHV department store closes after 170 years",
+                "Scores injured as pro-Netanyahu protesters clash with Israeli police",
+                "Two women killed by intercepted Houthi missile debris in Riyadh, officials say");
+        assertThat(json.get("headlines")).hasSize(9);
+
+        var req = mvc.perform(get("/topics/" + slug)).andExpect(status().isOk())
+                .andExpect(content().string(containsString("class=\"external-article\"")))
+                .andExpect(content().string(containsString("External source — not written by amienigma / Cyroten")))
+                .andExpect(content().string(containsString("December 27, 2026")))
+                .andExpect(content().string(containsString("5:01 PM CST")))
+                .andExpect(content().string(containsString("2026-12-27 17:01 CST")))
+                .andExpect(content().string(containsString("datetime=\"2026-12-27T17:01:00-06:00\"")))
+                .andExpect(content().string(containsString("href=\"https://feeds.bbci.co.uk/news/world/rss.xml\"")))
+                .andExpect(content().string(containsString("class=\"external-headlines\"")));
+        for (int i = 0; i < headlines.size(); i++) {
+            assertThat(json.get("headlines").get(i).asText()).isEqualTo(headlines.get(i));
+            req.andExpect(content().string(containsString("<li>" + headlines.get(i).replace("'", "&#39;") + "</li>")));
+        }
+
+        // The Megaspeed article keeps its original Published row and article link.
+        mvc.perform(get("/topics/megaspeed-singapore-charges-2026-12-24")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("<dt>Published</dt>")))
+                .andExpect(content().string(containsString("Read the original article")))
+                .andExpect(content().string(not(containsString("external-headlines"))));
+
+        mvc.perform(get("/topics").param("q", "BBC News")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("/topics/" + slug)))
+                .andExpect(content().string(containsString("External source — not written by amienigma / Cyroten")));
+        mvc.perform(get("/topics").param("shelf", "Global News Feed")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("/topics/" + slug)));
+    }
+
+    @Test
     void searchFindsWordsAndMarksTheHit() {
         var hits = topics.search("dallas", null);
         assertThat(hits).isNotEmpty();
