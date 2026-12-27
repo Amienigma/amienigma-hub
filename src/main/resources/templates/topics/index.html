@@ -28,6 +28,8 @@
   <div class="grid two" th:if="${!#lists.isEmpty(hits)}">
     <a th:each="h : ${hits}" class="card link topic-hit" th:href="@{/topics/{s}(s=${h.doc.slug})}">
       <p class="kicker"><span th:text="${h.doc.shelf}">shelf</span><span th:if="${h.doc.date != null}" th:text="' · ' + ${h.doc.date}">date</span><span th:if="${h.count > 0}" th:text="' · ' + ${h.count} + ' hits'">hits</span></p>
+      <p th:if="${externalHits.containsKey(h.doc.slug)}" class="external-banner external-banner-small"
+         th:text="${externalHits[h.doc.slug].attributionBanner + ' · ' + externalHits[h.doc.slug].publisher}">External source</p>
       <h3 class="entry-title" th:text="${h.doc.title}">title</h3>
       <p class="muted snippet"><span th:text="${h.before}">before</span><mark th:if="${h.match != ''}" th:text="${h.match}">hit</mark><span th:text="${h.after}">after</span></p>
     </a>

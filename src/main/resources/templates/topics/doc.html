@@ -5,6 +5,32 @@
 <header th:replace="~{fragments :: header}"></header>
 <main id="main" class="topic-doc">
   <p class="kicker"><a th:href="@{/topics}">Topic Archive</a> / <a th:href="@{/topics(shelf=${doc.shelf})}" th:text="${doc.shelf}">shelf</a></p>
+  <article th:if="${external != null}" class="external-article">
+    <p class="external-banner" th:text="${external.attributionBanner}">External source</p>
+    <h1 class="topic-title" th:text="${doc.title}">Title</h1>
+    <dl class="external-meta">
+      <dt>Publisher</dt><dd th:text="${external.publisher}">Publisher</dd>
+      <dt>Author</dt><dd th:text="${external.author != null ? external.author : 'Byline unverified'}">Author</dd>
+      <dt>Published</dt><dd><time th:datetime="${external.publishedAt}" th:text="${external.publishedLabel}">Date</time></dd>
+      <dt>Source</dt><dd><a th:href="${external.sourceUrl}" rel="noopener nofollow" target="_blank">Read the original article ↗</a></dd>
+    </dl>
+    <section>
+      <h2>Summary</h2>
+      <p th:text="${external.summary}">Summary</p>
+    </section>
+    <section th:if="${external.excerpt != null}">
+      <h2>Excerpt</h2>
+      <blockquote><p th:text="${external.excerpt}">Excerpt</p></blockquote>
+    </section>
+    <ul class="external-tags" aria-label="Tags">
+      <li th:each="tag : ${external.tags}" class="pill" th:text="${tag}">tag</li>
+    </ul>
+    <p class="muted">This archive record contains metadata, a summary, and a brief excerpt. The full article is available from the source.</p>
+    <div class="section-head"><h2>External article record</h2><span class="muted mono" th:text="${doc.filename}">file</span></div>
+    <pre class="doc-text external-json" th:text="${doc.text}">text</pre>
+  </article>
+
+  <th:block th:if="${external == null}">
   <section class="panel">
     <h1 class="chrome topic-title" th:text="${doc.title}">Title</h1>
     <p class="status-line"><span th:text="${doc.kind}">kind</span><span th:if="${doc.date != null}" th:text="' · ' + ${doc.date}">date</span> ·
@@ -25,6 +51,7 @@
 
   <div class="section-head"><h2>Full text</h2><span class="muted">Exactly as received.</span></div>
   <pre class="doc-text" th:text="${doc.text}">text</pre>
+  </th:block>
 </main>
 <footer th:replace="~{fragments :: footer}"></footer>
 </body>

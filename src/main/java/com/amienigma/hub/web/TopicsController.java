@@ -22,7 +22,11 @@ public class TopicsController {
         model.addAttribute("q", query);
         model.addAttribute("shelf", shelf == null ? "" : shelf);
         model.addAttribute("shelves", topics.shelves());
-        model.addAttribute("hits", topics.search(query, shelf));
+        var hits = topics.search(query, shelf);
+        model.addAttribute("hits", hits);
+        java.util.Map<String, TopicCatalog.ExternalArticle> externalHits = new java.util.LinkedHashMap<>();
+        for (var hit : hits) topics.external(hit.doc()).ifPresent(e -> externalHits.put(hit.doc().slug(), e));
+        model.addAttribute("externalHits", externalHits);
         model.addAttribute("docCount", topics.all().size());
         model.addAttribute("placeCount", topics.placeCount());
         return "topics/index";
@@ -30,7 +34,9 @@ public class TopicsController {
 
     @GetMapping("/topics/{slug}")
     public String doc(@PathVariable String slug, Model model) {
-        model.addAttribute("doc", topics.find(slug).orElseThrow(Errors.NotFound::new));
+        var doc = topics.find(slug).orElseThrow(Errors.NotFound::new);
+        model.addAttribute("doc", doc);
+        topics.external(doc).ifPresent(e -> model.addAttribute("external", e));
         return "topics/doc";
     }
 }

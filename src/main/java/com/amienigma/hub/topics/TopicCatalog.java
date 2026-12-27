@@ -26,6 +26,34 @@ public class TopicCatalog {
 
     public record Catalog(String note, List<Doc> docs) {}
 
+    /** Attribution and limited content of an article captured from an external publisher. */
+    public record ExternalArticle(
+        @com.fasterxml.jackson.annotation.JsonProperty("attribution_banner") String attributionBanner,
+        String publisher, String author,
+        @com.fasterxml.jackson.annotation.JsonProperty("published_at") String publishedAt,
+        @com.fasterxml.jackson.annotation.JsonProperty("source_url") String sourceUrl,
+        List<String> tags, String summary, String excerpt) {
+        public String publishedLabel() {
+            if (publishedAt == null) return "Date unverified";
+            var t = java.time.OffsetDateTime.parse(publishedAt)
+                    .atZoneSameInstant(java.time.ZoneId.of("America/Chicago"));
+            return t.format(java.time.format.DateTimeFormatter.ofPattern("MMM d, yyyy, h:mm a z", Locale.US));
+        }
+    }
+
+    private static final ObjectMapper EXTERNAL_MAPPER = new ObjectMapper()
+            .configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+
+    public Optional<ExternalArticle> external(Doc doc) {
+        if (!"External article".equals(doc.kind())) return Optional.empty();
+        try {
+            return Optional.of(EXTERNAL_MAPPER.readValue(doc.text(), ExternalArticle.class));
+        } catch (IOException e) {
+            throw new UncheckedIOException("External article record could not be read: " + doc.slug(), e);
+        }
+    }
+
+
     /** One search result: the doc and a snippet split around the first hit, so the view can mark it without raw HTML. */
     public record Hit(Doc doc, String before, String match, String after, int count) {}
 
