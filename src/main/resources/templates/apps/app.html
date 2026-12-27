@@ -22,6 +22,7 @@
       <span class="muted">The app stays on its own site; this page frames it. For the full experience, open it in its own tab.</span>
     </div>
     <iframe class="embed-frame app-frame" th:src="${app.url}" th:title="${app.name}"
+            th:attr="sandbox=${app.sandbox()}"
             loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
             allow="fullscreen"></iframe>
   </section>

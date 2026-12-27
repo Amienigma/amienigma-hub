@@ -217,6 +217,24 @@
           "value": "/"
         }
       ]
+    },
+    {
+      "source": "/arcade/:path*",
+      "headers": [
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/arcade",
+      "headers": [
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
     }
   ],
   "redirects": [

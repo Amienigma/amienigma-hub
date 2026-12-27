@@ -16,6 +16,10 @@ import org.springframework.security.web.authentication.SavedRequestAwareAuthenti
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
+import org.springframework.security.web.header.writers.CacheControlHeadersWriter;
+import org.springframework.security.web.header.writers.CrossOriginOpenerPolicyHeaderWriter;
+import org.springframework.security.web.header.HeaderWriter;
+import jakarta.servlet.http.HttpServletResponseWrapper;
 
 @Configuration
 @EnableMethodSecurity
@@ -42,8 +46,29 @@ public class SecurityConfig {
             "media-src 'self' blob:",
             "object-src 'none'",
             "base-uri 'self'",
-            "form-action 'self' https://github.com",
+            // GitHub sign-in is a plain link that redirects via GET; every form submits to this site.
+            "form-action 'self'",
             "frame-ancestors 'none'");
+
+    /** Keep Spring Security's Cache-Control and Expires protections, without the obsolete HTTP/1.0 Pragma header. */
+    static final HeaderWriter CACHE_HEADERS = new HeaderWriter() {
+        private final CacheControlHeadersWriter delegate = new CacheControlHeadersWriter();
+
+        @Override
+        public void writeHeaders(jakarta.servlet.http.HttpServletRequest req, jakarta.servlet.http.HttpServletResponse res) {
+            delegate.writeHeaders(req, new HttpServletResponseWrapper(res) {
+                @Override
+                public void addHeader(String name, String value) {
+                    if (!"Pragma".equalsIgnoreCase(name)) super.addHeader(name, value);
+                }
+
+                @Override
+                public void setHeader(String name, String value) {
+                    if (!"Pragma".equalsIgnoreCase(name)) super.setHeader(name, value);
+                }
+            });
+        }
+    };
 
     @Bean
     PasswordEncoder passwordEncoder() {
@@ -77,6 +102,9 @@ public class SecurityConfig {
                         .contentSecurityPolicy(c -> c.policyDirectives(ARCADE_CSP))
                         .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
                         .frameOptions(f -> f.sameOrigin())
+                        .crossOriginOpenerPolicy(c -> c.policy(CrossOriginOpenerPolicyHeaderWriter.CrossOriginOpenerPolicy.SAME_ORIGIN))
+                        .cacheControl(c -> c.disable())
+                        .addHeaderWriter(CACHE_HEADERS)
                         .permissionsPolicyHeader(p -> p.policy("camera=(), microphone=(), geolocation=(), payment=()")));
         return http.build();
     }
@@ -132,6 +160,9 @@ public class SecurityConfig {
                 .contentSecurityPolicy(c -> c.policyDirectives(CSP))
                 .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
                 .frameOptions(f -> f.deny())
+                .crossOriginOpenerPolicy(c -> c.policy(CrossOriginOpenerPolicyHeaderWriter.CrossOriginOpenerPolicy.SAME_ORIGIN))
+                .cacheControl(c -> c.disable())
+                .addHeaderWriter(CACHE_HEADERS)
                 .permissionsPolicyHeader(p -> p.policy("camera=(), microphone=(), geolocation=(), payment=()")));
 
         // GitHub sign-in is wired but stays off unless GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET are set.

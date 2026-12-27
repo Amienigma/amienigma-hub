@@ -26,7 +26,9 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
     var src = b.getAttribute("data-src");
     if (!allowedEmbed(src)) return;
     var f = document.createElement("iframe");
-    f.className = "embed-frame"; f.src = src; f.title = b.getAttribute("data-title") || "Embedded app";
+    f.className = "embed-frame";
+    f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-downloads");
+    f.src = src; f.title = b.getAttribute("data-title") || "Embedded app";
     f.setAttribute("allow", "autoplay; fullscreen");
     f.setAttribute("loading", "lazy");
     f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");

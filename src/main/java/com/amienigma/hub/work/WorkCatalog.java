@@ -54,6 +54,16 @@ public class WorkCatalog {
     public record App(String slug, String name, String kicker, String tagline, String description,
                       String url, String repo, boolean embed, String accent, String hubPath) {
         public boolean framed() { return embed && canEmbed(url); }
+
+        /** Only the capabilities each cross-origin app needs. No top-level navigation or sandbox escape. */
+        public String sandbox() {
+            return switch (slug) {
+                case "amienigma-ai" -> "allow-scripts allow-same-origin allow-forms allow-popups";
+                case "108-lock" -> "allow-scripts allow-same-origin allow-downloads";
+                case "html-runtime" -> "allow-scripts allow-same-origin allow-forms allow-popups allow-downloads";
+                default -> "allow-scripts";
+            };
+        }
     }
 
     public record Catalog(List<Group> groups, List<Consolidation> consolidations, List<App> apps) {}

@@ -209,11 +209,8 @@ public class PublicPageCacheFilter extends OncePerRequestFilter {
             if (publicOk) {
                 String cc = (path != null && COMMUNITY_PATH.matcher(path).matches()) ? COMMUNITY_CACHE : PUBLIC_CACHE;
                 raw.setHeader("Cache-Control", cc);
-                // Drop Spring Security's legacy "don't cache" hints.
-                raw.setHeader("Pragma", "");
             } else if (publicNotFound) {
                 raw.setHeader("Cache-Control", NOT_FOUND_CACHE);
-                raw.setHeader("Pragma", "");
             } else {
                 raw.setHeader("Cache-Control", PRIVATE_CACHE);
             }

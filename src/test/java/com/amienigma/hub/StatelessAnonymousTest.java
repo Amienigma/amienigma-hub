@@ -65,6 +65,7 @@ class StatelessAnonymousTest {
             assertThat(r.statusCode()).as(p).isEqualTo(200);
             String cc = r.headers().firstValue("Cache-Control").orElse("");
             assertThat(cc).as(p).contains("public").contains("s-maxage=86400").doesNotContain("no-store");
+            assertThat(r.headers().allValues("Pragma")).as(p).isEmpty();
             assertThat(r.headers().allValues("Set-Cookie")).as(p).isEmpty();
             assertThat(r.headers().allValues("Vary")).as(p).noneMatch(v -> v.toLowerCase().contains("cookie"));
             assertThat(r.body()).as(p).doesNotContain("name=\"_csrf\"");
