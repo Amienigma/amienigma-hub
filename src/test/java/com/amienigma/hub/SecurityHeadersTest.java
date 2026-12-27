@@ -58,9 +58,14 @@ class SecurityHeadersTest extends TestSupport {
 
     @Test
     void arcadeHasOpenerPolicyAndKeepsItsScopedCsp() throws Exception {
+        mvc.perform(get("/arcade/pink-bunny/index.html").secure(true))
+                .andExpect(header().string("Strict-Transport-Security", "max-age=31536000 ; includeSubDomains"));
         var r = mvc.perform(get("/arcade/pink-bunny/index.html")).andExpect(status().isOk())
                 .andExpect(header().string("Cross-Origin-Opener-Policy", "same-origin"))
                 .andExpect(header().string("X-Frame-Options", "SAMEORIGIN"))
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Referrer-Policy", "strict-origin-when-cross-origin"))
+                .andExpect(header().string("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()"))
                 .andExpect(header().doesNotExist("Pragma"))
                 .andReturn().getResponse();
         var csp = directives(r.getHeader("Content-Security-Policy"));
