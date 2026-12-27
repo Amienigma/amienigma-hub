@@ -8,3 +8,6 @@
 .roundup-item-date { margin: 0; font: 600 13px/1.5 var(--mono); color: #ffd9a0; }
 .roundup-timeframe { margin: 8px 0 0; font: 12px/1.5 var(--mono); color: var(--muted); }
 .roundup-card-dates { display: flex; flex-direction: column; gap: 3px; margin: 8px 0; font: 12px/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.external-roundup .roundup-section { margin-top: 32px; }
+.external-roundup .roundup-section-title { margin: 0; padding: 12px 0; border-bottom: 1px solid rgba(61, 140, 145, 0.65); font-size: 22px; line-height: 1.35; color: #ffd9a0; }
+.roundup-section-count { font: 500 14px/1.5 var(--mono); color: var(--muted); }

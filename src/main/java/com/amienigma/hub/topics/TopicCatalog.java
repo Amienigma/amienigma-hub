@@ -32,7 +32,11 @@ public class TopicCatalog {
         @com.fasterxml.jackson.annotation.JsonProperty("date_label") String dateLabel,
         String date, String outlet,
         @com.fasterxml.jackson.annotation.JsonProperty("published_date") String publishedDate,
-        @com.fasterxml.jackson.annotation.JsonProperty("timeframe_mentioned") String timeframeMentioned) {}
+        @com.fasterxml.jackson.annotation.JsonProperty("timeframe_mentioned") String timeframeMentioned,
+        String section) {}
+
+    /** A group of consecutive headlines under the section heading supplied with the roundup. */
+    public record RoundupSection(String title, List<RoundupItem> items) {}
 
     /** Attribution and limited content of an article captured from an external publisher. */
     public record ExternalArticle(
@@ -55,6 +59,16 @@ public class TopicCatalog {
         public boolean snapshot() { return !headlines().isEmpty(); }
         public List<RoundupItem> items() { return items == null ? List.of() : items; }
         public boolean roundup() { return !items().isEmpty(); }
+        public boolean grouped() { return items().stream().anyMatch(i -> i.section() != null); }
+        public List<RoundupSection> sections() {
+            Map<String, List<RoundupItem>> groups = new LinkedHashMap<>();
+            for (var item : items()) {
+                groups.computeIfAbsent(item.section() == null ? "" : item.section(), k -> new ArrayList<>()).add(item);
+            }
+            List<RoundupSection> result = new ArrayList<>();
+            groups.forEach((title, grouped) -> result.add(new RoundupSection(title, List.copyOf(grouped))));
+            return List.copyOf(result);
+        }
         public String publishedLabel() {
             if (publishedAt == null) return "Date unverified";
             var t = java.time.OffsetDateTime.parse(publishedAt)

@@ -41,7 +41,18 @@
     <section th:if="${external.roundup}" class="external-roundup">
       <h2 th:text="'Headlines (' + ${#lists.size(external.items)} + ') · ' + ${external.coverageLabel} + ': ' + ${external.coverageDate}">Headlines</h2>
       <p th:if="${external.introduction != null}" class="muted" th:text="${external.introduction}">Introduction</p>
-      <ol>
+      <div th:if="${external.grouped}" th:each="group : ${external.sections}" class="roundup-section">
+        <h3 class="roundup-section-title"><span th:text="${group.title}">Section</span> <span class="roundup-section-count" th:text="'(' + ${#lists.size(group.items)} + ')'">(0)</span></h3>
+        <ol th:start="${group.items[0].position}">
+          <li th:each="item : ${group.items}" class="roundup-item">
+            <p class="roundup-item-date"><span th:text="${item.dateLabel} + ': '">Date: </span><time th:datetime="${item.publishedDate}" th:text="${item.date}">Date</time><span th:if="${item.outlet != null}" th:text="' · Outlet: ' + ${item.outlet}">Outlet</span></p>
+            <h3 th:text="${item.headline}">Headline</h3>
+            <p class="roundup-description" th:text="${item.description}">Description</p>
+            <p th:if="${item.timeframeMentioned != null}" class="roundup-timeframe" th:text="'Timeframe mentioned: ' + ${item.timeframeMentioned}">Timeframe</p>
+          </li>
+        </ol>
+      </div>
+      <ol th:unless="${external.grouped}">
         <li th:each="item : ${external.items}" class="roundup-item">
           <p class="roundup-item-date"><span th:text="${item.dateLabel} + ': '">Date: </span><time th:datetime="${item.publishedDate}" th:text="${item.date}">Date</time><span th:if="${item.outlet != null}" th:text="' · Outlet: ' + ${item.outlet}">Outlet</span></p>
           <h3 th:text="${item.headline}">Headline</h3>
