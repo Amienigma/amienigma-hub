@@ -1,0 +1,10 @@
+/* Compiled external headline roundups. */
+.roundup-coverage { font-size: 17px; font-weight: 600; color: #ffd9a0; }
+.external-roundup ol { margin: 0; padding-left: 1.8em; }
+.external-roundup .roundup-item { padding: 16px 0; border-bottom: 1px dashed rgba(61, 140, 145, 0.35); line-height: 1.6; }
+.external-roundup .roundup-item:last-child { border-bottom: 0; }
+.external-roundup .roundup-item h3 { margin: 6px 0; font-size: 19px; line-height: 1.35; }
+.external-roundup .roundup-description { margin: 0; }
+.roundup-item-date { margin: 0; font: 600 13px/1.5 var(--mono); color: #ffd9a0; }
+.roundup-timeframe { margin: 8px 0 0; font: 12px/1.5 var(--mono); color: var(--muted); }
+.roundup-card-dates { display: flex; flex-direction: column; gap: 3px; margin: 8px 0; font: 12px/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; }

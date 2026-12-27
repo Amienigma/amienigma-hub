@@ -26,6 +26,14 @@ public class TopicCatalog {
 
     public record Catalog(String note, List<Doc> docs) {}
 
+    /** One headline in a compiled roundup, with its own publication or coverage date. */
+    public record RoundupItem(
+        int position, String headline, String description,
+        @com.fasterxml.jackson.annotation.JsonProperty("date_label") String dateLabel,
+        String date, String outlet,
+        @com.fasterxml.jackson.annotation.JsonProperty("published_date") String publishedDate,
+        @com.fasterxml.jackson.annotation.JsonProperty("timeframe_mentioned") String timeframeMentioned) {}
+
     /** Attribution and limited content of an article captured from an external publisher. */
     public record ExternalArticle(
         @com.fasterxml.jackson.annotation.JsonProperty("attribution_banner") String attributionBanner,
@@ -38,9 +46,15 @@ public class TopicCatalog {
         @com.fasterxml.jackson.annotation.JsonProperty("captured_day") String capturedDay,
         @com.fasterxml.jackson.annotation.JsonProperty("captured_date") String capturedDate,
         @com.fasterxml.jackson.annotation.JsonProperty("captured_time") String capturedTime,
-        @com.fasterxml.jackson.annotation.JsonProperty("captured_stamp") String capturedStamp) {
+        @com.fasterxml.jackson.annotation.JsonProperty("captured_stamp") String capturedStamp,
+        @com.fasterxml.jackson.annotation.JsonProperty("coverage_label") String coverageLabel,
+        @com.fasterxml.jackson.annotation.JsonProperty("coverage_date") String coverageDate,
+        String introduction,
+        List<RoundupItem> items) {
         public List<String> headlines() { return headlines == null ? List.of() : headlines; }
         public boolean snapshot() { return !headlines().isEmpty(); }
+        public List<RoundupItem> items() { return items == null ? List.of() : items; }
+        public boolean roundup() { return !items().isEmpty(); }
         public String publishedLabel() {
             if (publishedAt == null) return "Date unverified";
             var t = java.time.OffsetDateTime.parse(publishedAt)
