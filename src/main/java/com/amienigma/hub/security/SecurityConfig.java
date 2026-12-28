@@ -30,7 +30,7 @@ public class SecurityConfig {
             "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
             "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
             "/login", "/register", "/work", "/projects", "/consolidations", "/aliicide-imago",
-            "/nocturne", "/amienigma-ai", "/contact", "/topics", "/topics/*", "/apps", "/apps/*", "/downloads"
+            "/nocturne", "/amienigma-ai", "/contact", "/topics", "/topics/*", "/topics/feed.xml", "/reading-list", "/api/search", "/apps", "/apps/*", "/downloads"
     };
 
     static final String CSP = String.join("; ",
@@ -127,7 +127,7 @@ public class SecurityConfig {
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/mod/**").hasRole("MOD")
                 .requestMatchers("/messages", "/messages/**", "/settings", "/settings/**",
-                        "/forum/p/**", "/api/messages/**", "/api/unread").authenticated()
+                        "/forum/p/**", "/api/messages/**", "/api/unread", "/api/bookmarks", "/api/bookmarks/**").authenticated()
                 // Unknown GET/HEAD paths fall through to MVC and return 404 instead of a login redirect.
                 .requestMatchers(HttpMethod.GET, "/**").permitAll()
                 .requestMatchers(HttpMethod.HEAD, "/**").permitAll()

@@ -3,6 +3,7 @@ package com.amienigma.hub.web;
 import com.amienigma.hub.repo.ProjectRepository;
 import com.amienigma.hub.security.HubPrincipal;
 import com.amienigma.hub.service.*;
+import com.amienigma.hub.topics.TopicCatalog;
 import com.amienigma.hub.work.WorkCatalog;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
@@ -18,11 +19,12 @@ public class HomeController {
     private final WallService wall;
     private final PollService polls;
     private final WorkCatalog work;
+    private final TopicCatalog topics;
 
     public HomeController(ProjectRepository projects, ArchiveService archive, ForumService forum, WallService wall, PollService polls,
-                          WorkCatalog work) {
+                          WorkCatalog work, TopicCatalog topics) {
         this.projects = projects; this.archive = archive; this.forum = forum; this.wall = wall; this.polls = polls;
-        this.work = work;
+        this.work = work; this.topics = topics;
     }
 
     @GetMapping("/")
@@ -36,6 +38,12 @@ public class HomeController {
         model.addAttribute("archiveCount", all.size());
         model.addAttribute("workCount", work.projectCount());
         model.addAttribute("apps", work.apps());
+        var latestTopics = topics.latest(4);
+        model.addAttribute("latestTopics", latestTopics);
+        java.util.Map<String, String> latestTopicSummaries = new java.util.LinkedHashMap<>();
+        for (var d : latestTopics) latestTopicSummaries.put(d.slug(), topics.summaryFor(d));
+        model.addAttribute("latestTopicSummaries", latestTopicSummaries);
+        model.addAttribute("topicCount", topics.all().size());
         return "home";
     }
 

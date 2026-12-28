@@ -69,6 +69,19 @@
     <div th:replace="~{fragments :: imagoForm('home', 'home')}"></div>
   </section>
 
+
+  <div class="section-head" id="latest-archive">
+    <h2>Latest in the Archive</h2>
+    <a th:href="@{/topics}" th:text="'Browse all ' + ${topicCount} + ' entries →'">Browse all →</a>
+  </div>
+  <section class="grid two latest-topics-strip" aria-label="Latest in the Topic Archive">
+    <a th:each="t : ${latestTopics}" class="card link latest-topic-card" th:href="@{/topics/{s}(s=${t.slug})}">
+      <p class="kicker"><span th:text="${t.shelf}">shelf</span><span th:if="${t.date != null}" th:text="' · ' + ${t.date}">date</span></p>
+      <h3 class="entry-title" th:text="${t.title}">title</h3>
+      <p class="muted snippet" th:text="${latestTopicSummaries[t.slug]}">summary</p>
+    </a>
+  </section>
+
   <div class="section-head" id="satellites"><h2>Satellites</h2><span class="muted">The rest of the corridor: work, lineage, archives, apps, and community.</span></div>
   <section class="grid two hub-doors" aria-label="Satellites">
     <a class="card link door" th:href="@{/work}">

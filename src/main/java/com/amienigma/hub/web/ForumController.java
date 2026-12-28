@@ -32,10 +32,19 @@ public class ForumController {
     }
 
     @GetMapping("/forum/c/{slug}/new")
-    public String newThread(@PathVariable String slug, @AuthenticationPrincipal HubPrincipal p, Model model) {
+    public String newThread(@PathVariable String slug,
+                            @RequestParam(required = false) String title,
+                            @RequestParam(required = false) String body,
+                            @AuthenticationPrincipal HubPrincipal p, Model model) {
         var c = forum.category(slug);
         if (!forum.canPostIn(c, p)) throw new com.amienigma.hub.service.Errors.Forbidden("Only staff can start threads here.");
         model.addAttribute("category", c);
+        if (title != null && !title.isBlank()) {
+            model.addAttribute("draft_title", title.length() > 140 ? title.substring(0, 140) : title);
+        }
+        if (body != null && !body.isBlank()) {
+            model.addAttribute("draft_body", body.length() > 10000 ? body.substring(0, 10000) : body);
+        }
         return "forum/new-thread";
     }
 

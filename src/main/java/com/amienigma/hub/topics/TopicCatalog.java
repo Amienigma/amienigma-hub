@@ -22,6 +22,7 @@ public class TopicCatalog {
                       List<Place> places) {
         public List<Place> places() { return places == null ? List.of() : places; }
         public int words() { return text == null ? 0 : text.trim().split("\\s+").length; }
+        public boolean externalSource() { return "External article".equals(kind); }
     }
 
     public record Catalog(String note, List<Doc> docs) {}
@@ -36,7 +37,13 @@ public class TopicCatalog {
         String section) {}
 
     /** A group of consecutive headlines under the section heading supplied with the roundup. */
-    public record RoundupSection(String title, List<RoundupItem> items) {}
+    public record RoundupSection(String id, String title, List<RoundupItem> items) {}
+
+    /** One jump link in the compact table of contents rendered at the top of multi-section entries. */
+    public record TocItem(String id, String title, int count) {}
+
+    /** Previous (newer) and Next (older) entries within the same shelf. */
+    public record PrevNext(Doc prev, Doc next) {}
 
     /** Attribution and limited content of an article captured from an external publisher. */
     public record ExternalArticle(
@@ -66,7 +73,14 @@ public class TopicCatalog {
                 groups.computeIfAbsent(item.section() == null ? "" : item.section(), k -> new ArrayList<>()).add(item);
             }
             List<RoundupSection> result = new ArrayList<>();
-            groups.forEach((title, grouped) -> result.add(new RoundupSection(title, List.copyOf(grouped))));
+            int idx = 1;
+            for (var entry : groups.entrySet()) {
+                String title = entry.getKey();
+                String slug = slugify(title);
+                String id = "sec-" + idx + (slug.isEmpty() ? "" : "-" + slug);
+                result.add(new RoundupSection(id, title, List.copyOf(entry.getValue())));
+                idx++;
+            }
             return List.copyOf(result);
         }
         public String publishedLabel() {
@@ -81,14 +95,13 @@ public class TopicCatalog {
             .configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
     public Optional<ExternalArticle> external(Doc doc) {
-        if (!"External article".equals(doc.kind())) return Optional.empty();
+        if (!doc.externalSource()) return Optional.empty();
         try {
             return Optional.of(EXTERNAL_MAPPER.readValue(doc.text(), ExternalArticle.class));
         } catch (IOException e) {
             throw new UncheckedIOException("External article record could not be read: " + doc.slug(), e);
         }
     }
-
 
     /** One search result: the doc and a snippet split around the first hit, so the view can mark it without raw HTML. */
     public record Hit(Doc doc, String before, String match, String after, int count) {}
@@ -110,20 +123,40 @@ public class TopicCatalog {
 
     public List<Doc> all() { return docs; }
 
+    public List<Doc> latest(int limit) {
+        if (limit <= 0) return List.of();
+        return docs.subList(0, Math.min(limit, docs.size()));
+    }
+
     public Optional<Doc> find(String slug) { return Optional.ofNullable(bySlug.get(slug)); }
 
     public List<String> shelves() { return docs.stream().map(Doc::shelf).distinct().sorted().toList(); }
 
+    public Map<String, Long> shelfCounts() {
+        Map<String, Long> counts = new LinkedHashMap<>();
+        for (String s : shelves()) counts.put(s, 0L);
+        for (Doc d : docs) counts.merge(d.shelf(), 1L, Long::sum);
+        return Collections.unmodifiableMap(counts);
+    }
+
     public int placeCount() { return docs.stream().mapToInt(d -> d.places().size()).sum(); }
 
     public List<Hit> search(String query, String shelf) {
+        return search(query, shelf, "newest", "all");
+    }
+
+    public List<Hit> search(String query, String shelf, String sort, String type) {
         String q = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+        String normSort = normalizeSort(sort);
+        String normType = normalizeType(type);
         List<String> words = q.isEmpty() ? List.of() : Arrays.stream(q.split("\\s+")).filter(w -> !w.isBlank()).limit(8).toList();
         List<Hit> out = new ArrayList<>();
         for (Doc d : docs) {
             if (shelf != null && !shelf.isBlank() && !shelf.equals(d.shelf())) continue;
+            if ("external".equals(normType) && !d.externalSource()) continue;
+            if ("original".equals(normType) && d.externalSource()) continue;
             String display = displayText(d);
-            String hay = (d.title() + "\n" + d.text() + "\n" + display).toLowerCase(Locale.ROOT);
+            String hay = (d.title() + "\n" + d.slug() + "\n" + d.text() + "\n" + display).toLowerCase(Locale.ROOT);
             if (!words.stream().allMatch(hay::contains)) continue;
             if (words.isEmpty()) { out.add(new Hit(d, snippet(display, 0, 220), "", "", 0)); continue; }
             String w = words.get(0);
@@ -136,8 +169,88 @@ public class TopicCatalog {
             out.add(new Hit(d, (from > 0 ? "…" : "") + flat(text.substring(from, at)), text.substring(at, at + w.length()),
                     flat(text.substring(at + w.length(), to)) + (to < text.length() ? "…" : ""), count));
         }
-        if (!words.isEmpty()) out.sort(Comparator.comparingInt(Hit::count).reversed());
+        switch (normSort) {
+            case "oldest" -> out.sort(Comparator.comparing((Hit h) -> h.doc().date() == null ? "9999-99-99" : h.doc().date())
+                    .thenComparing(h -> h.doc().title(), String.CASE_INSENSITIVE_ORDER));
+            case "title" -> out.sort(Comparator.comparing((Hit h) -> h.doc().title(), String.CASE_INSENSITIVE_ORDER));
+            default -> {
+                if (!words.isEmpty()) out.sort(Comparator.comparingInt(Hit::count).reversed());
+            }
+        }
         return out;
+    }
+
+    public static String normalizeSort(String sort) {
+        if (sort == null) return "newest";
+        return switch (sort.trim().toLowerCase(Locale.ROOT)) {
+            case "oldest" -> "oldest";
+            case "title", "az" -> "title";
+            default -> "newest";
+        };
+    }
+
+    public static String normalizeType(String type) {
+        if (type == null) return "all";
+        return switch (type.trim().toLowerCase(Locale.ROOT)) {
+            case "external" -> "external";
+            case "original" -> "original";
+            default -> "all";
+        };
+    }
+
+    public List<TocItem> toc(Doc doc) {
+        var ext = external(doc);
+        if (ext.isPresent()) {
+            var e = ext.get();
+            if (e.grouped()) {
+                return e.sections().stream()
+                        .map(s -> new TocItem(s.id(), s.title(), s.items().size()))
+                        .toList();
+            }
+            return List.of();
+        }
+        if (!doc.places().isEmpty()) {
+            return List.of(
+                    new TocItem("sec-places", "Places", doc.places().size()),
+                    new TocItem("sec-full-text", "Full text", 0)
+            );
+        }
+        return List.of();
+    }
+
+    public PrevNext neighborsInShelf(Doc doc) {
+        List<Doc> inShelf = docs.stream().filter(d -> doc.shelf().equals(d.shelf())).toList();
+        int idx = -1;
+        for (int i = 0; i < inShelf.size(); i++) {
+            if (inShelf.get(i).slug().equals(doc.slug())) { idx = i; break; }
+        }
+        if (idx < 0) return new PrevNext(null, null);
+        Doc prev = idx > 0 ? inShelf.get(idx - 1) : null;
+        Doc next = idx + 1 < inShelf.size() ? inShelf.get(idx + 1) : null;
+        return new PrevNext(prev, next);
+    }
+
+    public String summaryFor(Doc doc) {
+        return snippet(displayText(doc), 0, 200);
+    }
+
+    public String citationFor(Doc doc) {
+        String url = "https://amienigma.com/topics/" + doc.slug();
+        var ext = external(doc);
+        if (ext.isPresent()) {
+            var e = ext.get();
+            String by = e.author() != null && !e.author().isBlank() ? " (" + e.author() + ")" : "";
+            if (e.roundup() || e.snapshot()) {
+                String archived = (e.capturedDate() != null ? e.capturedDate() : doc.date())
+                        + (e.capturedTime() != null ? " at " + e.capturedTime() : "");
+                return "\"" + doc.title() + ".\" " + e.publisher() + by
+                        + ", archived " + archived + ". Amienigma Hub Topic Archive (" + doc.shelf() + "). " + url;
+            }
+            return "\"" + doc.title() + ".\" " + e.publisher() + by
+                    + ", " + e.publishedLabel() + ". Archived on Amienigma Hub Topic Archive (" + doc.shelf() + "). " + url;
+        }
+        String d = doc.date() != null ? ", " + doc.date() : "";
+        return "\"" + doc.title() + ".\" Amienigma Hub Topic Archive (" + doc.shelf() + ")" + d + ". " + url;
     }
 
     /**
@@ -146,7 +259,7 @@ public class TopicCatalog {
      * The full JSON record stays available on the entry page via {@link #external(Doc)}.
      */
     private String displayText(Doc d) {
-        if (!"External article".equals(d.kind())) return d.text() == null ? "" : d.text();
+        if (!d.externalSource()) return d.text() == null ? "" : d.text();
         try {
             var e = external(d).orElse(null);
             if (e == null) return d.title();
@@ -165,9 +278,16 @@ public class TopicCatalog {
         }
     }
 
+    private static String slugify(String s) {
+        if (s == null) return "";
+        String clean = s.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "-").replaceAll("^-|-$", "");
+        return clean.length() > 40 ? clean.substring(0, 40).replaceAll("-$", "") : clean;
+    }
+
     private static String flat(String s) { return s.replaceAll("\\s+", " "); }
 
     private static String snippet(String text, int from, int len) {
+        if (text == null || text.isEmpty()) return "";
         String s = flat(text.substring(from, Math.min(text.length(), from + len)));
         return text.length() > from + len ? s + "…" : s;
     }

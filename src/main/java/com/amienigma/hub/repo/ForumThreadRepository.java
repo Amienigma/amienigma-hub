@@ -15,4 +15,7 @@ public interface ForumThreadRepository extends JpaRepository<ForumThread, Long> 
     long countByCategoryAndDeletedFalse(ForumCategory c);
 
     List<ForumThread> findTop5ByDeletedFalseOrderByLastPostAtDesc();
+
+    @Query("select t from ForumThread t join fetch t.category c where t.deleted = false and (lower(t.title) like lower(concat('%', ?1, '%')) or lower(c.name) like lower(concat('%', ?1, '%'))) order by t.lastPostAt desc")
+    List<ForumThread> searchPublic(String query, Pageable p);
 }

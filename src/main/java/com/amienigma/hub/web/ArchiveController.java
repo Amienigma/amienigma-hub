@@ -32,6 +32,8 @@ public class ArchiveController {
         model.addAttribute("tag", tag);
         model.addAttribute("project", project);
         model.addAttribute("era", era);
+        model.addAttribute("metaDescription", "The Amienigma Hub Archive: chronological releases, weather logs, tools, and studio history from Dallas, TX.");
+        model.addAttribute("canonicalUrl", "https://amienigma.com/archive");
         return "archive";
     }
 
@@ -41,6 +43,9 @@ public class ArchiveController {
         model.addAttribute("entry", e);
         model.addAttribute("project", projects.findBySlug(e.projectSlug).orElse(null));
         model.addAttribute("related", archive.forProject(e.projectSlug).stream().filter(x -> !x.id.equals(e.id)).limit(6).toList());
+        model.addAttribute("metaDescription", e.summary != null && !e.summary.isBlank() ? e.summary : e.title);
+        model.addAttribute("canonicalUrl", "https://amienigma.com/archive/" + e.slug);
+        model.addAttribute("ogType", "article");
         return "archive-entry";
     }
 }

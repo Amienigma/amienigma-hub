@@ -5,6 +5,28 @@
 <header th:replace="~{fragments :: header}"></header>
 <main id="main" class="topic-doc">
   <p class="kicker"><a th:href="@{/topics}">Topic Archive</a> / <a th:href="@{/topics(shelf=${doc.shelf})}" th:text="${doc.shelf}">shelf</a></p>
+
+  <div class="topic-action-bar" aria-label="Entry actions">
+    <button type="button" class="btn small ghost copy-btn" th:attr="data-copy-text=${canonicalUrl}" data-copy-label="Copy link">Copy link</button>
+    <button type="button" class="btn small ghost copy-btn" th:attr="data-copy-text=${citation}" data-copy-label="Copy citation">Copy citation</button>
+    <button type="button" class="btn small ghost bookmark-btn"
+            th:attr="data-bookmark-slug=${doc.slug},data-bookmark-title=${doc.title},data-bookmark-shelf=${doc.shelf},data-bookmark-date=${doc.date != null ? doc.date : ''}"
+            aria-pressed="false">Save to reading list</button>
+    <a class="btn small ghost" th:href="${me != null ? discussNewUrl : discussBoardUrl}">Discuss in Forum</a>
+  </div>
+
+  <nav class="topic-toc panel" th:if="${!#lists.isEmpty(toc)}" aria-label="Jump to section">
+    <p class="kicker toc-heading">Jump to section</p>
+    <ol class="toc-list">
+      <li th:each="item : ${toc}">
+        <a th:href="'#' + ${item.id}">
+          <span th:text="${item.title}">Section</span>
+          <span class="pill-count" th:if="${item.count > 0}" th:text="${item.count}">0</span>
+        </a>
+      </li>
+    </ol>
+  </nav>
+
   <article th:if="${external != null}" class="external-article">
     <p class="external-banner" th:text="${external.attributionBanner}">External source</p>
     <h1 class="topic-title" th:text="${doc.title}">Title</h1>
@@ -42,7 +64,7 @@
       <h2 th:text="'Headlines (' + ${#lists.size(external.items)} + ') · ' + ${external.coverageLabel} + ': ' + ${external.coverageDate}">Headlines</h2>
       <p th:if="${external.introduction != null}" class="muted" th:text="${external.introduction}">Introduction</p>
       <div th:if="${external.grouped}" th:each="group : ${external.sections}" class="roundup-section">
-        <h3 class="roundup-section-title"><span th:text="${group.title}">Section</span> <span class="roundup-section-count" th:text="'(' + ${#lists.size(group.items)} + ')'">(0)</span></h3>
+        <h3 class="roundup-section-title" th:id="${group.id}"><span th:text="${group.title}">Section</span> <span class="roundup-section-count" th:text="'(' + ${#lists.size(group.items)} + ')'">(0)</span></h3>
         <ol th:start="${group.items[0].position}">
           <li th:each="item : ${group.items}" class="roundup-item">
             <p class="roundup-item-date"><span th:text="${item.dateLabel} + ': '">Date: </span><time th:datetime="${item.publishedDate}" th:text="${item.date}">Date</time><span th:if="${item.outlet != null}" th:text="' · Outlet: ' + ${item.outlet}">Outlet</span></p>
@@ -82,7 +104,7 @@
       <span th:text="${doc.words} + ' words'">words</span> · <span class="mono" th:text="${doc.filename}">file</span></p>
   </section>
 
-  <section th:if="${!#lists.isEmpty(doc.places)}">
+  <section th:if="${!#lists.isEmpty(doc.places)}" id="sec-places" class="anchor-section">
     <div class="section-head"><h2>Places</h2><span class="muted">Weather as logged, not live.</span></div>
     <div class="grid three">
       <article class="card place" th:each="p : ${doc.places}">
@@ -94,9 +116,26 @@
     </div>
   </section>
 
-  <div class="section-head"><h2>Full text</h2><span class="muted">Exactly as received.</span></div>
-  <pre class="doc-text" th:text="${doc.text}">text</pre>
+  <section id="sec-full-text" class="anchor-section">
+    <div class="section-head"><h2>Full text</h2><span class="muted">Exactly as received.</span></div>
+    <pre class="doc-text" th:text="${doc.text}">text</pre>
+  </section>
   </th:block>
+
+  <nav class="topic-pager" aria-label="Shelf navigation">
+    <a th:if="${neighbors.prev != null}" class="card link pager-card pager-prev" th:href="@{/topics/{s}(s=${neighbors.prev.slug})}">
+      <span class="kicker">← Previous in shelf</span>
+      <span class="pager-title" th:text="${neighbors.prev.title}">Prev</span>
+    </a>
+    <a class="card link pager-card pager-shelf" th:href="@{/topics(shelf=${doc.shelf})}">
+      <span class="kicker">Back to shelf</span>
+      <span class="pager-title" th:text="${doc.shelf}">Shelf</span>
+    </a>
+    <a th:if="${neighbors.next != null}" class="card link pager-card pager-next" th:href="@{/topics/{s}(s=${neighbors.next.slug})}">
+      <span class="kicker">Next in shelf →</span>
+      <span class="pager-title" th:text="${neighbors.next.title}">Next</span>
+    </a>
+  </nav>
 </main>
 <footer th:replace="~{fragments :: footer}"></footer>
 </body>

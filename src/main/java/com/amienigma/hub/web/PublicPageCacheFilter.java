@@ -57,13 +57,13 @@ public class PublicPageCacheFilter extends OncePerRequestFilter {
     public static final String SIGNED_IN_ATTR = "hub.signedIn";
 
     private static final Pattern PUBLIC_PATH = Pattern.compile(
-            "^/(?:|work|projects|consolidations|downloads|studio|apps|apps/[^/]+|aliicide-imago|nocturne|amienigma-ai|contact|topics|topics/[^/]+|archive|archive/[^/]+"
+            "^/(?:|work|projects|consolidations|downloads|studio|apps|apps/[^/]+|aliicide-imago|nocturne|amienigma-ai|contact|topics|topics/[^/]+|topics/feed\\.xml|reading-list|sitemap\\.xml|api/search|archive|archive/[^/]+"
                     + "|projects/[^/]+|forum|forum/c/[^/]+|forum/t/[0-9]+|wall|polls|polls/[0-9]+|u/[^/]+|avatar/[^/]+|studio/?)$");
 
     private static final Pattern COMMUNITY_PATH = Pattern.compile("^/(?:forum(?:/.*)?|wall|polls(?:/[0-9]+)?|u/[^/]+|avatar/[^/]+)$");
 
     private static final Pattern STATIC_PATH = Pattern.compile(
-            "^/(?:css|js|wasm|fonts|icons|vendor|arcade)/.*|^/(?:favicon\\.ico|manifest\\.webmanifest|sw\\.js|offline\\.html|robots\\.txt|sitemap\\.xml|3d80b0d114209f412b982bce986eb86e\\.txt)$");
+            "^/(?:css|js|wasm|fonts|icons|vendor|arcade)/.*|^/(?:favicon\\.ico|manifest\\.webmanifest|sw\\.js|offline\\.html|robots\\.txt|3d80b0d114209f412b982bce986eb86e\\.txt)$");
 
     /** True for GET routes whose anonymous HTML is identical for every visitor and contains no CSRF token. */
     static boolean isPublicCacheablePath(String path) {

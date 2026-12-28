@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Reading List')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="reading-list-page">
+  <section class="hero arch" aria-labelledby="rl-title">
+    <p class="kicker">Topic Archive · Bookmarks</p>
+    <h1 id="rl-title"><span class="chrome">Reading List</span></h1>
+    <p class="lead" th:if="${me != null}">Saved to your account. Entries you bookmark on any device stay synced here.</p>
+    <p class="lead" th:if="${me == null}">Saved in this browser. <a th:href="@{/login}">Sign in</a> to sync your reading list across devices.</p>
+    <div class="actions">
+      <a class="btn primary" th:href="@{/topics}">Browse Topic Archive</a>
+      <button type="button" class="btn ghost" id="rl-clear-btn" hidden>Clear reading list</button>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>Saved entries</h2>
+    <span class="muted mono" id="rl-count" th:text="${#lists.size(savedDocs)} + (${#lists.size(savedDocs)} == 1 ? ' saved' : ' saved')">0 saved</span>
+  </div>
+
+  <div class="grid two" id="rl-server-list" th:if="${me != null and !#lists.isEmpty(savedDocs)}">
+    <article th:each="d : ${savedDocs}" class="card topic-hit topic-card" th:attr="data-rl-card=${d.slug}">
+      <div class="topic-card-top">
+        <p class="kicker"><span th:text="${d.shelf}">shelf</span><span th:if="${d.date != null}" th:text="' · ' + ${d.date}">date</span></p>
+        <button type="button" class="bookmark-btn is-saved"
+                th:attr="data-bookmark-slug=${d.slug},data-bookmark-title=${d.title},data-bookmark-shelf=${d.shelf},data-bookmark-date=${d.date != null ? d.date : ''}"
+                aria-pressed="true">Saved</button>
+      </div>
+      <a class="topic-hit-link" th:href="@{/topics/{s}(s=${d.slug})}">
+        <h3 class="entry-title" th:text="${d.title}">title</h3>
+        <p class="muted snippet" th:text="${savedSummaries[d.slug]}">summary</p>
+      </a>
+    </article>
+  </div>
+
+  <div class="grid two" id="rl-guest-list" hidden></div>
+
+  <p class="muted" id="rl-empty" th:hidden="${me != null and !#lists.isEmpty(savedDocs)}">
+    No saved entries yet. Open any entry in the <a th:href="@{/topics}">Topic Archive</a> and click <strong>Save</strong>.
+  </p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

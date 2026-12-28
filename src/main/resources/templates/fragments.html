@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title th:text="${title} + ' · Amienigma Hub'">Amienigma Hub</title>
-  <meta name="description" content="Dark electronic music, internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.">
+  <meta name="description" th:content="${metaDescription != null ? metaDescription : 'Dark electronic music, internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.'}" content="Dark electronic music, internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.">
+  <link rel="canonical" th:href="${canonicalUrl != null ? canonicalUrl : 'https://amienigma.com' + (path != null ? path : '/')}">
+  <link rel="alternate" type="application/rss+xml" title="Amienigma Hub — Topic Archive" href="https://amienigma.com/topics/feed.xml">
   <meta name="theme-color" content="#131514">
   <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -55,20 +57,25 @@
   <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/icons/splash/hub-splash-2388x1668.png">
   <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/hub-splash-2048x2732.png">
   <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/icons/splash/hub-splash-2732x2048.png">
-  <meta property="og:type" content="website">
+  <meta property="og:type" th:content="${ogType != null ? ogType : 'website'}" content="website">
   <meta property="og:site_name" content="Amienigma Hub">
+  <meta property="og:url" th:content="${canonicalUrl != null ? canonicalUrl : 'https://amienigma.com' + (path != null ? path : '/')}">
   <meta property="og:title" th:content="${title} + ' · Amienigma Hub'" content="Amienigma Hub">
-  <meta property="og:description" content="Dark electronic music, internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.">
+  <meta property="og:description" th:content="${metaDescription != null ? metaDescription : 'Dark electronic music, internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.'}" content="Dark electronic music, internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.">
   <meta property="og:image" content="https://amienigma.com/icons/og-poster.jpg">
   <meta property="og:image:width" content="896">
   <meta property="og:image:height" content="1200">
   <meta property="og:image:alt" content="amienigma — The Original Enigma Studios poster">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" th:content="${title} + ' · Amienigma Hub'">
+  <meta name="twitter:description" th:content="${metaDescription != null ? metaDescription : 'Dark electronic music, internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.'}">
   <meta name="twitter:image" content="https://amienigma.com/icons/og-poster.jpg">
   <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link rel="stylesheet" th:href="@{/css/hub-ui.css}">
   <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-article.css}">
   <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-roundup.css}">
   <script defer th:src="@{/js/app.js}"></script>
+  <script defer th:src="@{/js/hub-ui.js}"></script>
   <!-- Vercel Web Analytics (queue init lives in /js/app.js because the Hub CSP disallows inline scripts) -->
   <script defer src="/_vercel/insights/script.js"></script>
   <!-- Google Analytics 4 (G-LDC3YK71R0). Config lives in /js/ga4.js because the Hub CSP disallows inline scripts. -->
@@ -143,6 +150,7 @@
   <title th:text="${title}">Amienigma Hub</title>
   <meta name="description" th:content="${description}">
   <link rel="canonical" th:href="${canonical}">
+  <link rel="alternate" type="application/rss+xml" title="Amienigma Hub — Topic Archive" href="https://amienigma.com/topics/feed.xml">
   <meta name="theme-color" content="#131514">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -163,7 +171,9 @@
   <meta name="twitter:description" th:content="${description}">
   <meta name="twitter:image" content="https://amienigma.com/icons/og-poster.jpg">
   <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link rel="stylesheet" th:href="@{/css/hub-ui.css}">
   <script defer th:src="@{/js/app.js}"></script>
+  <script defer th:src="@{/js/hub-ui.js}"></script>
   <!-- Vercel Web Analytics (queue init lives in /js/app.js because the Hub CSP disallows inline scripts) -->
   <script defer src="/_vercel/insights/script.js"></script>
   <!-- Google Analytics 4 (G-LDC3YK71R0). Config lives in /js/ga4.js because the Hub CSP disallows inline scripts. -->
@@ -231,7 +241,7 @@
   </script>
 </head>
 
-<header th:fragment="header" class="site-header">
+<header th:fragment="header" class="site-header" th:attr="data-signed-in=${me != null}">
   <a class="skip" href="#main">Skip to content</a>
   <div class="bar">
     <a class="brand" th:href="@{/}" aria-label="Amienigma Hub home">
@@ -239,6 +249,31 @@
       <span><b>Amienigma</b><small>The Original Enigma Studios</small></span>
     </a>
     <span class="spacer"></span>
+    <button type="button" class="header-tool-btn header-search-btn" id="open-quick-search" aria-label="Search site (Command+K)" title="Search site (⌘K / Ctrl+K)">
+      <span class="header-search-icon" aria-hidden="true">⌕</span>
+      <span class="header-search-label">Search</span>
+      <kbd class="header-kbd">⌘K</kbd>
+    </button>
+    <div class="reading-comfort-wrap">
+      <button type="button" class="header-tool-btn" id="reading-comfort-btn" aria-expanded="false" aria-controls="reading-comfort-menu" aria-label="Reading comfort settings" title="Reading comfort (text size &amp; contrast)">Aa</button>
+      <div class="reading-comfort-menu" id="reading-comfort-menu" hidden role="region" aria-label="Reading comfort">
+        <p class="rc-heading">Reading comfort</p>
+        <div class="rc-row">
+          <span class="rc-label">Text size</span>
+          <div class="rc-group" role="group" aria-label="Text size">
+            <button type="button" class="rc-opt" data-rc-size="normal" aria-pressed="true">Normal</button>
+            <button type="button" class="rc-opt" data-rc-size="large" aria-pressed="false">Large</button>
+          </div>
+        </div>
+        <div class="rc-row">
+          <span class="rc-label">Contrast</span>
+          <div class="rc-group" role="group" aria-label="Contrast mode">
+            <button type="button" class="rc-opt" data-rc-contrast="default" aria-pressed="true">Default</button>
+            <button type="button" class="rc-opt" data-rc-contrast="high" aria-pressed="false">High</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <th:block th:if="${me == null}">
       <a class="btn small ghost" th:href="@{/login}">Sign in</a>
       <a class="btn small primary" th:href="@{/register}">Join</a>
@@ -260,6 +295,7 @@
     <a th:href="@{/consolidations}" th:attr="aria-current=${path == '/consolidations' ? 'page' : null}">Lineage</a>
     <a th:href="@{/archive}" th:attr="aria-current=${#strings.startsWith(path ?: '','/archive') ? 'page' : null}">Archive</a>
     <a th:href="@{/topics}" th:attr="aria-current=${#strings.startsWith(path ?: '','/topics') ? 'page' : null}">Topics</a>
+    <a th:href="@{/reading-list}" th:attr="aria-current=${path == '/reading-list' ? 'page' : null}">Saved <span class="badge" id="saved-count-badge" hidden>0</span></a>
     <a th:href="@{/forum}" th:attr="aria-current=${#strings.startsWith(path ?: '','/forum') ? 'page' : null}">Forum</a>
     <a th:href="@{/studio}" th:attr="aria-current=${path == '/studio' ? 'page' : null}">Studio</a>
     <a th:href="@{/arcade/pink-bunny}">Arcade</a>
@@ -301,12 +337,14 @@
   <p class="muted small" id="imago-privacy">Your email is only used for IMAGO and Aliicide release alerts. It is never shown publicly.</p>
 </form>
 
-<footer th:fragment="footer" class="site">
+<th:block th:fragment="footer">
+<footer class="site">
   <div class="inner">
     <span>© The Original Enigma Studios · <span class="chrome">Art survives where systems decay.</span></span>
     <a th:href="@{/contact}" th:attr="aria-current=${path == '/contact' ? 'page' : null}">Contact</a>
     <a th:href="@{/work}">All work</a>
     <a th:href="@{/downloads}">Downloads</a>
+    <a th:href="@{/topics/feed.xml}">RSS</a>
     <a href="https://amienigma.github.io/nocturne/" rel="noopener">NOCTURNE</a>
     <a href="https://amienigma-llm.vercel.app" rel="noopener">Amienigma AI</a>
     <a href="https://aliicide.art" rel="noopener">Aliicide portal</a>
@@ -316,6 +354,26 @@
     <a href="mailto:theoriginalenigmastudios@gmail.com">theoriginalenigmastudios@gmail.com</a>
   </div>
 </footer>
+<button type="button" class="back-to-top" id="back-to-top" hidden aria-label="Back to top">↑ Top</button>
+<div class="qsearch-backdrop" id="qsearch-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qsearch-title">
+  <div class="qsearch-dialog">
+    <div class="qsearch-head">
+      <label class="sr-only" id="qsearch-title" for="qsearch-input">Search Amienigma Hub</label>
+      <span class="qsearch-icon" aria-hidden="true">⌕</span>
+      <input id="qsearch-input" class="qsearch-input" type="search" placeholder="Search Topics, Archive, Work, Forum, Downloads…" autocomplete="off" maxlength="100">
+      <button type="button" class="qsearch-close" id="qsearch-close" aria-label="Close search">Esc</button>
+    </div>
+    <div class="qsearch-body" id="qsearch-results" role="listbox" aria-label="Search results">
+      <p class="muted qsearch-empty">Type to search across Topics, Archive, Work, Forum, and Downloads.</p>
+    </div>
+    <div class="qsearch-foot">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>Esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+</th:block>
 <div th:fragment="pollbody(pv, back)">
   <h3 th:text="${pv.poll.question}">question</h3>
   <p class="status-line"><span th:text="${pv.total} + ' votes'">0</span><span th:if="${pv.poll.closed}"> · closed</span></p>

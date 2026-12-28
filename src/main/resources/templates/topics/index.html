@@ -8,17 +8,51 @@
     <p class="kicker">Open archive · topic material only</p>
     <h1 id="topics-title"><span class="chrome">The Topic Archive</span></h1>
     <p class="lead">Places, logs and research files, open to read and search. Weather lines are snapshots copied from the logs, not live weather.</p>
-    <p class="status-line"><span th:text="${docCount} + ' files'">0 files</span> · <span th:text="${placeCount} + ' places'">0 places</span></p>
+    <div class="topics-meta-bar">
+      <p class="status-line"><span th:text="${docCount} + ' files'">0 files</span> · <span th:text="${placeCount} + ' places'">0 places</span></p>
+      <div class="topics-meta-links">
+        <a class="pill" th:href="@{/reading-list}">Reading list</a>
+        <a class="pill" th:href="@{/topics/feed.xml}">RSS feed</a>
+      </div>
+    </div>
     <form class="topic-search" method="get" th:action="@{/topics}" role="search">
       <label class="sr-only" for="tq">Search the Topic Archive</label>
       <input id="tq" name="q" type="search" th:value="${q}" placeholder="Search: Dallas, CVE, rupee…" maxlength="120" autocomplete="off">
       <input th:if="${shelf != ''}" type="hidden" name="shelf" th:value="${shelf}">
+      <input th:if="${sort != 'newest'}" type="hidden" name="sort" th:value="${sort}">
+      <input th:if="${type != 'all'}" type="hidden" name="type" th:value="${type}">
       <button class="btn primary" type="submit">Search</button>
     </form>
     <nav class="pill-row" aria-label="Shelves">
-      <a class="pill" th:classappend="${shelf == ''} ? 'on'" th:href="@{/topics(q=${q != '' ? q : null})}">All shelves</a>
-      <a class="pill" th:each="s : ${shelves}" th:classappend="${shelf == s} ? 'on'" th:href="@{/topics(shelf=${s},q=${q != '' ? q : null})}" th:text="${s}">shelf</a>
+      <a class="pill" th:classappend="${shelf == ''} ? 'on'"
+         th:href="@{/topics(q=${q != '' ? q : null},sort=${sort != 'newest' ? sort : null},type=${type != 'all' ? type : null})}">
+        <span>All shelves</span> <span class="pill-count" th:text="${docCount}">0</span>
+      </a>
+      <a class="pill" th:each="s : ${shelves}" th:classappend="${shelf == s} ? 'on'"
+         th:href="@{/topics(shelf=${s},q=${q != '' ? q : null},sort=${sort != 'newest' ? sort : null},type=${type != 'all' ? type : null})}">
+        <span th:text="${s}">shelf</span> <span class="pill-count" th:text="${shelfCounts[s]}">0</span>
+      </a>
     </nav>
+    <div class="topic-controls" aria-label="Sort and source filters">
+      <div class="topic-control-group" role="group" aria-label="Sort entries">
+        <span class="control-label">Sort:</span>
+        <a class="pill small-pill" th:classappend="${sort == 'newest'} ? 'on'"
+           th:href="@{/topics(shelf=${shelf != '' ? shelf : null},q=${q != '' ? q : null},sort='newest',type=${type != 'all' ? type : null})}">Newest</a>
+        <a class="pill small-pill" th:classappend="${sort == 'oldest'} ? 'on'"
+           th:href="@{/topics(shelf=${shelf != '' ? shelf : null},q=${q != '' ? q : null},sort='oldest',type=${type != 'all' ? type : null})}">Oldest</a>
+        <a class="pill small-pill" th:classappend="${sort == 'title'} ? 'on'"
+           th:href="@{/topics(shelf=${shelf != '' ? shelf : null},q=${q != '' ? q : null},sort='title',type=${type != 'all' ? type : null})}">A–Z</a>
+      </div>
+      <div class="topic-control-group" role="group" aria-label="Filter by source type">
+        <span class="control-label">Source:</span>
+        <a class="pill small-pill" th:classappend="${type == 'all'} ? 'on'"
+           th:href="@{/topics(shelf=${shelf != '' ? shelf : null},q=${q != '' ? q : null},sort=${sort != 'newest' ? sort : null},type='all')}">All</a>
+        <a class="pill small-pill" th:classappend="${type == 'external'} ? 'on'"
+           th:href="@{/topics(shelf=${shelf != '' ? shelf : null},q=${q != '' ? q : null},sort=${sort != 'newest' ? sort : null},type='external')}">External</a>
+        <a class="pill small-pill" th:classappend="${type == 'original'} ? 'on'"
+           th:href="@{/topics(shelf=${shelf != '' ? shelf : null},q=${q != '' ? q : null},sort=${sort != 'newest' ? sort : null},type='original')}">Original</a>
+      </div>
+    </div>
   </section>
 
   <div class="section-head">
@@ -26,19 +60,26 @@
     <span class="muted mono" id="hit-count" th:text="${#lists.size(hits)} + (${#lists.size(hits)} == 1 ? ' file' : ' files') + (${q != ''} ? ' match “' + ${q} + '”' : '')">n files</span>
   </div>
   <div class="grid two" th:if="${!#lists.isEmpty(hits)}">
-    <a th:each="h : ${hits}" class="card link topic-hit" th:href="@{/topics/{s}(s=${h.doc.slug})}">
-      <p class="kicker"><span th:text="${h.doc.shelf}">shelf</span><span th:if="${h.doc.date != null and !(externalHits.containsKey(h.doc.slug) and externalHits[h.doc.slug].roundup)}" th:text="' · ' + ${h.doc.date}">date</span><span th:if="${h.count > 0}" th:text="' · ' + ${h.count} + ' hits'">hits</span></p>
-      <p th:if="${externalHits.containsKey(h.doc.slug)}" class="external-banner external-banner-small"
-         th:text="${externalHits[h.doc.slug].attributionBanner + ' · ' + externalHits[h.doc.slug].publisher}">External source</p>
-      <h3 class="entry-title" th:text="${h.doc.title}">title</h3>
-      <p th:if="${externalHits.containsKey(h.doc.slug) and externalHits[h.doc.slug].roundup}" class="roundup-card-dates">
-        <span th:text="${externalHits[h.doc.slug].coverageLabel + ': ' + externalHits[h.doc.slug].coverageDate}">Coverage date</span>
-        <span th:text="'Archived / Captured: ' + ${externalHits[h.doc.slug].capturedDay} + ' at ' + ${externalHits[h.doc.slug].capturedTime}">Archive date</span>
-      </p>
-      <p class="muted snippet"><span th:text="${h.before}">before</span><mark th:if="${h.match != ''}" th:text="${h.match}">hit</mark><span th:text="${h.after}">after</span></p>
-    </a>
+    <article th:each="h : ${hits}" class="card topic-hit topic-card">
+      <div class="topic-card-top">
+        <p class="kicker"><span th:text="${h.doc.shelf}">shelf</span><span th:if="${h.doc.date != null and !(externalHits.containsKey(h.doc.slug) and externalHits[h.doc.slug].roundup)}" th:text="' · ' + ${h.doc.date}">date</span><span th:if="${h.count > 0}" th:text="' · ' + ${h.count} + ' hits'">hits</span></p>
+        <button type="button" class="bookmark-btn"
+                th:attr="data-bookmark-slug=${h.doc.slug},data-bookmark-title=${h.doc.title},data-bookmark-shelf=${h.doc.shelf},data-bookmark-date=${h.doc.date != null ? h.doc.date : ''}"
+                aria-pressed="false" aria-label="Save to reading list">Save</button>
+      </div>
+      <a class="topic-hit-link" th:href="@{/topics/{s}(s=${h.doc.slug})}">
+        <p th:if="${externalHits.containsKey(h.doc.slug)}" class="external-banner external-banner-small"
+           th:text="${externalHits[h.doc.slug].attributionBanner + ' · ' + externalHits[h.doc.slug].publisher}">External source</p>
+        <h3 class="entry-title" th:text="${h.doc.title}">title</h3>
+        <p th:if="${externalHits.containsKey(h.doc.slug) and externalHits[h.doc.slug].roundup}" class="roundup-card-dates">
+          <span th:text="${externalHits[h.doc.slug].coverageLabel + ': ' + externalHits[h.doc.slug].coverageDate}">Coverage date</span>
+          <span th:text="'Archived / Captured: ' + ${externalHits[h.doc.slug].capturedDay} + ' at ' + ${externalHits[h.doc.slug].capturedTime}">Archive date</span>
+        </p>
+        <p class="muted snippet"><span th:text="${h.before}">before</span><mark th:if="${h.match != ''}" th:text="${h.match}">hit</mark><span th:text="${h.after}">after</span></p>
+      </a>
+    </article>
   </div>
-  <p class="muted" th:if="${#lists.isEmpty(hits)}" id="no-hits">Nothing matches that. Try one word, like a city name.</p>
+  <p class="muted" th:if="${#lists.isEmpty(hits)}" id="no-hits">Nothing matches that. Try clearing a filter or searching one word, like a city name.</p>
 </main>
 <footer th:replace="~{fragments :: footer}"></footer>
 </body>

@@ -100,12 +100,6 @@
       }
     },
     {
-      "source": "/sitemap.xml",
-      "destination": {
-        "service": "assets"
-      }
-    },
-    {
       "source": "/3d80b0d114209f412b982bce986eb86e.txt",
       "destination": {
         "service": "assets"
