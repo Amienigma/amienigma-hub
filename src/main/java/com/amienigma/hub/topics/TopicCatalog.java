@@ -19,7 +19,12 @@ public class TopicCatalog {
     public record Place(String name, String weather, String tempF, String summary, String apis) {}
 
     public record Doc(String slug, String title, String shelf, String kind, String date, String filename, String text,
-                      List<Place> places) {
+                      List<Place> places,
+                      @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) String author,
+                      @com.fasterxml.jackson.annotation.JsonProperty("published_at")
+                      @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) String publishedAt,
+                      @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL) List<String> headings) {
+        public boolean originalArticle() { return "Original article".equals(kind); }
         public List<Place> places() { return places == null ? List.of() : places; }
         public int words() { return text == null ? 0 : text.trim().split("\\s+").length; }
         public boolean externalSource() { return "External article".equals(kind); }
@@ -101,6 +106,48 @@ public class TopicCatalog {
         } catch (IOException e) {
             throw new UncheckedIOException("External article record could not be read: " + doc.slug(), e);
         }
+    }
+
+    /** A paragraph, list, or section heading in an original article. */
+    public record OriginalBlock(String type, String id, String text, List<String> items) {}
+
+    /** Metadata and formatted body of an article written by the site's own author. */
+    public record OriginalArticle(String author, String publishedAt, String day, String time, String stamp,
+                                  List<OriginalBlock> blocks) {}
+
+    public Optional<OriginalArticle> original(Doc doc) {
+        if (!doc.originalArticle()) return Optional.empty();
+        var t = java.time.OffsetDateTime.parse(doc.publishedAt())
+                .atZoneSameInstant(java.time.ZoneId.of("America/Chicago"));
+        java.util.function.Function<String, String> fmt = pattern ->
+                t.format(java.time.format.DateTimeFormatter.ofPattern(pattern, Locale.US));
+        List<OriginalBlock> blocks = new ArrayList<>();
+        List<String> headings = doc.headings() == null ? List.of() : doc.headings();
+        int section = 0;
+        for (String raw : doc.text().split("\\R")) {
+            String line = raw.strip();
+            if (line.isEmpty()) continue;
+            if (headings.contains(line)) {
+                section++;
+                String id = "sec-" + section + "-" + slugify(line);
+                blocks.add(new OriginalBlock("heading", id, line, List.of()));
+            } else if (line.startsWith("* ")) {
+                String item = line.substring(2).strip();
+                if (!blocks.isEmpty() && blocks.get(blocks.size() - 1).type().equals("list")) {
+                    var previous = blocks.remove(blocks.size() - 1);
+                    List<String> items = new ArrayList<>(previous.items());
+                    items.add(item);
+                    blocks.add(new OriginalBlock("list", null, null, List.copyOf(items)));
+                } else {
+                    blocks.add(new OriginalBlock("list", null, null, List.of(item)));
+                }
+            } else {
+                blocks.add(new OriginalBlock("paragraph", null, line, List.of()));
+            }
+        }
+        return Optional.of(new OriginalArticle(doc.author(), doc.publishedAt(),
+                fmt.apply("EEEE, MMMM d, yyyy"), fmt.apply("h:mm a z"),
+                fmt.apply("yyyy-MM-dd HH:mm z"), List.copyOf(blocks)));
     }
 
     /** One search result: the doc and a snippet split around the first hit, so the view can mark it without raw HTML. */
@@ -199,6 +246,13 @@ public class TopicCatalog {
     }
 
     public List<TocItem> toc(Doc doc) {
+        var original = original(doc);
+        if (original.isPresent()) {
+            return original.get().blocks().stream()
+                    .filter(b -> b.type().equals("heading"))
+                    .map(b -> new TocItem(b.id(), b.text(), 0))
+                    .toList();
+        }
         var ext = external(doc);
         if (ext.isPresent()) {
             var e = ext.get();
@@ -248,6 +302,12 @@ public class TopicCatalog {
             }
             return "\"" + doc.title() + ".\" " + e.publisher() + by
                     + ", " + e.publishedLabel() + ". Archived on Amienigma Hub Topic Archive (" + doc.shelf() + "). " + url;
+        }
+        var original = original(doc);
+        if (original.isPresent()) {
+            var o = original.get();
+            return o.author() + ". \"" + doc.title() + ".\" Amienigma Hub Topic Archive (" + doc.shelf() + "), "
+                    + o.day() + " at " + o.time() + ". " + url;
         }
         String d = doc.date() != null ? ", " + doc.date() : "";
         return "\"" + doc.title() + ".\" Amienigma Hub Topic Archive (" + doc.shelf() + ")" + d + ". " + url;

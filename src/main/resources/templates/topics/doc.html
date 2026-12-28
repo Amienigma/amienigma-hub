@@ -97,7 +97,31 @@
     <pre class="doc-text external-json" th:text="${doc.text}">text</pre>
   </article>
 
-  <th:block th:if="${external == null}">
+  <article th:if="${original != null}" class="panel original-article">
+    <p class="kicker">Original article</p>
+    <h1 class="chrome topic-title" th:text="${doc.title}">Title</h1>
+    <dl class="original-meta">
+      <dt>Author</dt><dd class="original-author" th:text="${'Written by ' + original.author}">Written by amienigma</dd>
+      <dt>Published</dt>
+      <dd class="original-published">
+        <time th:datetime="${original.publishedAt}"><span th:text="${original.day}">Date</span> at <strong th:text="${original.time}">Time</strong></time>
+        <span class="original-stamp mono" th:text="${original.stamp}">Timestamp</span>
+      </dd>
+      <dt>Shelf</dt><dd><a th:href="@{/topics(shelf=${doc.shelf})}" th:text="${doc.shelf}">shelf</a></dd>
+    </dl>
+    <div id="sec-full-text" class="original-body">
+      <th:block th:each="block : ${original.blocks}">
+        <h2 th:if="${block.type == 'heading'}" class="anchor-section" th:id="${block.id}" th:text="${block.text}">Section</h2>
+        <p th:if="${block.type == 'paragraph'}" th:text="${block.text}">Paragraph</p>
+        <ul th:if="${block.type == 'list'}">
+          <li th:each="item : ${block.items}" th:text="${item}">Item</li>
+        </ul>
+      </th:block>
+    </div>
+    <p class="status-line original-footer"><span th:text="${doc.words} + ' words'">words</span> · <span class="mono" th:text="${doc.filename}">file</span></p>
+  </article>
+
+  <th:block th:if="${external == null and original == null}">
   <section class="panel">
     <h1 class="chrome topic-title" th:text="${doc.title}">Title</h1>
     <p class="status-line"><span th:text="${doc.kind}">kind</span><span th:if="${doc.date != null}" th:text="' · ' + ${doc.date}">date</span> ·

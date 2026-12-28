@@ -167,7 +167,7 @@ class TopicsTest extends TestSupport {
                 .andExpect(content().string(containsString("<mark>Dallas</mark>")));
         for (var d : topics.all()) {
             mvc.perform(get("/topics/" + d.slug())).andExpect(status().isOk())
-                    .andExpect(content().string(containsString("doc-text")))
+                    .andExpect(content().string(containsString(d.originalArticle() ? "original-body" : "doc-text")))
                     .andExpect(content().string(not(containsString("type=\"password\""))));
         }
         mvc.perform(get("/topics/not-a-file")).andExpect(status().isNotFound());

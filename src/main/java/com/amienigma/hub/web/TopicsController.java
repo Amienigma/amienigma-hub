@@ -59,6 +59,7 @@ public class TopicsController {
         var doc = topics.find(slug).orElseThrow(Errors.NotFound::new);
         model.addAttribute("doc", doc);
         topics.external(doc).ifPresent(e -> model.addAttribute("external", e));
+        topics.original(doc).ifPresent(o -> model.addAttribute("original", o));
         model.addAttribute("toc", topics.toc(doc));
         model.addAttribute("neighbors", topics.neighborsInShelf(doc));
         String canonical = "https://amienigma.com/topics/" + doc.slug();

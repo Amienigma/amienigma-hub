@@ -102,6 +102,9 @@ public class DiscoveryController {
     }
 
     private String rfc1123Date(TopicCatalog.Doc doc) {
+        if (doc.originalArticle() && doc.publishedAt() != null) {
+            return DateTimeFormatter.RFC_1123_DATE_TIME.format(OffsetDateTime.parse(doc.publishedAt()));
+        }
         var ext = topics.external(doc);
         if (ext.isPresent()) {
             var e = ext.get();

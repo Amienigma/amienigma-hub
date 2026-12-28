@@ -72,6 +72,9 @@
   <meta name="twitter:image" content="https://amienigma.com/icons/og-poster.jpg">
   <link rel="stylesheet" th:href="@{/css/app.css}">
   <link rel="stylesheet" th:href="@{/css/hub-ui.css}">
+  <link rel="stylesheet" th:if="${original != null}" th:href="@{/css/original-article.css}">
+  <meta th:if="${original != null}" name="author" th:content="${original.author}">
+  <meta th:if="${original != null}" property="article:published_time" th:content="${original.publishedAt}">
   <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-article.css}">
   <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-roundup.css}">
   <script defer th:src="@{/js/app.js}"></script>
