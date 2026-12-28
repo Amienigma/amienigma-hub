@@ -122,13 +122,14 @@ public class TopicCatalog {
         List<Hit> out = new ArrayList<>();
         for (Doc d : docs) {
             if (shelf != null && !shelf.isBlank() && !shelf.equals(d.shelf())) continue;
-            String hay = (d.title() + "\n" + d.text()).toLowerCase(Locale.ROOT);
+            String display = displayText(d);
+            String hay = (d.title() + "\n" + d.text() + "\n" + display).toLowerCase(Locale.ROOT);
             if (!words.stream().allMatch(hay::contains)) continue;
-            if (words.isEmpty()) { out.add(new Hit(d, snippet(d.text(), 0, 220), "", "", 0)); continue; }
+            if (words.isEmpty()) { out.add(new Hit(d, snippet(display, 0, 220), "", "", 0)); continue; }
             String w = words.get(0);
             int count = 0;
             for (int i = hay.indexOf(w); i >= 0; i = hay.indexOf(w, i + w.length())) count++;
-            String text = d.text();
+            String text = display;
             int at = text.toLowerCase(Locale.ROOT).indexOf(w);
             if (at < 0) { out.add(new Hit(d, snippet(text, 0, 220), "", "", count)); continue; }
             int from = Math.max(0, at - 110), to = Math.min(text.length(), at + w.length() + 110);
@@ -137,6 +138,31 @@ public class TopicCatalog {
         }
         if (!words.isEmpty()) out.sort(Comparator.comparingInt(Hit::count).reversed());
         return out;
+    }
+
+    /**
+     * Human-readable card text. External-article docs store a JSON record in {@code text};
+     * cards must show its summary/introduction/excerpt/headlines, never the raw JSON.
+     * The full JSON record stays available on the entry page via {@link #external(Doc)}.
+     */
+    private String displayText(Doc d) {
+        if (!"External article".equals(d.kind())) return d.text() == null ? "" : d.text();
+        try {
+            var e = external(d).orElse(null);
+            if (e == null) return d.title();
+            List<String> parts = new ArrayList<>();
+            for (String part : new String[]{e.summary(), e.introduction(), e.excerpt()}) {
+                if (part != null && !part.isBlank()) parts.add(part.trim());
+            }
+            parts.addAll(e.headlines());
+            for (var item : e.items()) {
+                if (item.headline() != null && !item.headline().isBlank()) parts.add(item.headline().trim());
+                if (item.description() != null && !item.description().isBlank()) parts.add(item.description().trim());
+            }
+            return parts.isEmpty() ? d.title() : String.join("\n", parts);
+        } catch (RuntimeException ex) {
+            return d.title();
+        }
     }
 
     private static String flat(String s) { return s.replaceAll("\\s+", " "); }

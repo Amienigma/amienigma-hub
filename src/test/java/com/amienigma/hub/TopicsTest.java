@@ -132,6 +132,24 @@ class TopicsTest extends TestSupport {
     }
 
     @Test
+    void topicCardsShowHumanSummaryNotRawJson() throws Exception {
+        // Every card snippet (browse + search) is human text; the raw JSON record
+        // belongs only on the external-article entry page.
+        for (var hit : topics.search("", null)) {
+            assertThat(hit.before()).as("card snippet for " + hit.doc().slug())
+                    .doesNotContain("{\"").doesNotContain("record_type");
+        }
+        var megaspeed = topics.search("Megaspeed", null).stream()
+                .filter(h -> h.doc().slug().equals("megaspeed-singapore-charges-2026-12-24"))
+                .findFirst().orElseThrow();
+        assertThat(megaspeed.before() + megaspeed.match() + megaspeed.after())
+                .contains("Singapore court records").doesNotContain("{\"");
+        mvc.perform(get("/topics")).andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("record_type"))))
+                .andExpect(content().string(not(containsString("{&quot;"))));
+    }
+
+    @Test
     void searchFindsWordsAndMarksTheHit() {
         var hits = topics.search("dallas", null);
         assertThat(hits).isNotEmpty();
