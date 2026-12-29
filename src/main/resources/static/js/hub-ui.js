@@ -22,21 +22,35 @@
       root.classList.toggle("reading-contrast", prefs.contrast === "high");
       root.classList.toggle("reduced-motion", prefs.motion === "reduced");
       root.classList.toggle("density-compact", prefs.density === "compact");
-      if (!menu) return;
-      menu.querySelectorAll("[data-rc-size]").forEach(function (el) {
+      document.querySelectorAll("[data-rc-size]").forEach(function (el) {
         el.setAttribute("aria-pressed", el.getAttribute("data-rc-size") === prefs.size ? "true" : "false");
       });
-      menu.querySelectorAll("[data-rc-contrast]").forEach(function (el) {
+      document.querySelectorAll("[data-rc-contrast]").forEach(function (el) {
         el.setAttribute("aria-pressed", el.getAttribute("data-rc-contrast") === prefs.contrast ? "true" : "false");
       });
-      menu.querySelectorAll("[data-rc-motion]").forEach(function (el) {
+      document.querySelectorAll("[data-rc-motion]").forEach(function (el) {
         el.setAttribute("aria-pressed", el.getAttribute("data-rc-motion") === prefs.motion ? "true" : "false");
       });
-      menu.querySelectorAll("[data-rc-density]").forEach(function (el) {
+      document.querySelectorAll("[data-rc-density]").forEach(function (el) {
         el.setAttribute("aria-pressed", el.getAttribute("data-rc-density") === prefs.density ? "true" : "false");
       });
     }
     apply();
+
+    // Same controls are mirrored inside the mobile drawer (header Aa button is hidden on phones).
+    var drawerDisplay = document.getElementById("drawer-display");
+    if (drawerDisplay) {
+      drawerDisplay.addEventListener("click", function (e) {
+        var opt = e.target.closest && e.target.closest(".rc-opt");
+        if (!opt) return;
+        if (opt.hasAttribute("data-rc-size")) prefs.size = opt.getAttribute("data-rc-size");
+        if (opt.hasAttribute("data-rc-contrast")) prefs.contrast = opt.getAttribute("data-rc-contrast");
+        if (opt.hasAttribute("data-rc-motion")) prefs.motion = opt.getAttribute("data-rc-motion");
+        if (opt.hasAttribute("data-rc-density")) prefs.density = opt.getAttribute("data-rc-density");
+        try { localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs)); } catch (err) {}
+        apply();
+      });
+    }
 
     if (btn && menu) {
       btn.addEventListener("click", function (e) {

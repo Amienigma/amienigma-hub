@@ -1,6 +1,6 @@
 // Amienigma Hub service worker. Deliberately minimal: never caches pages (they can be personal / signed-in);
 // only shows a small offline page when a navigation fails, and caches static assets it already fetched.
-const CACHE = 'hub-v1';
+const CACHE = 'hub-v2';
 const OFFLINE = '/offline.html';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll([OFFLINE, '/icons/icon-192-v3.png']))); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

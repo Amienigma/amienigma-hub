@@ -70,20 +70,20 @@
   <meta name="twitter:title" th:content="${title} + ' · Amienigma Hub'">
   <meta name="twitter:description" th:content="${metaDescription != null ? metaDescription : 'Dark electronic music, internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.'}">
   <meta name="twitter:image" content="https://amienigma.com/icons/og-poster.jpg">
-  <link rel="stylesheet" th:href="@{/css/app.css}">
-  <link rel="stylesheet" th:href="@{/css/hub-ui.css}">
-  <link rel="stylesheet" th:if="${original != null}" th:href="@{/css/original-article.css}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v='20261229m1')}">
+  <link rel="stylesheet" th:href="@{/css/hub-ui.css(v='20261229m1')}">
+  <link rel="stylesheet" th:if="${original != null}" th:href="@{/css/original-article.css(v='20261229m1')}">
   <meta th:if="${original != null}" name="author" th:content="${original.author}">
   <meta th:if="${original != null}" property="article:published_time" th:content="${original.publishedAt}">
-  <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-article.css}">
-  <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-roundup.css}">
-  <script defer th:src="@{/js/app.js}"></script>
-  <script defer th:src="@{/js/hub-ui.js}"></script>
+  <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-article.css(v='20261229m1')}">
+  <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-roundup.css(v='20261229m1')}">
+  <script defer th:src="@{/js/app.js(v='20261229m1')}"></script>
+  <script defer th:src="@{/js/hub-ui.js(v='20261229m1')}"></script>
   <!-- Vercel Web Analytics (queue init lives in /js/app.js because the Hub CSP disallows inline scripts) -->
   <script defer src="/_vercel/insights/script.js"></script>
   <!-- Google Analytics 4 (G-LDC3YK71R0). Config lives in /js/ga4.js because the Hub CSP disallows inline scripts. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LDC3YK71R0"></script>
-  <script defer src="/js/ga4.js"></script>
+  <script defer src="/js/ga4.js?v=20261229m1"></script>
   <!-- Brand graph for search engines -->
   <script type="application/ld+json">
   {
@@ -173,15 +173,15 @@
   <meta name="twitter:title" th:content="${title}">
   <meta name="twitter:description" th:content="${description}">
   <meta name="twitter:image" content="https://amienigma.com/icons/og-poster.jpg">
-  <link rel="stylesheet" th:href="@{/css/app.css}">
-  <link rel="stylesheet" th:href="@{/css/hub-ui.css}">
-  <script defer th:src="@{/js/app.js}"></script>
-  <script defer th:src="@{/js/hub-ui.js}"></script>
+  <link rel="stylesheet" th:href="@{/css/app.css(v='20261229m1')}">
+  <link rel="stylesheet" th:href="@{/css/hub-ui.css(v='20261229m1')}">
+  <script defer th:src="@{/js/app.js(v='20261229m1')}"></script>
+  <script defer th:src="@{/js/hub-ui.js(v='20261229m1')}"></script>
   <!-- Vercel Web Analytics (queue init lives in /js/app.js because the Hub CSP disallows inline scripts) -->
   <script defer src="/_vercel/insights/script.js"></script>
   <!-- Google Analytics 4 (G-LDC3YK71R0). Config lives in /js/ga4.js because the Hub CSP disallows inline scripts. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LDC3YK71R0"></script>
-  <script defer src="/js/ga4.js"></script>
+  <script defer src="/js/ga4.js?v=20261229m1"></script>
   <!-- Brand graph for search engines -->
   <script type="application/ld+json">
   {
@@ -560,6 +560,37 @@
         <a th:href="@{/wall}" th:attr="aria-current=${path == '/wall' ? 'page' : null}">The Wall</a>
         <a th:href="@{/polls}" th:attr="aria-current=${#strings.startsWith(path ?: '','/polls') ? 'page' : null}">Polls</a>
         <a th:href="@{/contact}" th:attr="aria-current=${path == '/contact' ? 'page' : null}">Contact</a>
+      </div>
+    </div>
+    <div class="drawer-display" id="drawer-display">
+      <p class="drawer-section-label">Display &amp; Accessibility</p>
+      <div class="rc-row">
+        <span class="rc-label">Text size</span>
+        <div class="rc-group" role="group" aria-label="Text size">
+          <button type="button" class="rc-opt" data-rc-size="normal" aria-pressed="true">Normal</button>
+          <button type="button" class="rc-opt" data-rc-size="large" aria-pressed="false">Large</button>
+        </div>
+      </div>
+      <div class="rc-row">
+        <span class="rc-label">Contrast</span>
+        <div class="rc-group" role="group" aria-label="Contrast mode">
+          <button type="button" class="rc-opt" data-rc-contrast="default" aria-pressed="true">Standard</button>
+          <button type="button" class="rc-opt" data-rc-contrast="high" aria-pressed="false">High</button>
+        </div>
+      </div>
+      <div class="rc-row">
+        <span class="rc-label">Motion</span>
+        <div class="rc-group" role="group" aria-label="Motion preference">
+          <button type="button" class="rc-opt" data-rc-motion="full" aria-pressed="true">Full</button>
+          <button type="button" class="rc-opt" data-rc-motion="reduced" aria-pressed="false">Reduced</button>
+        </div>
+      </div>
+      <div class="rc-row">
+        <span class="rc-label">Density</span>
+        <div class="rc-group" role="group" aria-label="Layout density">
+          <button type="button" class="rc-opt" data-rc-density="comfortable" aria-pressed="true">Default</button>
+          <button type="button" class="rc-opt" data-rc-density="compact" aria-pressed="false">Compact</button>
+        </div>
       </div>
     </div>
     <div>

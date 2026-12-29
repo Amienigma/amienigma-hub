@@ -493,3 +493,24 @@ footer.site {
   padding: 2px 5px; border-radius: 4px; border: 1px solid var(--border-hi);
   background: var(--obsidian); font: 600 10.5px/1 var(--mono); color: var(--fg);
 }
+
+
+/* ---------- Mobile fix (Dec 29, 2026): compact single-row header, drawer-hosted display settings ---------- */
+.drawer-display .rc-opt { min-height: 40px; }
+@media (max-width: 767px) {
+  /* Belt-and-braces: keep the mobile layout even if an older cached stylesheet is mixed in */
+  .site-header .bar { display: flex; align-items: center; flex-wrap: nowrap; gap: 10px; }
+  .site-header .brand { min-width: 0; flex: 0 1 auto; }
+  .site-header .brand span { min-width: 0; }
+  .header-tools { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 8px; margin-left: auto; }
+  .header-tools .account-controls { display: none; }
+  .header-tools .reading-comfort-wrap { display: none; }
+  .header-tool-btn { min-width: 44px; min-height: 44px; padding: 0 12px; justify-content: center; border-radius: var(--radius-sm); }
+  .header-mobile-menu-btn { display: inline-flex; }
+  .nav-primary-wrap { display: none; }
+  .mobile-bottom-nav { display: grid; }
+  .mobile-drawer .drawer-display { display: block; }
+}
+@media (min-width: 768px) {
+  .mobile-drawer .drawer-display { display: none; }
+}
