@@ -20,7 +20,14 @@ import java.util.Map;
  * and Hibernate use server-side prepared statements; Hikari keeps the per-instance pool small.
  */
 public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
-    static final String[] CANDIDATES = {"DATABASE_URL_UNPOOLED", "POSTGRES_URL_NON_POOLING", "DATABASE_URL", "POSTGRES_URL"};
+    /**
+     * Prefer Neon's pooled endpoint for the runtime datasource. A burst of concurrent cold starts used to open
+     * direct Postgres connections (pool of up to 4 per instance) and exhaust connection slots, which crashed
+     * startup and made the platform restart the container. The pooler multiplexes those client connections.
+     * Flyway still needs a direct session (advisory locks), so it gets the unpooled URL when one exists.
+     */
+    static final String[] CANDIDATES = {"DATABASE_URL", "POSTGRES_URL", "DATABASE_URL_UNPOOLED", "POSTGRES_URL_NON_POOLING"};
+    static final String[] DIRECT = {"DATABASE_URL_UNPOOLED", "POSTGRES_URL_NON_POOLING"};
 
     @Override
     public void postProcessEnvironment(ConfigurableEnvironment env, SpringApplication app) {
@@ -31,10 +38,49 @@ public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProce
             if (raw == null || raw.isBlank()) continue;
             Map<String, Object> props = toJdbc(raw);
             if (props != null) {
+                if (pooledHost(raw)) {
+                    String jdbc = (String) props.get("spring.datasource.url");
+                    props.put("spring.datasource.url", withPrepareThresholdDisabled(jdbc));
+                    Map<String, Object> direct = directFlyway(env);
+                    if (direct != null) {
+                        props.put("spring.flyway.url", direct.get("spring.datasource.url"));
+                        if (direct.get("spring.datasource.username") != null) {
+                            props.put("spring.flyway.user", direct.get("spring.datasource.username"));
+                        }
+                        if (direct.get("spring.datasource.password") != null) {
+                            props.put("spring.flyway.password", direct.get("spring.datasource.password"));
+                        }
+                    }
+                }
                 env.getPropertySources().addFirst(new MapPropertySource("hubDatabaseUrl", props));
                 return;
             }
         }
+    }
+
+    private static Map<String, Object> directFlyway(ConfigurableEnvironment env) {
+        for (String name : DIRECT) {
+            String raw = env.getProperty(name);
+            if (raw == null || raw.isBlank()) continue;
+            Map<String, Object> props = toJdbc(raw);
+            if (props != null) return props;
+        }
+        return null;
+    }
+
+    static boolean pooledHost(String raw) {
+        try {
+            URI u = URI.create(raw.trim());
+            return u.getHost() != null && u.getHost().contains("-pooler");
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    /** PgBouncer transaction mode cannot keep server-side prepared statements across transactions. */
+    static String withPrepareThresholdDisabled(String jdbc) {
+        if (jdbc.contains("prepareThreshold=")) return jdbc;
+        return jdbc + (jdbc.contains("?") ? "&" : "?") + "prepareThreshold=0";
     }
 
     /** Converts a libpq URL into Spring datasource properties, or returns null if it isn't one. */

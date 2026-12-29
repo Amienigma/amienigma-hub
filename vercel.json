@@ -290,6 +290,17 @@
       ],
       "destination": "https://amienigma.com/$1",
       "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "amienigma-hub.vercel.app"
+        }
+      ],
+      "destination": "https://amienigma.com/$1",
+      "permanent": true
     }
   ]
 }

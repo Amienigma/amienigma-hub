@@ -5,7 +5,7 @@ spring:
     password: ${HUB_DB_PASSWORD:}
     hikari:
       # Scale-to-zero friendly pool: release idle connections quickly so Neon can autosuspend.
-      maximum-pool-size: ${HUB_DB_POOL_MAX:4}
+      maximum-pool-size: ${HUB_DB_POOL_MAX:2}
       minimum-idle: ${HUB_DB_POOL_MIN_IDLE:0}
       idle-timeout: 30000
       keepalive-time: 0

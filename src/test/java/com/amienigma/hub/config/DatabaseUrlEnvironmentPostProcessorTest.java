@@ -28,17 +28,29 @@ class DatabaseUrlEnvironmentPostProcessorTest {
     }
 
     @Test
-    void prefersUnpooledAndNeverOverridesAnExplicitHubDbUrl() {
+    void prefersPooledRuntimeUrlAndKeepsFlywayOnTheDirectEndpoint() {
         var env = new MockEnvironment()
-                .withProperty("DATABASE_URL", "postgres://u:p@pooled.example.com/db")
-                .withProperty("DATABASE_URL_UNPOOLED", "postgres://u:p@direct.example.com/db");
+                .withProperty("DATABASE_URL", "postgres://u:p@ep-cool-pooler.example.com/db")
+                .withProperty("DATABASE_URL_UNPOOLED", "postgres://u:p@ep-cool.example.com/db");
         new DatabaseUrlEnvironmentPostProcessor().postProcessEnvironment(env, null);
-        assertThat(env.getProperty("spring.datasource.url")).isEqualTo("jdbc:postgresql://direct.example.com/db?sslmode=require");
+        assertThat(env.getProperty("spring.datasource.url"))
+                .isEqualTo("jdbc:postgresql://ep-cool-pooler.example.com/db?sslmode=require&prepareThreshold=0");
+        assertThat(env.getProperty("spring.flyway.url"))
+                .isEqualTo("jdbc:postgresql://ep-cool.example.com/db?sslmode=require");
 
         var explicit = new MockEnvironment()
                 .withProperty("HUB_DB_URL", "jdbc:postgresql://mine/db")
                 .withProperty("DATABASE_URL", "postgres://u:p@other.example.com/db");
         new DatabaseUrlEnvironmentPostProcessor().postProcessEnvironment(explicit, null);
         assertThat(explicit.getProperty("spring.datasource.url")).isNull();
+    }
+
+    @Test
+    void fallsBackToTheDirectUrlWhenNoPooledUrlExists() {
+        var env = new MockEnvironment()
+                .withProperty("DATABASE_URL_UNPOOLED", "postgres://u:p@direct.example.com/db");
+        new DatabaseUrlEnvironmentPostProcessor().postProcessEnvironment(env, null);
+        assertThat(env.getProperty("spring.datasource.url")).isEqualTo("jdbc:postgresql://direct.example.com/db?sslmode=require");
+        assertThat(env.getProperty("spring.flyway.url")).isNull();
     }
 }
