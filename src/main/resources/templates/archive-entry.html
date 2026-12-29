@@ -4,7 +4,7 @@
 <body>
 <header th:replace="~{fragments :: header}"></header>
 <main id="main">
-  <p class="kicker"><a th:href="@{/archive}">Archive</a> / <span th:text="${entry.era}">era</span></p>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a th:href="@{/}">Home</a></li><li><a th:href="@{/archive}">Archive</a></li><li aria-current="page" th:text="${entry.era}">Era</li></ol></nav>
   <article class="panel">
     <div class="meta pills"><span class="pill" th:text="${entry.dateLabel}">date</span><span class="pill" th:text="${entry.kind}">kind</span></div>
     <h1 class="chrome" th:text="${entry.title}">title</h1>

@@ -1,4 +1,4 @@
-// Amienigma Hub — UI & reading upgrades (CSP-compliant external script)
+// Amienigma Hub — UI, navigation, accessibility & command palette (CSP-compliant external script)
 (function () {
   "use strict";
 
@@ -9,22 +9,31 @@
     try { return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
   }
 
-  // 1. Reading Comfort (Normal / Large text, Default / High Contrast)
+  // 1. Display & Accessibility Preferences (Text size, Contrast, Motion, Density)
   (function initReadingComfort() {
     var root = document.documentElement;
     var btn = document.getElementById("reading-comfort-btn");
     var menu = document.getElementById("reading-comfort-menu");
-    var prefs = safeJsonParse(localStorage.getItem(STORAGE_PREFS), { size: "normal", contrast: "default" });
+    var defaultPrefs = { size: "normal", contrast: "default", motion: "full", density: "comfortable" };
+    var prefs = Object.assign({}, defaultPrefs, safeJsonParse(localStorage.getItem(STORAGE_PREFS), {}));
 
     function apply() {
       root.classList.toggle("reading-large", prefs.size === "large");
       root.classList.toggle("reading-contrast", prefs.contrast === "high");
+      root.classList.toggle("reduced-motion", prefs.motion === "reduced");
+      root.classList.toggle("density-compact", prefs.density === "compact");
       if (!menu) return;
       menu.querySelectorAll("[data-rc-size]").forEach(function (el) {
         el.setAttribute("aria-pressed", el.getAttribute("data-rc-size") === prefs.size ? "true" : "false");
       });
       menu.querySelectorAll("[data-rc-contrast]").forEach(function (el) {
         el.setAttribute("aria-pressed", el.getAttribute("data-rc-contrast") === prefs.contrast ? "true" : "false");
+      });
+      menu.querySelectorAll("[data-rc-motion]").forEach(function (el) {
+        el.setAttribute("aria-pressed", el.getAttribute("data-rc-motion") === prefs.motion ? "true" : "false");
+      });
+      menu.querySelectorAll("[data-rc-density]").forEach(function (el) {
+        el.setAttribute("aria-pressed", el.getAttribute("data-rc-density") === prefs.density ? "true" : "false");
       });
     }
     apply();
@@ -41,6 +50,8 @@
         if (!opt) return;
         if (opt.hasAttribute("data-rc-size")) prefs.size = opt.getAttribute("data-rc-size");
         if (opt.hasAttribute("data-rc-contrast")) prefs.contrast = opt.getAttribute("data-rc-contrast");
+        if (opt.hasAttribute("data-rc-motion")) prefs.motion = opt.getAttribute("data-rc-motion");
+        if (opt.hasAttribute("data-rc-density")) prefs.density = opt.getAttribute("data-rc-density");
         try { localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs)); } catch (err) {}
         apply();
       });
@@ -54,9 +65,92 @@
         if (e.key === "Escape" && !menu.hidden) {
           menu.hidden = true;
           btn.setAttribute("aria-expanded", "false");
+          btn.focus();
         }
       });
     }
+  })();
+
+  // 1b. Grouped Desktop Navigation Dropdowns & Mobile Drawer (keyboard accessible, no hover-only)
+  (function initNavMenus() {
+    var triggers = Array.prototype.slice.call(document.querySelectorAll(".nav-trigger[aria-controls]"));
+
+    function closeAllDropdowns(exceptBtn) {
+      triggers.forEach(function (t) {
+        if (t === exceptBtn) return;
+        t.setAttribute("aria-expanded", "false");
+        var dd = document.getElementById(t.getAttribute("aria-controls"));
+        if (dd) dd.hidden = true;
+      });
+    }
+
+    triggers.forEach(function (t) {
+      var dd = document.getElementById(t.getAttribute("aria-controls"));
+      if (!dd) return;
+      t.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var willOpen = dd.hidden;
+        closeAllDropdowns(t);
+        dd.hidden = !willOpen;
+        t.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".nav-group")) {
+        closeAllDropdowns(null);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        var openTrigger = triggers.find(function (t) { return t.getAttribute("aria-expanded") === "true"; });
+        if (openTrigger) {
+          closeAllDropdowns(null);
+          openTrigger.focus();
+        }
+      }
+    });
+
+    // Mobile full-screen / slide-over drawer
+    var drawerBackdrop = document.getElementById("mobile-drawer");
+    var drawerClose = document.getElementById("mobile-drawer-close");
+    var drawerOpenBtns = Array.prototype.slice.call(document.querySelectorAll("[data-open-drawer]"));
+    var lastDrawerFocus = null;
+
+    function openDrawer(triggerEl) {
+      if (!drawerBackdrop) return;
+      lastDrawerFocus = triggerEl || document.activeElement;
+      drawerBackdrop.hidden = false;
+      drawerOpenBtns.forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
+      if (drawerClose) drawerClose.focus();
+    }
+
+    function closeDrawer() {
+      if (!drawerBackdrop || drawerBackdrop.hidden) return;
+      drawerBackdrop.hidden = true;
+      drawerOpenBtns.forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+      if (lastDrawerFocus && lastDrawerFocus.focus) lastDrawerFocus.focus();
+    }
+
+    drawerOpenBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (drawerBackdrop && drawerBackdrop.hidden) openDrawer(b); else closeDrawer();
+      });
+    });
+    if (drawerClose) drawerClose.addEventListener("click", closeDrawer);
+    if (drawerBackdrop) {
+      drawerBackdrop.addEventListener("click", function (e) {
+        if (e.target === drawerBackdrop || (e.target.closest && e.target.closest("a"))) {
+          closeDrawer();
+        }
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && drawerBackdrop && !drawerBackdrop.hidden) {
+        closeDrawer();
+      }
+    });
   })();
 
   // 2. Sticky compact header & Back-to-top button
@@ -82,7 +176,8 @@
 
     if (topBtn) {
       topBtn.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        var reduced = document.documentElement.classList.contains("reduced-motion");
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       });
     }
   })();
@@ -118,7 +213,7 @@
     document.body.removeChild(ta);
   }
 
-  // 4. Global Quick-Search Modal (Cmd/Ctrl + K + header trigger)
+  // 4. Global Command Palette & Quick-Search Modal (Cmd/Ctrl+K or / + header trigger)
   (function initQuickSearch() {
     var modal = document.getElementById("qsearch-modal");
     var input = document.getElementById("qsearch-input");
@@ -126,6 +221,22 @@
     var openBtn = document.getElementById("open-quick-search");
     var closeBtn = document.getElementById("qsearch-close");
     if (!modal || !input || !resultsEl) return;
+
+    // Platform-aware shortcut badge
+    var isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
+    var kbdEl = openBtn && openBtn.querySelector(".header-kbd");
+    if (kbdEl) kbdEl.textContent = isMac ? "⌘K" : "Ctrl K";
+
+    var QUICK_COMMANDS = [
+      { title: "Open Topic Archive", subtitle: "/topics · Places, weather logs & research", url: "/topics" },
+      { title: "Open Studio Archive", subtitle: "/archive · Releases, projects & eras", url: "/archive" },
+      { title: "Launch Studio Apps", subtitle: "/apps · Amienigma AI, 108 LOCK, HTML Runtime", url: "/apps" },
+      { title: "Open Downloads", subtitle: "/downloads · Android APKs & Rose Ball launcher", url: "/downloads" },
+      { title: "Play 808 Studio Toy", subtitle: "/studio · C++17 → WebAssembly drum synth", url: "/studio" },
+      { title: "Enter The Corridor Forum", subtitle: "/forum · Community discussion boards", url: "/forum" },
+      { title: "Open Saved Reading List", subtitle: "/reading-list · Bookmarked archive entries", url: "/reading-list" },
+      { title: "View All Work & Flagships", subtitle: "/work · Aliicide, NOCTURNE, Amienigma AI", url: "/work" }
+    ];
 
     var timer = null;
     var activeIdx = -1;
@@ -140,12 +251,41 @@
       if (idx >= 0 && list[idx]) list[idx].scrollIntoView({ block: "nearest" });
     }
 
+    function renderCommands() {
+      resultsEl.textContent = "";
+      activeIdx = -1;
+      var sec = document.createElement("div");
+      sec.className = "qsearch-group";
+      var h = document.createElement("p");
+      h.className = "qsearch-group-title";
+      h.textContent = "Quick commands";
+      sec.appendChild(h);
+      QUICK_COMMANDS.forEach(function (cmd) {
+        var a = document.createElement("a");
+        a.className = "qsearch-item";
+        a.setAttribute("role", "option");
+        a.href = cmd.url;
+        var t = document.createElement("span");
+        t.className = "qsearch-item-title";
+        t.textContent = cmd.title;
+        var s = document.createElement("span");
+        s.className = "qsearch-item-sub";
+        s.textContent = cmd.subtitle;
+        a.appendChild(t);
+        a.appendChild(s);
+        sec.appendChild(a);
+      });
+      resultsEl.appendChild(sec);
+      if (items().length > 0) setActive(0);
+    }
+
     function openModal() {
       lastFocus = document.activeElement;
       modal.hidden = false;
       input.focus();
       input.select();
-      fetchResults(input.value.trim());
+      var q = input.value.trim();
+      if (!q) renderCommands(); else fetchResults(q);
     }
 
     function closeModal() {
@@ -158,9 +298,13 @@
       resultsEl.textContent = "";
       activeIdx = -1;
       if (!data || !data.groups || !data.groups.length) {
+        if (!data || !data.query) {
+          renderCommands();
+          return;
+        }
         var p = document.createElement("p");
         p.className = "muted qsearch-empty";
-        p.textContent = data && data.query ? "No matches for “" + data.query + "”." : "Type to search across Topics, Archive, Work, Forum, and Downloads.";
+        p.textContent = "No matches for “" + data.query + "”.";
         resultsEl.appendChild(p);
         return;
       }
@@ -200,6 +344,10 @@
     }
 
     function fetchResults(q) {
+      if (!q) {
+        renderCommands();
+        return;
+      }
       fetch("/api/search?q=" + encodeURIComponent(q), { headers: { "Accept": "application/json" } })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) { if (data) render(data); })
@@ -213,6 +361,7 @@
     input.addEventListener("input", function () {
       clearTimeout(timer);
       var q = input.value.trim();
+      if (!q) { renderCommands(); return; }
       timer = setTimeout(function () { fetchResults(q); }, 140);
     });
 
@@ -231,9 +380,14 @@
     });
 
     document.addEventListener("keydown", function (e) {
+      var tag = document.activeElement && document.activeElement.tagName;
+      var inField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (document.activeElement && document.activeElement.isContentEditable);
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (modal.hidden) openModal(); else closeModal();
+      } else if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !inField && modal.hidden) {
+        e.preventDefault();
+        openModal();
       } else if (e.key === "Escape" && !modal.hidden) {
         e.preventDefault();
         closeModal();

@@ -4,7 +4,7 @@
 <body>
 <header th:replace="~{fragments :: header}"></header>
 <main id="main">
-  <p class="kicker"><a th:href="@{/}">Hub</a> / <span th:text="${project.kind}">kind</span></p>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a th:href="@{/}">Home</a></li><li><a th:href="@{/work}">Projects</a></li><li aria-current="page" th:text="${project.name}">Project</li></ol></nav>
   <section class="panel project" th:classappend="'accent-' + ${project.accent}">
     <h1 class="chrome" th:text="${project.name}">Name</h1>
     <p class="lead" th:text="${project.tagline}">tagline</p>

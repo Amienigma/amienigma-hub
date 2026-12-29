@@ -4,7 +4,7 @@
 <body>
 <header th:replace="~{fragments :: header}"></header>
 <main id="main" class="topic-doc">
-  <p class="kicker"><a th:href="@{/topics}">Topic Archive</a> / <a th:href="@{/topics(shelf=${doc.shelf})}" th:text="${doc.shelf}">shelf</a></p>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a th:href="@{/}">Home</a></li><li><a th:href="@{/topics}">Topic Archive</a></li><li><a th:href="@{/topics(shelf=${doc.shelf})}" th:text="${doc.shelf}">shelf</a></li></ol></nav>
 
   <div class="topic-action-bar" aria-label="Entry actions">
     <button type="button" class="btn small ghost copy-btn" th:attr="data-copy-text=${canonicalUrl}" data-copy-label="Copy link">Copy link</button>
