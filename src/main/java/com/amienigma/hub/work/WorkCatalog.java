@@ -30,8 +30,11 @@ public class WorkCatalog {
 
     public record Link(String label, String url) {}
 
+    public record Download(String url, String filename, String version, String size, String platform) {}
+
     public record Item(String name, String kind, String status, String description, String site, String siteLabel,
-                       String repo, String hubPath, String appPath, boolean internal, List<Link> links) {
+                       String repo, String hubPath, String appPath, boolean internal, List<Link> links,
+                       String icon, String detailsPath, Download download) {
         public List<Link> links() { return links == null ? List.of() : links; }
         public String statusLabel() {
             return switch (status == null ? "" : status) {
@@ -110,5 +113,9 @@ public class WorkCatalog {
         } catch (IllegalArgumentException e) {
             return false;
         }
+    }
+    public Item findDetails(String path) {
+        return catalog.groups().stream().flatMap(g -> g.items().stream())
+                .filter(i -> path.equals(i.detailsPath())).findFirst().orElseThrow();
     }
 }

@@ -30,7 +30,7 @@ public class SecurityConfig {
             "/", "/projects/**", "/archive/**", "/forum", "/forum/c/**",
             "/forum/t/**", "/wall", "/polls", "/polls/*", "/studio", "/u/**", "/avatar/**",
             "/login", "/register", "/work", "/projects", "/consolidations", "/aliicide-imago",
-            "/nocturne", "/amienigma-ai", "/contact", "/topics", "/topics/*", "/topics/feed.xml", "/reading-list", "/api/search", "/apps", "/apps/*", "/downloads"
+            "/nocturne", "/amienigma-ai", "/contact", "/topics", "/topics/*", "/topics/feed.xml", "/reading-list", "/api/search", "/apps", "/apps/*", "/downloads", "/play/amienigma-tetris"
     };
 
     static final String CSP = String.join("; ",
@@ -89,6 +89,19 @@ public class SecurityConfig {
             "form-action 'none'",
             "frame-ancestors 'self'");
 
+    public static final String TETRIS_CSP = String.join("; ",
+            "default-src 'self'",
+            "script-src 'self'",
+            "style-src 'self'",
+            "img-src 'self' data: blob:",
+            "font-src 'self'",
+            "connect-src 'none'",
+            "media-src 'self' blob:",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'none'",
+            "frame-ancestors 'self'");
+
     @Bean
     @org.springframework.core.annotation.Order(1)
     SecurityFilterChain arcadeChain(HttpSecurity http) throws Exception {
@@ -99,7 +112,15 @@ public class SecurityConfig {
                 .securityContext(c -> c.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.STATELESS))
                 .headers(h -> h
-                        .contentSecurityPolicy(c -> c.policyDirectives(ARCADE_CSP))
+                        .addHeaderWriter((req, res) -> {
+                            String path = req.getRequestURI().substring(req.getContextPath().length());
+                            boolean tetris = path.startsWith("/arcade/amienigma-tetris/");
+                            res.setHeader("Content-Security-Policy", tetris ? TETRIS_CSP : ARCADE_CSP);
+                            if (path.equals("/arcade/amienigma-tetris/amienigma-tetris-1.0.0.apk")) {
+                                res.setHeader("Content-Type", "application/vnd.android.package-archive");
+                                res.setHeader("Content-Disposition", org.springframework.http.ContentDisposition.attachment().filename("amienigma-tetris-1.0.0.apk").build().toString());
+                            }
+                        })
                         .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
                         .frameOptions(f -> f.sameOrigin())
                         .crossOriginOpenerPolicy(c -> c.policy(CrossOriginOpenerPolicyHeaderWriter.CrossOriginOpenerPolicy.SAME_ORIGIN))

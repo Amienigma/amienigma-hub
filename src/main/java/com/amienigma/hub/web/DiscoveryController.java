@@ -21,7 +21,7 @@ public class DiscoveryController {
             "/", "/aliicide-imago", "/nocturne", "/amienigma-ai",
             "/apps", "/work", "/consolidations", "/downloads",
             "/archive", "/topics", "/reading-list", "/forum",
-            "/studio", "/arcade/pink-bunny/", "/contact"
+            "/studio", "/arcade/pink-bunny/", "/play/amienigma-tetris", "/contact"
     );
 
     private final TopicCatalog topics;

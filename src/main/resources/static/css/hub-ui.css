@@ -514,3 +514,26 @@ footer.site {
 @media (min-width: 768px) {
   .mobile-drawer .drawer-display { display: none; }
 }
+
+/* Arcade game icons and details */
+.arcade-card-icon { display: block; width: 72px; height: auto; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--border-hi); border-radius: 14px; margin: 10px 0; }
+.arcade-download-info { margin: 8px 0 0; font-size: .9rem; }
+.arcade-game-heading { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; min-width: 0; }
+.arcade-game-heading > div { min-width: 0; }
+.arcade-game-heading h1 { margin: 0; overflow-wrap: anywhere; }
+.arcade-game-icon { flex: 0 0 auto; width: 96px; height: auto; aspect-ratio: 1; object-fit: contain; border: 1px solid var(--border-hi); border-radius: 18px; }
+.arcade-game-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 24px 0 16px; padding-top: 20px; border-top: 1px solid var(--border-hi); }
+.arcade-game-meta dt { font-weight: 600; }
+.arcade-game-meta dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.arcade-game-source { margin-bottom: 0; }
+.arcade-game-controls { margin-top: 20px; }
+@media (max-width: 640px) {
+  .arcade-game-heading { gap: 14px; }
+  .arcade-game-icon { width: 52px; border-radius: 12px; }
+  .arcade-game-page .arcade-game-heading h1 { font-size: clamp(1.55rem, 6.4vw, 2rem); line-height: 1.15; }
+  .arcade-game-page .arcade-game-meta { grid-template-columns: 1fr; gap: 12px; }
+  .arcade-game-page .arcade-game-meta > div { display: grid; grid-template-columns: 85px minmax(0,1fr); gap: 10px; }
+  .arcade-game-page .arcade-game-meta dd { margin: 0; }
+  .arcade-game-page .actions { flex-direction: column; align-items: stretch; }
+  .arcade-game-page .actions .btn { text-align: center; min-height: 44px; }
+}

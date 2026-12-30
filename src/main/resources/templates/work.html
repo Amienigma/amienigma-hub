@@ -55,14 +55,18 @@
     <div class="grid three">
       <article class="card work-card" th:each="i : ${g.items}" th:classappend="'st-' + ${i.status}">
         <p class="kicker" th:text="${i.kind}">kind</p>
+        <img th:if="${i.icon != null}" class="arcade-card-icon" th:src="@{${i.icon}}" alt="" width="72" height="72" loading="lazy">
         <h3 th:text="${i.name}">Name</h3>
         <p class="muted" th:text="${i.description}">description</p>
+        <p class="muted arcade-download-info" th:if="${i.download != null}">Version <span th:text="${i.download.version}">1</span> · <span th:text="${i.download.size}">size</span> · <span th:text="${i.download.platform}">platform</span></p>
         <p class="work-links">
           <span class="pill status" th:text="${i.statusLabel}">Live</span>
           <a th:if="${i.appPath != null}" class="btn small primary" th:href="@{${i.appPath}}">Open in the Hub</a>
           <a th:if="${i.site != null and i.internal}" class="btn small primary" th:href="@{${i.site}}" th:text="${i.siteLabel != null ? i.siteLabel : 'Open'}">Open</a>
           <a th:if="${i.site != null and !i.internal}" class="btn small" th:href="${i.site}" rel="noopener" target="_blank"><span th:text="${i.siteLabel != null ? i.siteLabel : 'Site'}">Site</span> ↗</a>
           <a th:if="${i.repo != null}" class="btn small ghost" th:href="${i.repo}" rel="noopener" target="_blank">Source ↗</a>
+          <a th:if="${i.download != null}" class="btn small" th:href="@{${i.download.url}}" th:attr="download=${i.download.filename}">Download APK</a>
+          <a th:if="${i.detailsPath != null}" class="btn small ghost" th:href="@{${i.detailsPath}}">Game details</a>
           <a th:each="l : ${i.links}" class="btn small ghost" th:href="${l.url}" rel="noopener" target="_blank"><span th:text="${l.label}">link</span> ↗</a>
           <a th:if="${i.hubPath != null}" class="btn small ghost" th:href="@{${i.hubPath}}">Timeline</a>
         </p>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: seoHead('amienigma Tetris · Arcade | amienigma', 'An offline falling-block game with keyboard and touch controls, five music variations, and scores saved on your device.', 'https://amienigma.com/play/amienigma-tetris')}"></head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main id="main" class="app-portal arcade-game-page">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a th:href="@{/}">Home</a></li><li><a th:href="@{/work}">Work</a></li><li><a href="/work#arcade">Arcade</a></li><li aria-current="page" th:text="${game.name}">Game</li></ol></nav>
+  <section class="panel project" aria-labelledby="game-title">
+    <div class="arcade-game-heading">
+      <img class="arcade-game-icon" th:src="@{${game.icon}}" alt="amienigma Tetris app icon" width="96" height="96">
+      <div>
+        <p class="kicker">Arcade · HTML5 game · Android APK</p>
+        <h1 id="game-title" class="chrome" th:text="${game.name}">Game</h1>
+      </div>
+    </div>
+    <p class="lead" th:text="${game.description}">Description</p>
+    <p>Play in your browser, or download the Android app to play offline. The Android app requests no permissions.</p>
+    <div class="actions">
+      <a class="btn primary" th:href="@{${game.site}}">Play in browser</a>
+      <a class="btn" th:href="@{${game.download.url}}" th:attr="download=${game.download.filename}">Download APK</a>
+    </div>
+    <dl class="arcade-game-meta">
+      <div><dt>Version</dt><dd th:text="${game.download.version}">1</dd></div>
+      <div><dt>APK size</dt><dd>214 KB (219,514 bytes)</dd></div>
+      <div><dt>Android</dt><dd th:text="${game.download.platform}">Android</dd></div>
+      <div><dt>Package</dt><dd>com.amienigma.tetris</dd></div>
+    </dl>
+    <p class="muted arcade-game-source">Source: The Original Enigma Studios · Added <time datetime="2026-12-30T01:10:16-06:00">December 30, 2026 at 1:10 AM CST</time></p>
+  </section>
+  <section class="panel project arcade-game-controls" aria-labelledby="controls-title">
+    <h2 id="controls-title">Controls</h2>
+    <p><strong>Touch:</strong> swipe to move, tap to rotate, flick down to drop, and flick up to hold.</p>
+    <p><strong>Keyboard:</strong> left and right arrows move, down arrow soft drops, up arrow or X rotates, Z rotates counterclockwise, Space drops, C holds, and P pauses.</p>
+    <p class="muted">Scores stay in the browser or Android app where you play them.</p>
+  </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

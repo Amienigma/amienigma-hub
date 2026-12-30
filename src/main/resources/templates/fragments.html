@@ -70,20 +70,20 @@
   <meta name="twitter:title" th:content="${title} + ' · Amienigma Hub'">
   <meta name="twitter:description" th:content="${metaDescription != null ? metaDescription : 'Dark electronic music, internet-culture videos, and browser AI/music tools from Dallas, TX. Roots in Florida.'}">
   <meta name="twitter:image" content="https://amienigma.com/icons/og-poster.jpg">
-  <link rel="stylesheet" th:href="@{/css/app.css(v='20261229m1')}">
-  <link rel="stylesheet" th:href="@{/css/hub-ui.css(v='20261229m1')}">
-  <link rel="stylesheet" th:if="${original != null}" th:href="@{/css/original-article.css(v='20261229m1')}">
+  <link rel="stylesheet" th:href="@{/css/app.css(v='20261230t1')}">
+  <link rel="stylesheet" th:href="@{/css/hub-ui.css(v='20261230t1')}">
+  <link rel="stylesheet" th:if="${original != null}" th:href="@{/css/original-article.css(v='20261230t1')}">
   <meta th:if="${original != null}" name="author" th:content="${original.author}">
   <meta th:if="${original != null}" property="article:published_time" th:content="${original.publishedAt}">
-  <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-article.css(v='20261229m1')}">
-  <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-roundup.css(v='20261229m1')}">
-  <script defer th:src="@{/js/app.js(v='20261229m1')}"></script>
-  <script defer th:src="@{/js/hub-ui.js(v='20261229m1')}"></script>
+  <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-article.css(v='20261230t1')}">
+  <link rel="stylesheet" th:if="${external != null or (externalHits != null and !externalHits.isEmpty())}" th:href="@{/css/external-roundup.css(v='20261230t1')}">
+  <script defer th:src="@{/js/app.js(v='20261230t1')}"></script>
+  <script defer th:src="@{/js/hub-ui.js(v='20261230t1')}"></script>
   <!-- Vercel Web Analytics (queue init lives in /js/app.js because the Hub CSP disallows inline scripts) -->
   <script defer src="/_vercel/insights/script.js"></script>
   <!-- Google Analytics 4 (G-LDC3YK71R0). Config lives in /js/ga4.js because the Hub CSP disallows inline scripts. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LDC3YK71R0"></script>
-  <script defer src="/js/ga4.js?v=20261229m1"></script>
+  <script defer src="/js/ga4.js?v=20261230t1"></script>
   <!-- Brand graph for search engines -->
   <script type="application/ld+json">
   {
@@ -173,15 +173,15 @@
   <meta name="twitter:title" th:content="${title}">
   <meta name="twitter:description" th:content="${description}">
   <meta name="twitter:image" content="https://amienigma.com/icons/og-poster.jpg">
-  <link rel="stylesheet" th:href="@{/css/app.css(v='20261229m1')}">
-  <link rel="stylesheet" th:href="@{/css/hub-ui.css(v='20261229m1')}">
-  <script defer th:src="@{/js/app.js(v='20261229m1')}"></script>
-  <script defer th:src="@{/js/hub-ui.js(v='20261229m1')}"></script>
+  <link rel="stylesheet" th:href="@{/css/app.css(v='20261230t1')}">
+  <link rel="stylesheet" th:href="@{/css/hub-ui.css(v='20261230t1')}">
+  <script defer th:src="@{/js/app.js(v='20261230t1')}"></script>
+  <script defer th:src="@{/js/hub-ui.js(v='20261230t1')}"></script>
   <!-- Vercel Web Analytics (queue init lives in /js/app.js because the Hub CSP disallows inline scripts) -->
   <script defer src="/_vercel/insights/script.js"></script>
   <!-- Google Analytics 4 (G-LDC3YK71R0). Config lives in /js/ga4.js because the Hub CSP disallows inline scripts. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-LDC3YK71R0"></script>
-  <script defer src="/js/ga4.js?v=20261229m1"></script>
+  <script defer src="/js/ga4.js?v=20261230t1"></script>
   <!-- Brand graph for search engines -->
   <script type="application/ld+json">
   {
@@ -367,7 +367,7 @@
 
       <div class="nav-group">
         <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-dd-apps"
-                th:attr="data-active=${#strings.startsWith(path ?: '','/apps') or path == '/downloads' or #strings.startsWith(path ?: '','/arcade') ? 'true' : null}">
+                th:attr="data-active=${#strings.startsWith(path ?: '','/apps') or path == '/downloads' or #strings.startsWith(path ?: '','/arcade') or #strings.startsWith(path ?: '','/play/') ? 'true' : null}">
           <span>Apps</span><span class="nav-caret" aria-hidden="true">▾</span>
         </button>
         <div class="nav-dropdown" id="nav-dd-apps" hidden>
@@ -376,6 +376,9 @@
           </a>
           <a th:href="@{/arcade/pink-bunny}">
             <span>Pink Bunny Arcade<span class="nav-sub">Playable HTML5 game</span></span>
+          </a>
+          <a th:href="@{/play/amienigma-tetris}" th:attr="aria-current=${path == '/play/amienigma-tetris' ? 'page' : null}">
+            <span>amienigma Tetris<span class="nav-sub">Arcade · browser and Android</span></span>
           </a>
           <a th:href="@{/downloads}" th:attr="aria-current=${path == '/downloads' ? 'page' : null}">
             <span>Downloads<span class="nav-sub">Android APKs &amp; Rose Ball launcher</span></span>
@@ -542,6 +545,8 @@
         <a th:href="@{/downloads}" th:attr="aria-current=${path == '/downloads' ? 'page' : null}">Downloads (APKs)</a>
         <a th:href="@{/studio}" th:attr="aria-current=${path == '/studio' ? 'page' : null}">808 Studio Toy (WASM)</a>
         <a th:href="@{/arcade/pink-bunny}">Pink Bunny Arcade</a>
+        <a href="/work#arcade">Arcade</a>
+        <a th:href="@{/play/amienigma-tetris}" th:attr="aria-current=${path == '/play/amienigma-tetris' ? 'page' : null}">amienigma Tetris</a>
       </div>
     </div>
     <div>

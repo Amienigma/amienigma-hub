@@ -26,6 +26,17 @@ public class WorkController {
         return "consolidations";
     }
 
+    @GetMapping("/play/amienigma-tetris")
+    public String tetris(Model model) {
+        model.addAttribute("game", work.findDetails("/play/amienigma-tetris"));
+        return "arcade-game";
+    }
+
+    @GetMapping("/arcade/amienigma-tetris")
+    public String tetrisGame() {
+        return "forward:/arcade/amienigma-tetris/index.html";
+    }
+
     /** The Pink Bunny Arcade is a self-contained static page under /arcade/pink-bunny/. */
     @GetMapping({"/arcade/pink-bunny", "/arcade/pink-bunny/"})
     public String pinkBunny() {

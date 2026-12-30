@@ -57,7 +57,25 @@
      "site": "/arcade/pink-bunny",
      "siteLabel": "Play it",
      "internal": true
-    }
+    },
+      {
+        "name": "amienigma Tetris",
+        "kind": "HTML5 game · Android APK",
+        "status": "live",
+        "description": "An offline falling-block game with keyboard and touch controls, five music variations, and scores saved on your device.",
+        "site": "/arcade/amienigma-tetris",
+        "siteLabel": "Play in browser",
+        "internal": true,
+        "icon": "/icons/amienigma-tetris.png",
+        "detailsPath": "/play/amienigma-tetris",
+        "download": {
+          "url": "/arcade/amienigma-tetris/amienigma-tetris-1.0.0.apk",
+          "filename": "amienigma-tetris-1.0.0.apk",
+          "version": "1.0.0",
+          "size": "214 KB",
+          "platform": "Android 8.0 or later"
+        }
+      }
    ]
   },
   {

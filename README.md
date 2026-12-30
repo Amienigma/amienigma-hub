@@ -31,6 +31,7 @@ or update a project. The Aliicide Pink Bunny Arcade is a self-contained page at 
 | `/consolidations` | What merged into what, and when | everyone |
 | `/topics`, `/topics/{slug}` | The Topic Archive: places, logs and research files, searchable, no passphrase | everyone |
 | `/arcade/pink-bunny` | Aliicide Pink Bunny Arcade (HTML5 game) | everyone |
+| `/play/amienigma-tetris` | amienigma Tetris (browser game and Android APK download) | everyone |
 | `/archive` | Timeline grouped by year; search, project, era and tag filters | everyone |
 | `/archive/{slug}` | One entry with source link and related entries | everyone |
 | `/forum`, `/forum/c/{slug}`, `/forum/t/{id}` | Boards, paginated threads and posts (Markdown, sanitized) | read: everyone |
